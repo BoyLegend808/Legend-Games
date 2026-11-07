@@ -601,9 +601,9 @@ const ConsoleEngine = {
           </div>
         ` : ''}
         <div class="studio-header">
-          <span class="badge badge-purple">${this.editingCartId ? 'EDIT CONFIGURATION' : 'REQUEST A QUOTE'}</span>
+          <span class="badge" style="background: rgba(255, 107, 43, 0.15); color: #ff6b2b; border: 1px solid rgba(255, 107, 43, 0.3); font-family: var(--font-tech); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">${this.editingCartId ? 'EDIT CONFIGURATION' : 'CUSTOM QUOTE BUILDER'}</span>
           <h2 class="studio-title">Configure your ${consoleData.name}</h2>
-          <p class="studio-sub">Build your console and game list. We confirm everything before meetup.</p>
+          <p class="studio-sub">Build your dream setup with verified firmware & games. Meetup confirmation via WhatsApp.</p>
         </div>
 
         <!-- 1. Choose Platform (If multi-platform studio) -->
@@ -862,7 +862,7 @@ const ConsoleEngine = {
             <span>Estimated total</span>
             <strong id="engine-total-display">${formatNaira(this.calculateTotal())}</strong>
           </div>
-          <p class="bd-note">💬 Final price, availability, and safe public meetup handover in Lagos are confirmed on WhatsApp.</p>
+          <p class="bd-note">💬 Final price, availability, and safe public meetup handover in Ogbate, Enugu are confirmed on WhatsApp.</p>
         </div>
 
         <!-- Action Button -->

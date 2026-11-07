@@ -3,1054 +3,535 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Legend Games — Nigeria's Premier Gaming Vault & Console Studio</title>
-  <meta name="description" content="Shop 130+ verified PS5, PS4, PC & Xbox games, custom console packages, external hard drive loading, and gaming gear in Lagos. ₦0 advance payment, safe public meetup handover.">
+  <title>Legend Games — NaijaPlay Console Studio</title>
+  <meta name="description" content="Build a PS4, PS5, Xbox or game setup in Ogbate, Enugu. We confirm stock, pricing and a safe public meetup on WhatsApp. No advance payment required.">
 
   <!-- Brand Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2306070a'/><polygon points='30,20 80,50 30,80' fill='%23ccff00'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080a0f'/><polygon points='30,20 80,50 30,80' fill='%230dbb8d'/></svg>">
 
-  <!-- Clean, Modern, Geometric Sans-Serif: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="../shared/shared.css?v=20">
-  <link rel="stylesheet" href="home.css?v=20">
+  <!-- Self-hosted type keeps the reference typography stable across reloads. -->
+  <script src="../shared/theme-init.js?v=20260601"></script>
+  <link rel="preload" href="../shared/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/shared.css?v=20260601">
+  <link rel="stylesheet" href="home.css?v=20260601">
+  <link rel="stylesheet" href="../shared/fluffy-theme.css?v=20260601">
+  <link rel="stylesheet" href="reference-home.css?v=20260601">
 </head>
 <body class="legend-storefront-body">
 
   <!-- =========================================================
-       1. STATIC CENTERED TOP TRUST BANNER
+       2. UNIFIED MASTER APP HEADER (Desktop & Mobile)
        ========================================================= -->
-  <aside class="legend-trust-banner" aria-label="Trust and Verification Banner">
-    <div class="trust-banner-inner">
-      <span class="trust-badge">LEGEND PROMISE</span>
-      <span class="trust-text">No Advance Payment: Inspect &amp; Test Before Paying · Safe Public Meetups Across Lagos (Ikeja, Lekki, Surulere &amp; Festac)</span>
-    </div>
-  </aside>
-
-  <!-- =========================================================
-       2. STICKY TOP NAVIGATION BAR (STEAM / PLAYSTATION STORE)
-       ========================================================= -->
-  <header class="legend-desktop-top-header legend-master-header">
-    <div class="top-nav-inner">
-      <!-- Zone 1 (Left) - Brand Logo & Mobile Toggle -->
-      <div class="header-left-cluster">
-        <!-- Mobile Hamburger Toggle Button -->
-        <button type="button" class="mobile-hamburger-btn" onclick="toggleMobileNav()" aria-label="Toggle Navigation Menu" title="Toggle Navigation Menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
-        </button>
-
-        <!-- Brand Logo (Zone 1: Play Icon + LEGEND GAMES text only) -->
-        <a href="home.html" class="legend-brand" aria-label="Legend Games Home">
-          <div class="brand-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          </div>
-          <div class="brand-text-block">
-            <span class="brand-title">LEGEND<span class="brand-accent">GAMES</span></span>
+  <header class="legend-master-header">
+    <div class="site-container">
+      <div class="header-inner-row">
+        <a href="home.html" class="brand-cluster" aria-label="Legend Games Home">
+          <div class="brand-title-wrap">
+            <span class="brand-title-text">LEGEND GAMES</span>
+            <span class="brand-sub-badge">GAME LIKE A REAL LEGEND</span>
           </div>
         </a>
-      </div>
 
-      <!-- Zone 2 (Center) - Wide Modern Search Bar -->
-      <div class="header-search-center">
-        <div class="search-input-wrapper">
-          <div class="search-icon-prefix">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </div>
-          <input type="text" id="g2a-search-input" class="search-field" 
-                 placeholder="Search 130+ games &amp; consoles..." 
-                 oninput="handleG2ASearch(this.value)" autocomplete="off" aria-label="Search Catalog">
-          <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearchInput()" style="display:none;" title="Clear search">✕</button>
-        </div>
-        <!-- Live Instant Search Dropdown -->
-        <div id="g2a-autocomplete-results" class="search-autocomplete-drawer" style="display:none;"></div>
-      </div>
+        <nav class="site-primary-nav" aria-label="Primary navigation">
+          <a class="active" href="#top">Home</a>
+          <a href="#home-configurator-section">Console studio</a>
+          <a href="#catalog-section">Game vault</a>
+          <a href="../accessories/accessories.html">Accessories</a>
+        </nav>
 
-      <!-- Zone 3 (Right) - Actions: Trade-In, Profile, Cart Side-by-Side -->
-      <div class="header-action-controls">
-        <a href="../trade-in/trade-in.html" class="nav-secondary-btn desktop-only" title="Trade-In Old Consoles">
-          Trade-In
-        </a>
-        <a href="../admin/login.html" class="icon-action-btn" title="Staff Management Terminal">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        </a>
-        <a href="../cart/cart.html" class="header-cart-card" title="View Quote Request Basket">
-          <div class="cart-icon-cell">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <div class="header-actions-cluster">
+          <span class="header-location">Ogbate, Enugu</span>
+          <button type="button" class="theme-toggle-round theme-toggle-control" aria-label="Switch to light mode" onclick="LegendTheme.toggle()"></button>
+          <a href="../cart/cart.html" class="header-cart-pill" title="View Request Basket">
+            <span class="header-cart-label">Cart</span>
             <span class="cart-badge-count" id="g2a-cart-count" style="display:none;">0</span>
-          </div>
-          <span class="cart-inline-price tabular-numbers" id="g2a-cart-total-price">₦0</span>
-        </a>
+            <span class="cart-inline-price tabular-numbers" id="g2a-cart-total-price">₦0</span>
+          </a>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Mobile Slide-Out Navigation Drawer -->
-  <div class="mobile-drawer-backdrop" id="mobile-nav-drawer" onclick="closeMobileNav(event)">
-    <div class="mobile-drawer-content" onclick="event.stopPropagation()">
-      <div class="mobile-drawer-header">
-        <div class="legend-brand">
-          <div class="brand-badge-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          </div>
-          <span class="brand-title">LEGEND<span class="brand-accent">GAMES</span></span>
-        </div>
-        <button type="button" class="drawer-close-btn" onclick="closeMobileNav()" aria-label="Close Menu">✕</button>
-      </div>
-
-      <div class="mobile-drawer-body">
-        <div class="sidebar-section">
-          <div class="sidebar-group-title">STORE</div>
-          <nav class="sidebar-nav-list">
-            <a href="#catalog-section" class="sidebar-nav-item active" onclick="closeMobileNav(); filterGamesByTab('featured', this)">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>Trending &amp; Featured</span>
-            </a>
-            <a href="../consoles/ps5/ps5.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="14" y1="12" x2="14" y2="12.01"></line><line x1="18" y1="12" x2="18" y2="12.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-              <span>PS5 Systems &amp; Games</span>
-            </a>
-            <a href="../consoles/ps4/ps4.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="12" r="2"></circle></svg>
-              <span>PS4 Systems &amp; Games</span>
-            </a>
-            <a href="../discs-only/discs-only.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-              <span>Physical Discs (130+)</span>
-            </a>
-            <a href="../pc-games/pc-games.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-              <span>PC Master Library</span>
-            </a>
-            <a href="../accessories/accessories.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
-              <span>Controllers &amp; Gear</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="sidebar-section">
-          <div class="sidebar-group-title">SERVICES</div>
-          <nav class="sidebar-nav-list">
-            <a href="../disk/disk.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-              <span>Game Loading (HDD)</span>
-            </a>
-            <a href="../trade-in/trade-in.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"></path></svg>
-              <span>Trade-In &amp; Swap</span>
-            </a>
-            <a href="../how-it-works/how-it-works.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              <span>Lagos Meetup Hubs</span>
-            </a>
-            <a href="../price-list/price-list.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-              <span>Full Price List</span>
-            </a>
-          </nav>
-        </div>
-
-        <div class="sidebar-section">
-          <div class="sidebar-group-title">CUSTOMER ASSIST</div>
-          <nav class="sidebar-nav-list">
-            <a href="../order-tracking/order-tracking.html" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>Track Quote Status</span>
-            </a>
-            <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer" class="sidebar-nav-item" onclick="closeMobileNav()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-              <span>Direct WhatsApp Desk</span>
-            </a>
-          </nav>
-        </div>
-      </div>
+  <aside class="legend-trust-banner" aria-label="Location and store categories">
+    <div class="trust-banner-inner">
+      <span class="trust-banner-text">Ogbate, Enugu</span>
+      <span class="trust-banner-text">Consoles / Games / Culture</span>
     </div>
-  </div>
+  </aside>
 
   <!-- =========================================================
-       3. DESKTOP DASHBOARD LAYOUT (PERMANENT SIDEBAR + MAIN)
+       MAIN CONTENT CONTAINER
        ========================================================= -->
-  <div class="desktop-dashboard-layout">
-    
-    <!-- Permanent Left Sidebar Navigation -->
-    <aside class="dashboard-sidebar" aria-label="Store Navigation">
-      <div class="sidebar-section">
-        <div class="sidebar-group-title">STORE</div>
-        <nav class="sidebar-nav-list">
-          <a href="#catalog-section" class="sidebar-nav-item active" onclick="filterGamesByTab('featured', this)">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-            <span>Trending &amp; Featured</span>
-          </a>
-          <a href="../consoles/ps5/ps5.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="14" y1="12" x2="14" y2="12.01"></line><line x1="18" y1="12" x2="18" y2="12.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-            <span>PS5 Systems &amp; Games</span>
-          </a>
-          <a href="../consoles/ps4/ps4.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><circle cx="16" cy="12" r="2"></circle></svg>
-            <span>PS4 Systems &amp; Games</span>
-          </a>
-          <a href="../discs-only/discs-only.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
-            <span>Physical Discs (130+)</span>
-          </a>
-          <a href="../pc-games/pc-games.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span>PC Master Library</span>
-          </a>
-          <a href="../accessories/accessories.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
-            <span>Controllers &amp; Gear</span>
-          </a>
-        </nav>
-      </div>
+  <main class="site-container" id="top">
 
-      <div class="sidebar-section">
-        <div class="sidebar-group-title">SERVICES</div>
-        <nav class="sidebar-nav-list">
-          <a href="../disk/disk.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            <span>Game Loading (HDD)</span>
-          </a>
-          <a href="../trade-in/trade-in.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"></path></svg>
-            <span>Trade-In &amp; Swap</span>
-          </a>
-          <a href="../how-it-works/how-it-works.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span>Lagos Meetup Hubs</span>
-          </a>
-          <a href="../price-list/price-list.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-            <span>Full Price List</span>
-          </a>
-        </nav>
-      </div>
-
-      <div class="sidebar-section">
-        <div class="sidebar-group-title">CUSTOMER ASSIST</div>
-        <nav class="sidebar-nav-list">
-          <a href="../order-tracking/order-tracking.html" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-            <span>Track Quote Status</span>
-          </a>
-          <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer" class="sidebar-nav-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            <span>Direct WhatsApp Desk</span>
-          </a>
-        </nav>
-      </div>
-    </aside>
-
-    <!-- Main Dashboard Viewport -->
-    <main class="dashboard-main-content">
-      
-      <!-- =======================================================
-           4. HERO GAME CARD (WIDE SPLIT-LAYOUT: 50% LEFT / 50% RIGHT)
-           ======================================================= -->
-      <section class="hero-split-card" id="hero-spotlight-card">
+    <!-- =======================================================
+         3. HERO SPOTLIGHT & BUNDLE SHOWCASE
+         ======================================================= -->
+    <section class="hero-spotlight-arena" aria-label="Featured Spotlight">
+      <div class="hero-spotlight-card" id="hero-spotlight-card">
         
-        <!-- Left 50% Content -->
-        <div class="hero-split-left">
-          <!-- Live Stock Indicator -->
+        <div class="hero-left-content">
           <div class="hero-live-stock">
-            <span class="live-stock-dot"></span>
-            <span class="live-stock-text">In Stock at Lagos Vault</span>
+            <span class="live-stock-text">LEGEND GAMES — NAIJAPLAY</span>
           </div>
 
-          <h1 class="hero-card-title" id="hero-game-title">The Last of Us Part I</h1>
-          
-          <div class="hero-platform-pills">
-            <span class="platform-tag">PS5</span>
-            <span class="platform-tag">PS4</span>
-            <span class="platform-tag subtle">Action / Story</span>
-          </div>
+          <h1 class="hero-card-title">GOOD<br>GAMES.<br><span>NO STORIES.</span></h1>
 
-          <p class="hero-card-desc" id="hero-game-desc">
-            Experience the emotional storytelling and unforgettable characters in Joel and Ellie's journey. Rebuilt with enhanced visuals, full DualSense haptic feedback, and modernized mechanics.
+          <p class="hero-brand-desc">
+            The console you want. The games you love. A straight up deal, right here in Lagos.
           </p>
 
-          <!-- 3-Column Clean Pricing Grid -->
-          <div class="hero-pricing-grid">
-            <div class="pricing-col highlight">
-              <span class="pricing-label">Physical Disc</span>
-              <span class="pricing-amount brand-teal" id="hero-disc-price">₦38,000</span>
-              <span class="pricing-sub">Verified Boxed Case</span>
-            </div>
-            <div class="pricing-col">
-              <span class="pricing-label">HEN / Mod Install</span>
-              <span class="pricing-amount" id="hero-mod-price">₦2,500</span>
-              <span class="pricing-sub">Offline Load</span>
-            </div>
-            <div class="pricing-col">
-              <span class="pricing-label">Storage Footprint</span>
-              <span class="pricing-amount" id="hero-game-size">79 GB</span>
-              <span class="pricing-sub">Full Game Cache</span>
-            </div>
-          </div>
-
-          <!-- Hero Action Buttons -->
           <div class="hero-actions-row">
-            <button type="button" class="btn-primary-teal" onclick="addHeroGameToCart()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              <span>Add to Loadout</span>
-            </button>
-            <a href="../discs-only/discs-only.html" class="btn-ghost-secondary">
-              Browse All 130 Discs →
-            </a>
-          </div>
-
-          <!-- Thumbnail Carousel Bar -->
-          <div class="hero-thumbnail-bar" id="hero-nav-thumbs"></div>
-        </div>
-
-        <!-- Right 50% High-Quality Cover Art & Frosted Play Button -->
-        <div class="hero-split-right">
-          <div class="hero-cover-wrapper">
-            <img id="hero-cover-img" src="../shared/assets/covers/tlou-1.jpg" alt="Featured Game Artwork" class="hero-cover-visual" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80'">
-            <div class="hero-image-overlay"></div>
-            
-            <!-- Frosted Glass Play Button Overlay -->
-            <button type="button" class="frosted-play-btn" onclick="openTrailerModal()" aria-label="Watch Game Trailer" title="Watch Game Trailer">
-              <div class="frosted-play-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-              </div>
-              <span class="frosted-play-label">Preview Trailer</span>
-            </button>
+            <a href="#home-configurator-section" class="btn-primary-ember">BUILD YOUR SETUP →</a>
           </div>
         </div>
 
-      </section>
-
-      <!-- =======================================================
-           5. ADVANCED E-COMMERCE UX FEATURES (TRADE-IN & HDD UPSELL)
-           ======================================================= -->
-      <section class="advanced-ux-grid">
-        
-        <!-- Smart Trade-In Widget Card -->
-        <div class="ux-card tradein-widget-card">
-          <div class="ux-card-header">
-            <div class="ux-header-icon orange-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"></path></svg>
-            </div>
-            <div>
-              <h3 class="ux-card-title">Smart Console Trade-In</h3>
-              <p class="ux-card-subtitle">Instant swap quote or cash value for your old PlayStation or Xbox.</p>
-            </div>
-          </div>
-
-          <div class="tradein-selector-block">
-            <label class="ux-form-label" for="tradein-console-select">Select Your Current Console</label>
-            <div class="select-wrapper">
-              <select id="tradein-console-select" class="ux-select" onchange="updateTradeInEstimate(this.value)">
-                <option value="ps4-pro">PlayStation 4 Pro (1TB) — ~₦160,000</option>
-                <option value="ps4-slim-1tb">PlayStation 4 Slim (1TB) — ~₦135,000</option>
-                <option value="ps4-slim-500gb">PlayStation 4 Slim (500GB) — ~₦120,000</option>
-                <option value="ps4-fat">PlayStation 4 Fat (500GB) — ~₦95,000</option>
-                <option value="ps5-disc">PlayStation 5 Disc Edition — ~₦420,000</option>
-                <option value="ps5-digital">PlayStation 5 Digital Edition — ~₦360,000</option>
-                <option value="xbox-series-x">Xbox Series X (1TB) — ~₦380,000</option>
-                <option value="xbox-series-s">Xbox Series S (512GB) — ~₦190,000</option>
-                <option value="switch-oled">Nintendo Switch OLED — ~₦180,000</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="tradein-valuation-preview" id="tradein-val-preview">
-            <div class="val-label">Estimated Swap Value:</div>
-            <div class="val-amount" id="tradein-val-display">₦160,000</div>
-          </div>
-
-          <button type="button" class="btn-action-orange" onclick="executeTradeInEstimate()">
-            <span>Get Instant Estimate</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </button>
-        </div>
-
-        <!-- Hard Drive Game Loading Upsell Card -->
-        <div class="ux-card hdd-upsell-card">
-          <div class="ux-card-header">
-            <div class="ux-header-icon teal-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
-            </div>
-            <div>
-              <h3 class="ux-card-title">Hard Drive Game Loading</h3>
-              <p class="ux-card-subtitle">Mass storage pre-loaded with verified titles. Ready to plug and play.</p>
-            </div>
-          </div>
-
-          <!-- Visually separated starting price -->
-          <div class="hdd-price-callout-block">
-            <div class="hdd-callout-amount">₦25,000</div>
-            <div class="hdd-callout-unit">Starting / 1TB Full Pack (30+ Titles)</div>
-          </div>
-
-          <p class="hdd-card-desc">
-            Fill your 1TB, 2TB, or 4TB external hard drive with up to 60+ blockbuster titles. Zero internet data downloads required. Includes verified patches and saves.
-          </p>
-
-          <div class="hdd-action-row">
-            <a href="../disk/disk.html" class="btn-secondary-surface">
-              <span>Configure Drive</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+        <div class="hero-right-visual">
+          <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="PlayStation 5 console and controller" class="hero-cover-img">
+          <div class="hero-visual-overlay"></div>
+          <div class="hero-visual-caption">
+            <span>THE SETUP STARTS HERE.</span>
+            <span>PLAYSTATION 5 / FC EDITION INCLUDED</span>
           </div>
         </div>
 
-      </section>
+      </div>
+    </section>
 
-      <!-- =======================================================
-           MODULE 1.5: FEATURED COMBO DEAL & BUNDLE SPOTLIGHT
-           ======================================================= -->
-      <section class="legend-featured-bundle-arena">
-        <div class="bundle-spotlight-card">
-          <div class="bundle-poster-inner">
-            <div class="bundle-left-visual">
-              <img src="https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&w=600&q=80" alt="PS4 Slim Ultimate Gamer Combo" class="bundle-img" loading="lazy">
-              <div class="bundle-discount-badge">
-                <span>SAVE ₦40,000</span>
+    <div class="home-proof-strip" aria-label="How Legend Games works">
+      <span>Fast delivery across Lagos</span>
+      <span>Every console explained</span>
+      <span>Real people on WhatsApp</span>
+    </div>
+
+    <div class="setup-builder-layout" id="setup-builder">
+      <div class="setup-builder-steps">
+
+    <!-- =======================================================
+         4. INTERACTIVE CONSOLE CONFIGURATOR (Matching Reference Mockup)
+         ======================================================= -->
+    <section class="home-configurator-section" id="home-configurator-section" aria-label="Configure Your Console">
+      <div class="configurator-widget-card">
+
+        <div class="widget-top-row">
+          <div class="widget-title-group">
+            <span class="home-step-number">01</span>
+            <h2>Choose your console.</h2>
+            <p>Pick up a console and let's set it right for you.</p>
+          </div>
+          <span class="widget-step-pill">CONSOLE STUDIO</span>
+        </div>
+
+        <!-- Platform Segmented Tabs -->
+        <div class="platform-segmented-row" id="home-config-platforms">
+          <button type="button" class="platform-seg-btn active" data-platform="ps5" onclick="selectHomeConfigPlatform('ps5', this)">PS5</button>
+          <button type="button" class="platform-seg-btn" data-platform="ps4" onclick="selectHomeConfigPlatform('ps4', this)">PS4</button>
+          <button type="button" class="platform-seg-btn" data-platform="xbox" onclick="selectHomeConfigPlatform('xbox', this)">Xbox</button>
+          <button type="button" class="platform-seg-btn" data-platform="ps3" onclick="selectHomeConfigPlatform('ps3', this)">PS3</button>
+        </div>
+
+        <!-- Console Showcase Unit (Reference Layout) -->
+        <div class="console-showcase-box" id="console-showcase-box">
+          <div class="showcase-gallery">
+            <div class="showcase-main-img-wrap">
+              <img id="showcase-main-img" src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="PlayStation 5 Console" class="showcase-main-img">
+            </div>
+            <div class="showcase-thumbs-row">
+              <button type="button" class="showcase-thumb-btn active" onclick="switchShowcaseThumb('https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=700&amp;q=85', this)">
+                <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=140&amp;q=80" alt="Console Front">
+              </button>
+              <button type="button" class="showcase-thumb-btn" onclick="switchShowcaseThumb('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&amp;fit=crop&amp;w=700&amp;q=85', this)">
+                <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&amp;fit=crop&amp;w=140&amp;q=80" alt="DualSense Controller">
+              </button>
+              <button type="button" class="showcase-thumb-btn" onclick="switchShowcaseThumb('https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?auto=format&amp;fit=crop&amp;w=700&amp;q=85', this)">
+                <img src="https://images.unsplash.com/photo-1622297845775-5ff3fef71d13?auto=format&amp;fit=crop&amp;w=140&amp;q=80" alt="Console Detail">
+              </button>
+            </div>
+          </div>
+
+          <div class="showcase-details">
+            <div class="showcase-field-group">
+              <label class="showcase-field-label">EDITION</label>
+              <div class="showcase-pill-group" id="edition-pill-group">
+                <button type="button" class="showcase-pill-btn active" data-edition="slim" onclick="selectConsoleEdition('slim', 780000, this)">Slim Disc</button>
+                <button type="button" class="showcase-pill-btn" data-edition="fat" onclick="selectConsoleEdition('fat', 690000, this)">Original</button>
+                <button type="button" class="showcase-pill-btn" data-edition="pro" onclick="selectConsoleEdition('pro', 990000, this)">Slim</button>
               </div>
             </div>
-            <div class="bundle-right-info">
-              <div class="bundle-badge-strip">
-                <span class="bundle-pill hot">FEATURED COMBO DEAL</span>
-                <span class="bundle-pill platform">PS4 SLIM 1TB FULL PACK</span>
-              </div>
-              <h2 class="bundle-title">PS4 Slim Ultimate Gamer Combo</h2>
-              <p class="bundle-subtitle">Complete living room battle station with 2 wireless controllers, cables, and 10 preloaded blockbuster titles.</p>
-              
-              <div class="bundle-manifest-list">
-                <div class="manifest-item"><span class="check-icon">✓</span> <span><strong>PS4 Slim 1TB Console</strong> (Clean, tested, mint thermals)</span></div>
-                <div class="manifest-item"><span class="check-icon">✓</span> <span><strong>2x Wireless DualShock 4 Controllers</strong> (Black + Blue)</span></div>
-                <div class="manifest-item"><span class="check-icon">✓</span> <span><strong>Free EA SPORTS FC 26 Edition</strong> (Included automatically at ₦0)</span></div>
-                <div class="manifest-item"><span class="check-icon">✓</span> <span><strong>10x Pre-installed Blockbuster Games</strong> (GTA V, God of War, MK11, PES)</span></div>
-                <div class="manifest-item"><span class="check-icon">✓</span> <span><strong>Full Accessories Pack</strong> (Power cord, HDMI 2.0, Controller charging wire)</span></div>
-              </div>
 
-              <div class="bundle-pricing-row">
-                <div class="bundle-price-block">
-                  <div class="price-strikethrough-wrap">
-                    <span class="price-lbl">Standard Value:</span>
-                    <span class="price-strikethrough">₦285,000</span>
-                  </div>
-                  <div class="price-final-wrap">
-                    <strong class="bundle-deal-price">₦245,000</strong>
-                    <span class="save-tag">SAVE ₦40,000</span>
-                  </div>
-                </div>
-                <div class="bundle-cta-block">
-                  <button class="btn-bundle-order" onclick="addFeaturedBundleToCart()">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                    <span>Add Combo to Quote</span>
-                  </button>
-                  <a href="https://wa.me/2348012345678?text=Hello%20Legend%20Games,%20I%20want%20the%20PS4%20Slim%20Ultimate%20Gamer%20Combo%20for%20₦245,000" target="_blank" rel="noopener" class="btn-bundle-whatsapp">
-                    Direct WhatsApp Quote ↗
-                  </a>
-                </div>
+            <div class="showcase-field-group">
+              <label class="showcase-field-label">CONDITION</label>
+              <div class="showcase-pill-group" id="condition-pill-group">
+                <button type="button" class="showcase-pill-btn active" data-condition="used" onclick="selectConsoleCondition('used', this)">UK Used</button>
+                <button type="button" class="showcase-pill-btn" data-condition="new" onclick="selectConsoleCondition('new', this)">Brand New</button>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- =======================================================
-           MODULE 2: 24-HOUR NAIJA DAILY DROP & GAME VAULT
-           ======================================================= -->
-      <section class="legend-vault-section" id="catalog-section">
-        <!-- Section Header with Live 24-Hour Daily Drop Countdown -->
-        <div class="vault-section-header">
-          <div class="header-title-block">
-            <span class="section-eyebrow-tag">VERIFIED PHYSICAL &amp; DIGITAL VAULT</span>
-            <h2 class="section-main-heading">Featured Games &amp; Daily Drops</h2>
-          </div>
-          <div class="header-telemetry-tools">
-            <!-- 24-Hour Live Countdown Pill -->
-            <div class="daily-drop-countdown-badge" id="daily-rotation-timer" title="Every 24 hours at midnight, 8 new random featured games are selected">
-              <span class="countdown-pulse-dot"></span>
-              <span class="countdown-lbl">Daily Drop:</span>
-              <span class="countdown-digits" id="daily-countdown-val">24h 00m 00s</span>
-            </div>
-            <span class="vault-items-counter" id="catalog-count-badge">Showing 8 of 130 titles</span>
-            <a href="../price-list/price-list.html" class="vault-table-link">Full Price Table ↗</a>
-          </div>
-        </div>
-
-        <!-- Filter Tabs & Sort Controls Toolbar -->
-        <div class="vault-controls-toolbar">
-          <div class="vault-category-tabs">
-            <button class="v-tab-btn active" onclick="filterGamesByTab('featured', this)">Featured Picks</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('bestsellers', this)">Top Rated</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('modded_budget', this)">₦2,000 HEN Deals</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('goty', this)">GOTY Titles</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('sports', this)">Football &amp; Sports</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('coop', this)">Co-op &amp; Party</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('pc', this)">PC Master Library</button>
-            <button class="v-tab-btn" onclick="filterGamesByTab('all', this)">All 130 Games</button>
-          </div>
-
-          <div class="vault-sort-cell">
-            <span class="sort-lbl">Sort:</span>
-            <select id="catalog-sort-select" class="sort-select-box" onchange="handleCatalogSort(this.value)" aria-label="Sort Game Catalog">
-              <option value="default">Featured / Popular</option>
-              <option value="rating_desc">Rating: Highest First</option>
-              <option value="disc_price_asc">Disc Price: Lowest First</option>
-              <option value="disc_price_desc">Disc Price: Highest First</option>
-              <option value="mod_price_asc">HEN Modded: Lowest First</option>
-              <option value="size_asc">Storage: Smallest (GB)</option>
-              <option value="size_desc">Storage: Largest (GB)</option>
-              <option value="year_desc">Release Year: Newest First</option>
-              <option value="title_asc">Title: A to Z</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Live Storage Space & Drive Fit Calculator Widget -->
-        <div class="legend-storage-rack-widget" id="storage-space-widget">
-          <div class="rack-header-row">
-            <div class="rack-info-left">
-              <span class="rack-drive-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+            <div class="showcase-meta-row">
+              <span class="showcase-guarantee-badge">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Tested &amp; guaranteed
               </span>
-              <div class="rack-text-col">
-                <strong class="rack-title">Live Drive Storage Calculator</strong>
-                <span class="rack-sub" id="storage-selected-count">0 games in request basket</span>
+              <div class="showcase-price-wrap">
+                <strong class="showcase-price-val" id="showcase-price-display">₦780,000</strong>
+                <span class="showcase-inclusions-note">Includes console + 1 controller + power cables</span>
               </div>
             </div>
-            <div class="rack-capacity-selector">
-              <span class="cap-label">Target Drive:</span>
-              <button class="cap-chip active" onclick="setStorageCapacity(500, this)">500 GB</button>
-              <button class="cap-chip" onclick="setStorageCapacity(1000, this)">1 TB</button>
-              <button class="cap-chip" onclick="setStorageCapacity(2000, this)">2 TB</button>
-            </div>
-          </div>
-
-          <!-- Storage Meter Progress Bar -->
-          <div class="rack-meter-track">
-            <div class="rack-meter-fill" id="storage-meter-fill" style="width: 0%;"></div>
-          </div>
-
-          <div class="rack-telemetry-row">
-            <span class="tele-item" id="storage-used-stat">Used: <strong>0 GB</strong></span>
-            <span class="tele-item" id="storage-free-stat">Available: <strong>500 GB Free</strong> (100%)</span>
-            <span class="tele-item safe" id="storage-status-stat">✓ Space Available</span>
           </div>
         </div>
 
-        <!-- 3:4 Portrait Box Art Grid -->
-        <div class="legend-game-matrix" id="g2a-games-grid">
-          <!-- Dynamically populated via home.js -->
-        </div>
-
-        <!-- Catalog Footer Action Bar -->
-        <div class="vault-footer-actions" id="catalog-footer-actions">
-          <button class="btn-load-more" id="load-more-games-btn" onclick="loadMoreGames()">
-            <span>Load 8 More Games</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <a href="../discs-only/discs-only.html" class="btn-full-vault">
-            <span>Explore Complete 130-Game Vault (Discs &amp; Digital)</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
-        </div>
-
-        <!-- Empty Search Notice -->
-        <div id="no-games-found" class="vault-empty-notice" style="display:none;">
-          <div class="empty-icon-cell">🔍</div>
-          <h3>No games matching your search query</h3>
-          <p>Need a rare or specific title? We source custom games directly upon request.</p>
-          <button class="btn-hero-primary" onclick="requestCustomGameModal()">+ Request Custom Game Title</button>
-        </div>
-      </section>
-
-      <!-- =======================================================
-           MODULE 3: HARDWARE PACKAGES & ACCREDITED CONSOLES
-           ======================================================= -->
-      <section class="legend-hardware-showcase">
-        <div class="vault-section-header">
-          <div class="header-title-block">
-            <span class="section-eyebrow-tag">VERIFIED AUTHENTIC SYSTEMS</span>
-            <h2 class="section-main-heading">PlayStation &amp; Xbox Hardware</h2>
+        <!-- Hidden Variant Cards for Backwards JS Compatibility -->
+        <div class="variant-cards-row" id="home-config-variants" style="display:none;">
+          <div class="variant-card active" data-variant="slim" onclick="selectHomeConfigVariant('slim', 780000, this)">
+            <span class="variant-card-name">Slim Edition</span>
+            <span class="variant-card-specs">Compact chassis, quiet cooling, 500GB/1TB internal SSD/HDD.</span>
+            <span class="variant-card-price" id="price-variant-slim">₦780,000</span>
           </div>
-          <a href="../consoles/ps5/ps5.html" class="vault-table-link">Configure System Studio →</a>
-        </div>
-
-        <div class="hardware-card-grid">
-          <!-- PS5 Pro / Slim -->
-          <div class="hw-deck-card">
-            <span class="hw-platform-tag ps5">PS5 SLIM</span>
-            <div class="hw-image-wrap">
-              <img src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=500&q=80" alt="PlayStation 5 Console" loading="lazy">
-            </div>
-            <div class="hw-card-body">
-              <span class="hw-chip">NEXT-GEN PERFORMANCE</span>
-              <h3 class="hw-card-title">PlayStation 5 (Slim / Disc Edition)</h3>
-              <p class="hw-card-desc">1TB Ultra-Fast SSD, DualSense Controller, and <strong>Free EA FC 26 Edition included</strong>.</p>
-              <div class="hw-card-price-tag">₦480,000</div>
-              <a href="../consoles/ps5/ps5.html" class="hw-card-btn">Customize Package</a>
-            </div>
+          <div class="variant-card" data-variant="fat" onclick="selectHomeConfigVariant('fat', 690000, this)">
+            <span class="variant-card-name">Standard (Fat)</span>
+            <span class="variant-card-specs">Original robust design, reliable thermal output, great budget pick.</span>
+            <span class="variant-card-price" id="price-variant-fat">₦690,000</span>
           </div>
-
-          <!-- PS4 Slim HEN Modded -->
-          <div class="hw-deck-card">
-            <span class="hw-platform-tag ps4">PS4 HEN</span>
-            <div class="hw-image-wrap">
-              <img src="https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&w=500&q=80" alt="PS4 Slim Modded" loading="lazy">
-            </div>
-            <div class="hw-card-body">
-              <span class="hw-chip hot">POPULAR VALUE</span>
-              <h3 class="hw-card-title">PS4 Slim 1TB (HEN Modded + 40 Games)</h3>
-              <p class="hw-card-desc">GoldHEN firmware preloaded with 40 blockbuster games, 2 wireless pads, and cables.</p>
-              <div class="hw-card-price-tag">₦240,000</div>
-              <a href="../consoles/ps4/ps4.html" class="hw-card-btn">Customize Package</a>
-            </div>
-          </div>
-
-          <!-- Hard Disk Game Loading -->
-          <div class="hw-deck-card">
-            <span class="hw-platform-tag pc">EXTERNAL HDD</span>
-            <div class="hw-image-wrap">
-              <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=500&q=80" alt="External Hard Drive Loading" loading="lazy">
-            </div>
-            <div class="hw-card-body">
-              <span class="hw-chip spec">STORAGE EXPANSION</span>
-              <h3 class="hw-card-title">1TB / 2TB External Game Drive</h3>
-              <p class="hw-card-desc">Plug-and-play Seagate / WD drive filled with 35 to 70 curated PS4/PC games of your choice.</p>
-              <div class="hw-card-price-tag">₦25,000 <small>(per 1TB fill)</small></div>
-              <a href="../disk/disk.html" class="hw-card-btn">Configure Drive</a>
-            </div>
+          <div class="variant-card" data-variant="pro" onclick="selectHomeConfigVariant('pro', 990000, this)">
+            <span class="variant-card-name">Pro Edition (4K)</span>
+            <span class="variant-card-specs">High-performance boost mode, enhanced 4K visuals, 1TB capacity.</span>
+            <span class="variant-card-price" id="price-variant-pro">₦990,000</span>
           </div>
         </div>
-      </section>
 
-      <!-- =======================================================
-           MODULE 4: SELL OR TRADE-IN YOUR CONSOLE (CONDITION STRIP)
-           ======================================================= -->
-      <section class="legend-tradein-section">
-        <div class="tradein-card-deck">
-          <div class="tradein-header">
-            <div class="tradein-title-group">
-              <span class="section-eyebrow-tag">INSTANT CASH &amp; TRADE-IN VALUATION</span>
-              <h2 class="section-main-heading">Sell Or Swap Your Console</h2>
-              <p class="tradein-desc">Upgrading to PS5 or need instant cash for an old PS4, PS3, or Xbox? We inspect in person and pay on the spot during our verified safe public meetups in Lagos.</p>
-            </div>
-            <div class="tradein-verified-badge">
-              <span class="badge-dot"></span>
-              <span>Instant Payout Guaranteed</span>
-            </div>
-          </div>
-
-          <!-- Condition Grading Strip -->
-          <div class="condition-grading-module">
-            <h3 class="grading-title">Select Your Console Condition:</h3>
-            <div class="condition-chips-grid" id="condition-chips-grid">
-              <button class="condition-chip active" data-condition="like-new" onclick="selectConditionGrade('like-new', this)">
-                <div class="chip-header">
-                  <span class="chip-grade">10 / 10</span>
-                  <strong class="chip-name">Like New</strong>
-                </div>
-                <span class="chip-sub">Flawless casing, retail box &amp; original wires</span>
-                <span class="chip-estimate">Payout: <strong>Up to 90% Market Value</strong></span>
-              </button>
-
-              <button class="condition-chip" data-condition="good" onclick="selectConditionGrade('good', this)">
-                <div class="chip-header">
-                  <span class="chip-grade">8 / 10</span>
-                  <strong class="chip-name">Good Condition</strong>
-                </div>
-                <span class="chip-sub">Minor casing wear, 100% functional system</span>
-                <span class="chip-estimate">Payout: <strong>Up to 75% Market Value</strong></span>
-              </button>
-
-              <button class="condition-chip" data-condition="fair" onclick="selectConditionGrade('fair', this)">
-                <div class="chip-header">
-                  <span class="chip-grade">6 / 10</span>
-                  <strong class="chip-name">Fair / Heavy Use</strong>
-                </div>
-                <span class="chip-sub">Noticeable scuffs, fully working internals</span>
-                <span class="chip-estimate">Payout: <strong>Up to 60% Market Value</strong></span>
-              </button>
-
-              <button class="condition-chip" data-condition="for-parts" onclick="selectConditionGrade('for-parts', this)">
-                <div class="chip-header">
-                  <span class="chip-grade">3 / 10</span>
-                  <strong class="chip-name">For Parts / Faulty</strong>
-                </div>
-                <span class="chip-sub">Optical drive issue, loud fan, or no power</span>
-                <span class="chip-estimate">Payout: <strong>Hardware Scrap Valuation</strong></span>
-              </button>
-            </div>
-
-            <div class="condition-action-panel">
-              <div class="panel-left-notes">
-                <span class="condition-summary-text" id="condition-summary-note">Mint PS4 and PS5 units receive top cash payouts on the spot at our safe meetup locations.</span>
-              </div>
-              <a href="https://wa.me/2348012345678?text=Hello%20Legend%20Games,%20I%20want%20to%20sell/trade-in%20my%20console.%20Condition:%20Like%20New%20(10/10)" target="_blank" rel="noopener" class="btn-tradein-quote" id="tradein-whatsapp-btn">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
-                <span>Get Instant WhatsApp Trade-In Valuation</span>
-              </a>
-            </div>
+        <!-- Free FC 26 Guarantee Strip -->
+        <div class="config-fc-bundle-strip" id="config-fc-strip">
+          <div class="fc-strip-badge">FREE</div>
+          <div class="fc-strip-text">
+            <strong>Free FC26 bundle</strong>
+            <span>Free FC26 bundle with your PS4 or PS5. Selected automatically at checkout.</span>
           </div>
         </div>
-      </section>
 
-      <!-- =======================================================
-           MODULE 5: TRANSPARENT ORDER WORKFLOW & WHATSAPP CHAT
-           ======================================================= -->
-      <section class="legend-workflow-section">
-        <div class="workflow-grid">
-          <!-- 4-Step Timeline Guide -->
-          <div class="workflow-guide-pane">
-            <span class="section-eyebrow-tag">4-STEP SIMPLE PROCESS</span>
-            <h2 class="section-main-heading">How Lagos Gamers Order in Minutes</h2>
-            <p class="workflow-intro-p">No automated card deductions or delivery surprises. Every order is verified directly on WhatsApp, with video proofs and a scheduled public meetup.</p>
-            
-            <div class="order-steps-deck">
-              <div class="step-card">
-                <div class="step-badge">01</div>
-                <div class="step-content">
-                  <h4 class="step-title">Select Your Loadout</h4>
-                  <p class="step-desc">Pick verified game discs, hard disk storage capacity, or custom console packages.</p>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-badge">02</div>
-                <div class="step-content">
-                  <h4 class="step-title">Send WhatsApp Quote</h4>
-                  <p class="step-desc">1-click itemized summary generated automatically and sent directly to our team.</p>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-badge">03</div>
-                <div class="step-content">
-                  <h4 class="step-title">Safe Public Handover</h4>
-                  <p class="step-desc">Meet at verified locations (Ikeja City Mall, Lekki, Surulere, or Festac).</p>
-                </div>
-              </div>
-
-              <div class="step-card">
-                <div class="step-badge">04</div>
-                <div class="step-content">
-                  <h4 class="step-title">Inspect, Test &amp; Pay</h4>
-                  <p class="step-desc">₦0 advance payment. Bank transfer or cash only after 100% satisfaction.</p>
-                </div>
-              </div>
-            </div>
+        <!-- Add-ons & Live Quote Estimate Bar (hidden on desktop matching reference, kept for state) -->
+        <div class="config-addons-row" style="display:none;">
+          <div class="config-estimate-box">
+            <span class="estimate-label">Current Estimate</span>
+            <span class="estimate-price-val" id="home-config-total-display">₦780,000</span>
           </div>
-
-          <!-- Realistic WhatsApp Mobile Mockup -->
-          <div class="whatsapp-phone-mockup">
-            <div class="phone-chat-header">
-              <div class="phone-avatar">LG</div>
-              <div class="phone-contact-info">
-                <strong class="phone-contact-name">Legend Games Lagos Support</strong>
-                <span class="phone-status"><span class="status-online-dot"></span> Online · Replies in under 2 mins</span>
-              </div>
-              <div class="phone-verified-tag">✓ Verified</div>
-            </div>
-            
-            <div class="phone-messages-body">
-              <div class="chat-bubble incoming">
-                <p>Bro, is the FC26 really free with the PS4 Slim? Can we meet at Ikeja City Mall tomorrow?</p>
-                <span class="bubble-time">11:42 AM</span>
-              </div>
-
-              <div class="chat-bubble outgoing">
-                <p>Yes boss! 100% free with the console. We meet inside ICM food court. You will test the console, inspect both pads, and verify games before transfer. <strong>₦0 advance payment needed!</strong></p>
-                <span class="bubble-time">11:43 AM · <span class="blue-ticks">✓✓</span></span>
-              </div>
-
-              <div class="chat-bubble incoming">
-                <p>Clean! Add 1 extra pad and GTA V disc. I will be at ICM by 3pm today.</p>
-                <span class="bubble-time">11:45 AM</span>
-              </div>
-
-              <div class="chat-bubble outgoing">
-                <p>Locked in boss! Console packed and tested. See you at 3pm.</p>
-                <span class="bubble-time">11:46 AM · <span class="blue-ticks">✓✓</span></span>
-              </div>
-
-              <div class="chat-policy-pill">
-                <span>₦0 ADVANCE PAYMENT POLICY</span>
-              </div>
-            </div>
-
-            <div class="phone-chat-footer">
-              <a href="https://wa.me/2348012345678" target="_blank" rel="noopener" class="phone-cta-btn">
-                <span>Start WhatsApp Conversation Now →</span>
-              </a>
-            </div>
+          <div class="config-actions-group">
+            <button type="button" class="btn-primary-ember" onclick="addHomeConfigToBasket()">
+              <span>Add Console to Request</span>
+            </button>
+            <a href="../consoles/ps5/ps5.html" id="open-full-studio-link" class="btn-ghost-dark">Open Full Studio →</a>
           </div>
         </div>
-      </section>
 
-      <!-- =======================================================
-           MODULE 6: TRUST & SAFETY DECK
-           ======================================================= -->
-      <section class="legend-trust-deck">
-        <div class="trust-deck-header">
-          <span class="section-eyebrow-tag">PEACE OF MIND GUARANTEE</span>
-          <h2 class="section-main-heading">Why Lagos Gamers Trust Legend Games</h2>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         5. SHOP BY CATEGORY (4-Card Visual Grid)
+         ======================================================= -->
+    <section class="category-section-arena" aria-label="Shop By Category">
+      <div class="category-visual-grid">
+
+        <a href="../consoles/ps5/ps5.html" class="cat-tile-card">
+          <div class="cat-tile-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="14" y1="12" x2="14" y2="12.01"></line><line x1="18" y1="12" x2="18" y2="12.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
+          </div>
+          <div class="cat-tile-info">
+            <span class="cat-tile-title">PlayStation</span>
+            <span class="cat-tile-sub">PS3 · PS4 · PS5 Systems</span>
+          </div>
+          <span class="cat-tile-arrow">→</span>
+        </a>
+
+        <a href="../consoles/xbox/xbox.html" class="cat-tile-card">
+          <div class="cat-tile-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><circle cx="12" cy="10" r="4"></circle><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </div>
+          <div class="cat-tile-info">
+            <span class="cat-tile-title">Xbox Vault</span>
+            <span class="cat-tile-sub">Series X · Series S · One</span>
+          </div>
+          <span class="cat-tile-arrow">→</span>
+        </a>
+
+        <a href="../discs-only/discs-only.html" class="cat-tile-card">
+          <div class="cat-tile-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+          </div>
+          <div class="cat-tile-info">
+            <span class="cat-tile-title">Game Discs</span>
+            <span class="cat-tile-sub">130+ Original Physical Discs</span>
+          </div>
+          <span class="cat-tile-arrow">→</span>
+        </a>
+
+        <a href="../accessories/accessories.html" class="cat-tile-card">
+          <div class="cat-tile-icon-box">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+          </div>
+          <div class="cat-tile-info">
+            <span class="cat-tile-title">Accessories</span>
+            <span class="cat-tile-sub">Pads · Headsets · Cables</span>
+          </div>
+          <span class="cat-tile-arrow">→</span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. POPULAR PICKS & 24-HOUR DAILY DROP CATALOG
+         ======================================================= -->
+    <section class="catalog-section-arena" id="catalog-section" aria-label="Choose your games">
+
+      <div class="catalog-header-bar">
+        <div class="catalog-header-left">
+          <div class="catalog-title-row">
+            <span class="home-step-number">02</span>
+            <h2>What are you playing?</h2>
+            <span class="step-counter-badge" id="games-selected-counter">4 / 8 SELECTED</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 0 0;" id="catalog-count-badge">Pick your favorite games. We'll load them all on the console.</p>
         </div>
 
-        <div class="trust-cards-grid">
-          <div class="trust-card">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-            </div>
-            <h4>₦0 Advance Payment</h4>
-            <p>You never pay before you see the items. Inspect games and test consoles in person before making payment.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            </div>
-            <h4>Safe Public Handover</h4>
-            <p>Meetups in verified, safe public locations across Ikeja, Lekki, Surulere, Festac, and Abuja.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 15 10 13 14 11 14 9 10"></polygon><circle cx="12" cy="12" r="4"></circle></svg>
-            </div>
-            <h4>Free FC Edition Included</h4>
-            <p>All PlayStation 4 and 5 console purchases automatically include the latest annual football edition at no extra charge.</p>
-          </div>
-
-          <div class="trust-card">
-            <div class="trust-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-            </div>
-            <h4>Direct WhatsApp Confirmation</h4>
-            <p>Live responses in minutes with video proof of working discs and consoles sent directly upon request.</p>
-          </div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <!-- =========================================================
-       MASTER STOREFRONT FOOTER
-       ========================================================= -->
-  <footer class="legend-master-footer">
-    <div class="site-container">
-      <!-- Concierge Banner -->
-      <div class="footer-concierge-banner">
-        <div class="concierge-left-text">
-          <span class="concierge-tag">DIRECT LAGOS CONCIERGE</span>
-          <h3 class="concierge-title">Ready to upgrade your console or pick your next loadout?</h3>
-          <p class="concierge-sub">Safe public meetups at Ikeja City Mall, Lekki, Surulere, and Festac. ₦0 advance payment.</p>
-        </div>
-        <div class="concierge-right-action">
-          <a href="https://wa.me/2348012345678?text=Hello%20Legend%20Games,%20I%20have%20an%20inquiry%20about%20consoles%20and%20games." target="_blank" rel="noopener" class="footer-whatsapp-cta">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
-            <span>Chat on WhatsApp</span>
-          </a>
-          <span class="concierge-hours">Mon - Sat: 9am - 8pm · Sun: 1pm - 6pm</span>
+        <!-- Sorting selector -->
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select id="catalog-sort-select" class="form-select" onchange="handleCatalogSort(this.value)" style="padding:7px 12px;font-size:0.8rem;background:var(--bg-card);border:1px solid var(--border-light);border-radius:var(--radius-sm);color:var(--text-primary);cursor:pointer;">
+            <option value="default">Sorted by popular in Nigeria</option>
+            <option value="rating_desc">Top Rated (★ 9.5+)</option>
+            <option value="disc_price_asc">Disc Price: Low to High</option>
+            <option value="disc_price_desc">Disc Price: High to Low</option>
+            <option value="mod_price_asc">Modded Price: Lowest</option>
+            <option value="title_asc">Title: A to Z</option>
+          </select>
         </div>
       </div>
 
-      <!-- 4-Column Directory Grid -->
-      <div class="footer-directory-grid">
-        <!-- Col 1: Brand & Logistics -->
-        <div class="footer-col brand-col">
-          <div class="footer-brand-header">
-            <div class="brand-badge-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            </div>
-            <span class="brand-title">LEGEND<span class="brand-accent">GAMES</span></span>
-          </div>
-          <p class="footer-about-text">
-            Nigeria's verified gaming studio for authentic PlayStation &amp; Xbox consoles, 130+ verified optical discs, external hard drive loading, and instant trade-in cash payouts.
-          </p>
-          <div class="footer-meetup-tags">
-            <span class="meetup-label">Safe Meetup Hubs:</span>
-            <div class="hub-pills">
-              <span class="hub-pill">Ikeja City Mall</span>
-              <span class="hub-pill">Lekki Phase 1</span>
-              <span class="hub-pill">Surulere</span>
-              <span class="hub-pill">Festac Town</span>
-              <span class="hub-pill">Abuja Central</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Col 2: Vault & Hardware -->
-        <div class="footer-col">
-          <h4 class="footer-col-title">Hardware &amp; Catalog</h4>
-          <ul class="footer-links-list">
-            <li><a href="../consoles/ps5/ps5.html">PlayStation 5 Slim Studio</a></li>
-            <li><a href="../consoles/ps4/ps4.html">PS4 Slim 1TB GoldHEN</a></li>
-            <li><a href="../discs-only/discs-only.html">130+ Physical Discs Vault</a></li>
-            <li><a href="../disk/disk.html">Hard Disk Game Loading</a></li>
-            <li><a href="../pc-games/pc-games.html">PC Master Library</a></li>
-            <li><a href="../accessories/accessories.html">DualSense &amp; Controllers</a></li>
-            <li><a href="../wraps/wraps.html">Console Wraps &amp; Skins</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Services & Trade-In -->
-        <div class="footer-col">
-          <h4 class="footer-col-title">Trade-In &amp; Orders</h4>
-          <ul class="footer-links-list">
-            <li><a href="#condition-chips-grid">Sell Your Console</a></li>
-            <li><a href="#condition-chips-grid">Instant Cash Valuation</a></li>
-            <li><a href="../price-list/price-list.html">Master Price Catalog</a></li>
-            <li><a href="../cart/cart.html">Request Loadout Basket</a></li>
-            <li><a href="../discs-only/discs-only.html?view=wishlist">Saved Wishlist</a></li>
-            <li><a href="https://wa.me/2348012345678" target="_blank" rel="noopener">Request Custom Game Title</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 4: Non-Negotiables & Disclaimers -->
-        <div class="footer-col disclaimer-col">
-          <h4 class="footer-col-title">Trust &amp; Disclaimers</h4>
-          <div class="footer-disclaimer-card">
-            <strong class="disclaimer-heading">₦0 Advance Payment</strong>
-            <p>We do not request payment prior to physical handover. Inspect discs, test systems, and verify games in person before transferring funds.</p>
-          </div>
-          <div class="footer-disclaimer-card psn">
-            <strong class="disclaimer-heading">PSN Offline Restriction</strong>
-            <p>GoldHEN modded systems are strictly for offline play. Connecting modded consoles to PlayStation Network carries a risk of permanent Sony account or console restrictions.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Bar -->
-      <div class="footer-bottom-bar">
-        <div class="footer-copy-text">
-          <span>&copy; 2026 Legend Games Lagos. All rights reserved.</span>
-          <span class="currency-tag">All transactions denominated in Nigerian Naira (₦).</span>
-        </div>
-        <div class="footer-bottom-links">
-          <a href="../price-list/price-list.html">Price List</a>
-          <span class="sep">·</span>
-          <a href="../cart/cart.html">Quote Basket</a>
-          <span class="sep">·</span>
-          <a href="../admin/login.html" style="opacity: 0.75;" title="Restricted Staff Operations Command Center">Staff Terminal 🔒</a>
-          <span class="sep">·</span>
-          <a href="#catalog-section">Back to Top ↑</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =========================================================
-       7. QUICK VIEW / GAME DETAILS MODAL
-       ========================================================= -->
-  <div id="g2a-game-modal" class="legend-modal-backdrop" style="display:none;" onclick="closeGameModal(event)">
-    <div class="legend-modal-window" onclick="event.stopPropagation()">
-      <button class="modal-close-trigger" onclick="closeGameModal()" title="Close Modal">×</button>
-      <div class="modal-layout-grid">
-        <div class="modal-poster-pane">
-          <img id="modal-game-cover" src="" alt="Game Poster" class="modal-cover-graphic">
-          <div class="modal-platform-pill" id="modal-game-platforms">PS4 · PC</div>
-        </div>
-        <div class="modal-details-pane">
-          <div class="modal-meta-strip">
-            <span class="modal-badge-pill" id="modal-game-badge">Featured</span>
-            <span class="modal-score" id="modal-game-rating">★ 9.8</span>
-          </div>
-          <h2 class="modal-title-text" id="modal-game-title">Game Title</h2>
-          <p class="modal-genre-text" id="modal-game-genre">Action Adventure</p>
-          <p class="modal-desc-text" id="modal-game-desc">Game description will appear here.</p>
-
-          <div class="modal-specs-rack">
-            <div class="spec-tile">
-              <span class="spec-k">PS4 Storage</span>
-              <span class="spec-v" id="modal-ps4-size">45 GB</span>
-            </div>
-            <div class="spec-tile">
-              <span class="spec-k">PC Storage</span>
-              <span class="spec-v" id="modal-pc-size">50 GB</span>
-            </div>
-            <div class="spec-tile">
-              <span class="spec-k">Release Year</span>
-              <span class="spec-v" id="modal-game-year">2023</span>
-            </div>
-          </div>
-
-          <!-- Dual Format Selector in Modal -->
-          <div class="modal-format-toggle-deck">
-            <div class="modal-format-card selected" id="opt-disc" onclick="selectModalOption('disc')">
-              <div class="format-card-left">
-                <input type="radio" name="modal-format" checked>
-                <div>
-                  <strong>Original Physical Disc</strong>
-                  <span>Boxed case &amp; tested optical disc</span>
-                </div>
-              </div>
-              <div class="format-card-price" id="modal-disc-price">₦18,000</div>
-            </div>
-
-            <div class="modal-format-card" id="opt-modded" onclick="selectModalOption('modded')">
-              <div class="format-card-left">
-                <input type="radio" name="modal-format">
-                <div>
-                  <strong>Offline HEN / Modded Install</strong>
-                  <span>Digital package for modded consoles</span>
-                </div>
-              </div>
-              <div class="format-card-price modded" id="modal-modded-price">₦2,000</div>
-            </div>
-          </div>
-
-          <button class="btn-modal-add" id="modal-add-cart-btn" onclick="addModalGameToCart()">
-            + Add to Request Loadout
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       8. FLOATING LIVE LOADOUT & DRIVE RACK DECK (BOTTOM BAR)
-       ========================================================= -->
-  <div class="legend-floating-loadout" id="floating-loadout-deck">
-    <div class="site-container loadout-inner">
-      <div class="loadout-summary">
-        <div class="loadout-count-badge">
-          <svg class="loadout-count-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="8" cy="12" r="2"></circle><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="14" y1="12" x2="14" y2="12.01"></line><line x1="18" y1="12" x2="18" y2="12.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line></svg>
-          <span id="loadout-count-text">0 items in loadout</span>
-        </div>
-        <div class="loadout-drive-meter">
-          <div class="loadout-drive-info">
-            <span class="drive-target-name" id="loadout-drive-name">500GB Drive:</span>
-            <span class="drive-gb-used" id="loadout-drive-gb">0 GB / 500 GB (0%)</span>
-          </div>
-          <div class="loadout-mini-track">
-            <div class="loadout-mini-fill" id="loadout-mini-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="loadout-actions">
-        <div class="loadout-price-box">
-          <span class="loadout-price-lbl">Quote Total:</span>
-          <strong class="loadout-price-val" id="loadout-price-val">₦0</strong>
-        </div>
-        <button class="loadout-whatsapp-btn" onclick="sendWhatsAppQuoteDirect()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
-          <span>Send WhatsApp Request</span>
+      <div class="firmware-mode-grid" id="home-config-mode" aria-label="Choose a game installation mode">
+        <button type="button" class="firmware-mode-card active" id="mode-stock-card" onclick="selectHomeConfigMode('stock')">
+          <span>
+            <span class="mode-card-title">Online Games</span>
+            <span class="mode-card-sub">PSN account ready</span>
+          </span>
         </button>
-        <a href="../cart/cart.html" class="loadout-review-link">Review Basket →</a>
+        <button type="button" class="firmware-mode-card" id="mode-modded-card" onclick="selectHomeConfigMode('modded')">
+          <span>
+            <span class="mode-card-title">Offline Games</span>
+            <span class="mode-card-sub">Loaded on console</span>
+          </span>
+        </button>
       </div>
+      <p class="home-step-note">Online games require PlayStation Network and an active subscription. Offline modding is available on select console/firmware.</p>
+
+      <div class="catalog-search-row">
+        <div class="header-search-wrap">
+          <div class="omni-search-input-box">
+            <div class="search-icon-prefix">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+            <input type="text" id="g2a-search-input" class="omni-search-input" placeholder="Search games..." oninput="handleG2ASearch(this.value)" autocomplete="off" aria-label="Search games">
+            <button class="search-clear-btn" id="search-clear-btn" onclick="clearSearchInput()" title="Clear search">×</button>
+          </div>
+          <div id="g2a-autocomplete-results" class="search-autocomplete-drawer" style="display:none;"></div>
+        </div>
+        <div class="mobile-search-strip">
+          <div style="position:relative;">
+            <div class="omni-search-input-box">
+              <div class="search-icon-prefix">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </div>
+              <input type="text" id="g2a-search-input-mobile" class="omni-search-input" placeholder="Search games..." oninput="handleG2ASearchMobile(this.value)" aria-label="Search games">
+            </div>
+            <div id="g2a-autocomplete-results-mobile" class="search-autocomplete-drawer" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-nav-tabs-bar">
+        <button type="button" class="v-tab-btn active" onclick="filterGamesByTab('featured', this)">All Games</button>
+        <button type="button" class="v-tab-btn" onclick="filterGamesByTab('bestsellers', this)">PlayStation 5</button>
+        <button type="button" class="v-tab-btn" onclick="filterGamesByTab('goty', this)">Top Rated</button>
+        <button type="button" class="v-tab-btn" onclick="filterGamesByTab('sports', this)">Sports &amp; FC</button>
+        <button type="button" class="v-tab-btn" onclick="filterGamesByTab('modded_budget', this)">Offline Packs</button>
+      </div>
+
+      <!-- Products Grid (Rendered by home.js) -->
+      <div class="catalog-games-grid" id="g2a-games-grid">
+        <!-- Injected dynamically by home.js -->
+      </div>
+
+      <!-- Empty Notice -->
+      <div id="no-games-found" style="display:none;text-align:center;padding:48px 20px;background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);margin-bottom:20px;">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="1.5" style="margin-bottom:12px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <h3 style="font-family:var(--font-heading);font-size:1.1rem;color:#ffffff;margin-bottom:4px;">No matching games found</h3>
+        <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:14px;">Try searching for another title, or let us source it for you on WhatsApp.</p>
+        <button type="button" class="btn-primary-ember" onclick="clearSearchInput()">View All Games</button>
+      </div>
+
+      <!-- Load More Action & Sourcing Request -->
+      <div class="catalog-footer-actions" id="catalog-footer-actions" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px;">
+        <button type="button" class="btn-ghost-dark" id="load-more-games-btn" onclick="loadMoreGames()">
+          <span>See all 148 Games ↓</span>
+        </button>
+        <p class="catalog-sourcing-prompt" style="font-size:0.75rem;color:var(--text-secondary);margin:0;">
+          Can't find your game? We'll source it for you. 
+          <a href="javascript:void(0)" onclick="openWhatsApp('Hi Legend Games, I want to request a game title: ')" style="color:var(--home-green);text-decoration:none;font-weight:700;">Request a title →</a>
+        </p>
+      </div>
+
+    </section>
+
+    <section class="home-step-panel" id="drive-step" aria-labelledby="drive-step-title">
+      <div class="home-step-heading">
+        <span class="home-step-number">03</span>
+        <div>
+          <h2 id="drive-step-title">Make room for the good stuff.</h2>
+          <p>Choose a drive size for your extra games.</p>
+        </div>
+      </div>
+      <div class="home-drive-options" id="home-drive-options"></div>
+      <div class="home-storage-readout" aria-live="polite">
+        <div class="storage-readout-top">
+          <span class="storage-status-title">Space left (games): <strong id="storage-used-stat">580 GB / 825 GB used</strong></span>
+        </div>
+        <div class="home-storage-track"><span id="home-storage-fill"></span></div>
+        <strong id="home-storage-label">245 GB available</strong>
+        <small>Plenty of room for more games, capture, and system updates.</small>
+        <small id="home-drive-platform-note"></small>
+      </div>
+    </section>
+
+    <section class="home-step-panel" id="wrap-step" aria-labelledby="wrap-step-title">
+      <div class="home-step-heading">
+        <span class="home-step-number">04</span>
+        <div>
+          <h2 id="wrap-step-title">Your console. Your finish.</h2>
+          <p>Keep it original or add a custom wrap.</p>
+        </div>
+      </div>
+      <div class="home-wrap-options" id="home-wrap-options"></div>
+      <p class="home-step-note">Custom wraps installed in house. Free finish on PS4/Xbox.</p>
+    </section>
+
+      </div>
+
+      <aside class="setup-summary-sidebar" aria-labelledby="setup-summary-title">
+        <div class="summary-order-card">
+          <div class="summary-panel-heading">
+            <h2 id="setup-summary-title">Your setup</h2>
+            <button type="button" class="summary-reset-btn" onclick="resetHomeSetupSummary()">Reset summary</button>
+          </div>
+          <div class="summary-console-row">
+            <img class="summary-console-image" src="https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&amp;fit=crop&amp;w=320&amp;q=80" alt="PlayStation 5 console" loading="lazy">
+            <div>
+              <strong id="summary-console-name">PS5 Slim Disc</strong>
+              <span id="summary-console-mode">1TB Hard Drive | 1 Controller</span>
+              <span class="summary-tested-badge">Tested and guaranteed</span>
+            </div>
+          </div>
+
+          <div class="summary-mini-covers" id="summary-mini-covers">
+            <img src="../shared/assets/covers/gta-v.jpg" alt="GTA V" class="summary-mini-cover" onerror="this.style.display='none'">
+            <img src="../shared/assets/covers/god-of-war.jpg" alt="God of War" class="summary-mini-cover" onerror="this.style.display='none'">
+            <img src="../shared/assets/covers/rdr-2.jpg" alt="Red Dead 2" class="summary-mini-cover" onerror="this.style.display='none'">
+            <img src="../shared/assets/covers/ea-sports-fc-26.jpg" alt="FC 26" class="summary-mini-cover" onerror="this.style.display='none'">
+          </div>
+
+          <div class="summary-breakdown" id="home-summary-lines" aria-live="polite"></div>
+          <p class="home-summary-psn-warning" id="home-summary-psn-warning" hidden></p>
+          <div class="summary-estimate-row">
+            <span>Estimated total</span>
+            <strong id="home-summary-total">₦841,000</strong>
+          </div>
+          <p class="summary-panel-intro">No hidden extras · No spam. Once confirmed on WhatsApp, we'll arrange your handover.</p>
+          <button type="button" class="btn-primary-ember summary-add-btn" onclick="addHomeSetupToBasket()">Finalize on WhatsApp</button>
+          <p class="summary-panel-footnote">No pre-payment required to place an order</p>
+        </div>
+
+        <!-- Sidebar Companion 1: Trade-In (Matching Reference Mockup) -->
+        <div class="sidebar-companion-card sidebar-tradein-card">
+          <div class="companion-card-header">
+            <h3>Old console, New hand.</h3>
+            <p>Trade in your current console and pay the difference.</p>
+          </div>
+          <button type="button" class="companion-action-link" onclick="location.href='../trade-in/trade-in.html'">Estimate trade-in value →</button>
+          <div class="companion-quick-item">
+            <img src="https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&amp;fit=crop&amp;w=120&amp;q=80" alt="PS4 Pro" class="quick-item-thumb">
+            <div class="quick-item-info">
+              <strong>PS4 Pro 1TB Console</strong>
+              <span>Trade-in value ₦120,000</span>
+            </div>
+            <button type="button" class="quick-item-add-btn" onclick="addTradeInToSummary('ps4-pro')">+ Add</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Companion 2: Safe Hands Meetups (Matching Reference Mockup) -->
+        <div class="sidebar-companion-card sidebar-safe-hands-card">
+          <div class="companion-card-header">
+            <h3>Lagos — Safe hands.</h3>
+            <p>Meet in a public place. Test your setup. Leave with confidence.</p>
+          </div>
+          <ul class="safe-hands-hubs-list">
+            <li>• Ikeja City Mall</li>
+            <li>• Maryland Mall</li>
+            <li>• The Palms, Lekki</li>
+          </ul>
+          <p class="safe-hands-note">Inspected at safe meeting points. Test every model and game before you leave.</p>
+          <a href="javascript:void(0)" onclick="openWhatsApp('Hi Legend Games, I have a question about meeting points in Lagos.')" class="safe-hands-wa-link">Need help? Talk to us on WhatsApp →</a>
+        </div>
+      </aside>
     </div>
-  </div>
+
+    <!-- =======================================================
+         GIANT BRANDING FOOTER (Matching Reference Mockup)
+         ======================================================= -->
+    <footer class="site-footer">
+      <div class="footer-top-row">
+        <span class="footer-brand-title">LEGEND GAMES — NAIJAPLAY</span>
+        <span class="footer-tagline">Good games. No stories.</span>
+      </div>
+
+      <div class="footer-giant-wordmark">LEGEND.</div>
+
+      <div class="footer-bottom-disclaimer">
+        Independent reseller based in Lagos/Nigeria. Confirm availability before payment.
+      </div>
+    </footer>
+
+  </main>
 
   <!-- =========================================================
-       9. TRAILER PREVIEW MODAL
+       11. FLOATING LOADOUT DOCK (Shown when cart has items)
+       ========================================================= -->
+  <aside class="floating-loadout-dock" id="floating-loadout-deck" aria-label="Current Request Loadout">
+    <div class="loadout-dock-inner">
+      <div class="loadout-summary-info">
+        <span class="loadout-count-pill" id="loadout-count-text">0 items</span>
+        <span class="loadout-price-pill" id="loadout-price-val">₦0</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="loadout-cta-btn" onclick="sendWhatsAppQuoteDirect()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
+          <span>Send Quote Request</span>
+        </button>
+        <a href="../cart/cart.html" class="btn-ghost-dark" style="padding:10px 14px;font-size:0.82rem;">Review →</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       12. TRAILER PREVIEW MODAL
        ========================================================= -->
   <div class="trailer-modal-backdrop" id="modal-trailer-player" onclick="closeTrailerModal(event)">
     <div class="trailer-modal-dialog" onclick="event.stopPropagation()">
       <div class="trailer-modal-header">
         <div class="trailer-title-wrap">
-          <span class="trailer-badge">OFFICIAL TRAILER</span>
-          <h3 class="trailer-game-title" id="trailer-title-text">The Last of Us Part I — Official Trailer</h3>
+          <h3 id="trailer-title-text">Official Gameplay Trailer</h3>
         </div>
         <button type="button" class="trailer-close-btn" onclick="closeTrailerModal()" aria-label="Close Trailer">✕</button>
       </div>
@@ -1061,20 +542,294 @@
   </div>
 
   <!-- =========================================================
-       10. FLAT PROFESSIONAL WHATSAPP DESK (BOTTOM-RIGHT)
+       13. GAME DETAIL MODAL
        ========================================================= -->
-  <a href="https://wa.me/2348000000000?text=Hello%20Legend%20Games,%20I%20have%20an%20inquiry." class="flat-whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Direct WhatsApp Support" title="Chat with Legend Games on WhatsApp">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
-  </a>
+  <div class="legend-modal-backdrop" id="modal-game-detail" onclick="closeGameModal(event)">
+    <div class="legend-modal-box" onclick="event.stopPropagation()">
+      <div class="legend-modal-header">
+        <div class="legend-modal-icon icon-cyan">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        </div>
+        <div>
+          <h3 class="legend-modal-title" id="modal-game-title">Game Details</h3>
+          <span class="legend-modal-sub" id="modal-game-genre">Action Adventure</span>
+        </div>
+        <button type="button" class="modded-modal-close-btn" onclick="closeGameModal()" style="margin-left:auto;" aria-label="Close modal">✕</button>
+      </div>
+
+      <div style="margin-bottom:14px;border-radius:12px;overflow:hidden;max-height:220px;">
+        <img id="modal-game-cover" src="" alt="Game Artwork" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+
+      <p id="modal-game-desc" style="font-size:0.84rem;color:var(--text-secondary);line-height:1.45;margin-bottom:16px;">
+        Detailed game description...
+      </p>
+
+      <div class="legend-modal-summary">
+        <div class="legend-modal-row">
+          <span class="row-label">Physical Disc Price:</span>
+          <span class="row-val" id="modal-disc-price" style="color:var(--accent-primary);">₦0</span>
+        </div>
+        <div class="legend-modal-row">
+          <span class="row-label">Modded Install (HEN):</span>
+          <span class="row-val" id="modal-mod-price" style="color:var(--accent-green);">₦2,000</span>
+        </div>
+        <div class="legend-modal-row">
+          <span class="row-label">Storage Required:</span>
+          <span class="row-val" id="modal-game-size">45 GB</span>
+        </div>
+      </div>
+
+      <div class="legend-modal-actions">
+        <button type="button" class="legend-modal-btn-cancel" onclick="closeGameModal()">Cancel</button>
+        <button type="button" class="btn-primary-ember" id="modal-add-btn" style="flex:1.5;justify-content:center;" onclick="addModalGameToCart()">
+          <span>Add to Request Basket</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- Scripts -->
-  <script src="../shared/data/consoles.js"></script>
-  <script src="../shared/data/games.js"></script>
-  <script src="../shared/data/accessories.js"></script>
-  <script src="../shared/data/disks.js"></script>
-  <script src="../shared/data/bundles.js"></script>
-  <script src="../shared/data/wraps.js"></script>
-  <script src="../shared/shared.js?v=13"></script>
-  <script src="home.js?v=13"></script>
+  <script src="../shared/data/consoles.js?v=20260601"></script>
+  <script src="../shared/data/games.js?v=20260601"></script>
+  <script type="module" src="../shared/catalog-sync.js?v=20260601"></script>
+  <script src="../shared/data/accessories.js?v=20260601"></script>
+  <script src="../shared/data/disks.js?v=20260601"></script>
+  <script src="../shared/data/bundles.js?v=20260601"></script>
+  <script src="../shared/data/wraps.js?v=20260601"></script>
+  <script src="../shared/fuzzy-search.js?v=20260601"></script>
+  <script src="../shared/shared.js?v=20260601"></script>
+  <script src="home.js?v=20260601"></script>
+
+  <!-- Interactive Home Configurator Helper -->
+  <script>
+    const homePlatformNames = { ps4: 'PS4', ps5: 'PS5', xbox: 'Xbox', ps3: 'PS3' };
+    const homeVariantNames = { slim: 'Slim Disc', fat: 'Original', pro: 'Slim' };
+    const HomeConfig = {
+      platform: 'ps5',
+      mode: 'stock',
+      variant: 'slim',
+      condition: 'used',
+      basePrice: 780000,
+
+      prices: {
+        ps4: { slim: 420000, fat: 360000, pro: 520000 },
+        ps5: { slim: 780000, fat: 690000, pro: 990000 },
+        xbox: { slim: 380000, fat: 280000, pro: 720000 },
+        ps3: { slim: 125000, fat: 95000, pro: 145000 }
+      }
+    };
+
+    function switchShowcaseThumb(src, btn) {
+      const mainImg = document.getElementById('showcase-main-img');
+      if (mainImg) mainImg.src = src;
+      document.querySelectorAll('.showcase-thumb-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    function selectConsoleEdition(edition, price, btn) {
+      HomeConfig.variant = edition;
+      document.querySelectorAll('#edition-pill-group .showcase-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateHomeConfigPrice();
+    }
+
+    function selectConsoleCondition(condition, btn) {
+      HomeConfig.condition = condition;
+      document.querySelectorAll('#condition-pill-group .showcase-pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      updateHomeConfigPrice();
+    }
+
+    function resetHomeSetupSummary() {
+      if (typeof LegendCart !== 'undefined') {
+        LegendCart.clear();
+      }
+      if (window.HomeSetupState) {
+        HomeSetupState.driveId = null;
+        HomeSetupState.wrapId = null;
+      }
+      if (typeof initHomeSetupOptions === 'function') initHomeSetupOptions();
+      if (typeof updateHomeSetupSummary === 'function') updateHomeSetupSummary();
+      if (window.showToast) showToast('Order summary reset.');
+    }
+
+    function addTradeInToSummary(model) {
+      if (typeof LegendTradeIn !== 'undefined') {
+        LegendTradeIn.set({
+          model: model,
+          condition: 'good',
+          estimatedValue: 120000
+        });
+      }
+      if (window.showToast) showToast('PS4 Pro trade-in credit of ₦120,000 applied!');
+      if (typeof updateHomeSetupSummary === 'function') updateHomeSetupSummary();
+    }
+
+    function selectHomeConfigPlatform(plat, btn) {
+      const hasOfflineGames = typeof LegendCart !== 'undefined' && LegendCart.getItems().some(item => item.type === 'game_modded');
+      if (plat !== 'ps4' && hasOfflineGames) {
+        if (window.showToast) showToast('Remove the offline-modified games from your request before changing to another console.');
+        return;
+      }
+      HomeConfig.platform = plat;
+      document.querySelectorAll('#home-config-platforms .platform-seg-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const prices = HomeConfig.prices[plat] || HomeConfig.prices.ps4;
+      const variantSlim = document.getElementById('price-variant-slim');
+      const variantFat = document.getElementById('price-variant-fat');
+      const variantPro = document.getElementById('price-variant-pro');
+      if (variantSlim) variantSlim.textContent = formatNaira(prices.slim);
+      if (variantFat) variantFat.textContent = formatNaira(prices.fat);
+      if (variantPro) variantPro.textContent = formatNaira(prices.pro);
+
+      const mainImg = document.getElementById('showcase-main-img');
+      if (mainImg) {
+        if (plat === 'ps5') mainImg.src = 'https://images.unsplash.com/photo-1606813907291-d86efa9b94db?auto=format&fit=crop&w=700&q=85';
+        else if (plat === 'ps4') mainImg.src = 'https://images.unsplash.com/photo-1507457379470-08b800bebc67?auto=format&fit=crop&w=700&q=85';
+        else if (plat === 'xbox') mainImg.src = 'https://images.unsplash.com/photo-1621259182978-fbf93132d53d?auto=format&fit=crop&w=700&q=85';
+        else mainImg.src = 'https://images.unsplash.com/photo-1526509867162-5b0c0d1b4b33?auto=format&fit=crop&w=700&q=85';
+      }
+
+      const studioLink = document.getElementById('open-full-studio-link');
+      if (studioLink) {
+        if (plat === 'ps5') studioLink.href = '../consoles/ps5/ps5.html';
+        else if (plat === 'ps4') studioLink.href = '../consoles/ps4/ps4.html';
+        else if (plat === 'xbox') studioLink.href = '../consoles/xbox/xbox.html';
+        else if (plat === 'ps3') studioLink.href = '../consoles/ps3/ps3.html';
+      }
+
+      const fcStrip = document.getElementById('config-fc-strip');
+      if (fcStrip) {
+        fcStrip.style.display = (plat === 'ps4' || plat === 'ps5') ? 'flex' : 'none';
+      }
+
+      const fcStatus = document.getElementById('summary-fc-status');
+      if (fcStatus) {
+        fcStatus.textContent = (plat === 'ps4' || plat === 'ps5') ? 'Included' : 'Not included';
+        fcStatus.classList.toggle('summary-included', plat === 'ps4' || plat === 'ps5');
+      }
+
+      const moddedCard = document.getElementById('mode-modded-card');
+      if (moddedCard) {
+        moddedCard.disabled = plat !== 'ps4';
+        moddedCard.setAttribute('aria-disabled', String(plat !== 'ps4'));
+      }
+      if (plat !== 'ps4' && HomeConfig.mode === 'modded') {
+        HomeConfig.mode = 'stock';
+        resetUnaddedModdedFormats();
+        document.getElementById('mode-stock-card').classList.add('active');
+        if (moddedCard) moddedCard.classList.remove('active');
+      }
+      renderHomeWrapOptions();
+      updateHomeControllerOffer();
+      updateHomeStoragePreview();
+      updateHomeGameModeAvailability();
+      updateHomeConfigPrice();
+    }
+
+    function selectHomeConfigMode(mode) {
+      if (mode === 'modded' && HomeConfig.platform !== 'ps4') {
+        if (window.showToast) showToast('Offline-modified installs are only available for eligible PS4 firmware.');
+        return;
+      }
+      const hasOfflineGames = typeof LegendCart !== 'undefined' && LegendCart.getItems().some(item => item.type === 'game_modded');
+      if (mode === 'stock' && hasOfflineGames) {
+        if (window.showToast) showToast('Remove offline-modified games from your request before switching to Online-Added.');
+        return;
+      }
+      HomeConfig.mode = mode;
+      if (mode === 'stock') resetUnaddedModdedFormats();
+      document.getElementById('mode-stock-card').classList.toggle('active', mode === 'stock');
+      document.getElementById('mode-modded-card').classList.toggle('active', mode === 'modded');
+      updateHomeGameModeAvailability();
+      updateHomeConfigPrice();
+    }
+
+    function selectHomeConfigVariant(variant, price, el) {
+      HomeConfig.variant = variant;
+      document.querySelectorAll('#home-config-variants .variant-card').forEach(c => c.classList.remove('active'));
+      if (el) el.classList.add('active');
+      updateHomeConfigPrice();
+    }
+
+    function updateHomeConfigPrice() {
+      const platPrices = HomeConfig.prices[HomeConfig.platform] || HomeConfig.prices.ps4;
+      let total = platPrices[HomeConfig.variant] || 420000;
+      if (HomeConfig.mode === 'modded') {
+        total += 25000; // Modded pre-installed games pack fee
+      }
+      HomeConfig.basePrice = total;
+      document.getElementById('price-variant-slim').textContent = formatNaira(platPrices.slim);
+      document.getElementById('price-variant-fat').textContent = formatNaira(platPrices.fat);
+      document.getElementById('price-variant-pro').textContent = formatNaira(platPrices.pro);
+      const showcasePrice = document.getElementById('showcase-price-display');
+      if (showcasePrice) showcasePrice.textContent = formatNaira(total);
+      const display = document.getElementById('home-config-total-display');
+      if (display) display.textContent = formatNaira(total);
+      const summaryPrice = document.getElementById('summary-console-price');
+      if (summaryPrice) summaryPrice.textContent = formatNaira(total);
+      const summaryName = document.getElementById('summary-console-name');
+      if (summaryName) summaryName.textContent = `${homePlatformNames[HomeConfig.platform] || 'PS4'} ${homeVariantNames[HomeConfig.variant] || 'Slim'}`;
+      const summaryMode = document.getElementById('summary-console-mode');
+      if (summaryMode) summaryMode.textContent = HomeConfig.mode === 'modded' ? 'Offline-modified · PSN restricted' : 'Original · PSN safe';
+      const summaryImage = document.querySelector('.summary-console-image');
+      if (summaryImage) {
+        const consoleImage = window.CONSOLES_DATA?.[HomeConfig.platform]?.image;
+        if (consoleImage) {
+          summaryImage.hidden = false;
+          summaryImage.src = consoleImage;
+          summaryImage.alt = `${homePlatformNames[HomeConfig.platform] || 'Console'} console`;
+          summaryImage.onerror = () => {
+            summaryImage.hidden = true;
+            console.error(`[Home setup] Could not load the ${HomeConfig.platform} console image.`);
+          };
+        } else {
+          summaryImage.hidden = true;
+          console.error(`[Home setup] No image is configured for ${HomeConfig.platform}.`);
+        }
+      }
+      updateHomeControllerOffer();
+      if (typeof window.updateHomeSetupSummary === 'function') window.updateHomeSetupSummary();
+    }
+
+    function addHomeConfigToBasket(quiet = false) {
+      const platformNames = { ps4: 'PlayStation 4', ps5: 'PlayStation 5', xbox: 'Xbox', ps3: 'PlayStation 3' };
+      const variantNames = { slim: 'Slim Edition', fat: 'Standard (Fat)', pro: 'Pro Edition' };
+
+      const pName = platformNames[HomeConfig.platform] || 'PlayStation 4';
+      const vName = variantNames[HomeConfig.variant] || 'Slim';
+      const modeTitle = HomeConfig.mode === 'modded' ? 'Hacked / Modded (Preloaded Games)' : 'Original Stock (Online PSN)';
+      const consoleImage = window.CONSOLES_DATA?.[HomeConfig.platform]?.image;
+      if (!consoleImage) console.error(`[Home setup] No image is configured for ${HomeConfig.platform}.`);
+
+      const consoleItem = {
+        source: 'home-setup',
+        type: 'console',
+        platform: HomeConfig.platform,
+        title: `${pName} ${vName}`,
+        name: `${pName} ${vName}`,
+        variant: vName,
+        mode: HomeConfig.mode,
+        modeTitle: modeTitle,
+        freeFC: (HomeConfig.platform === 'ps4' || HomeConfig.platform === 'ps5'),
+        price: HomeConfig.basePrice,
+        totalPrice: HomeConfig.basePrice,
+        cover: consoleImage
+      };
+      upsertHomeSetupItem(consoleItem);
+
+      if (!quiet && window.showToast) {
+        showToast(`Added ${pName} ${vName} to your request.`);
+      }
+    }
+
+    document.getElementById('mode-modded-card').disabled = HomeConfig.platform !== 'ps4';
+    document.getElementById('mode-modded-card').setAttribute('aria-disabled', String(HomeConfig.platform !== 'ps4'));
+    window.HomeConfig = HomeConfig;
+    updateHomeConfigPrice();
+  </script>
+
 </body>
 </html>

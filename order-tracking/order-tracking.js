@@ -81,7 +81,7 @@ const OrderTracker = {
           <div class="timeline-step">
             <div class="timeline-dot"></div>
             <strong>4. Meetup Handover &amp; Payment</strong>
-            <span>Meet at safe public location in Lagos, inspect and pay</span>
+            <span>Meet at safe public location in Ogbate, Enugu, inspect and pay</span>
           </div>
         </div>
 

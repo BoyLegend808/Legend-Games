@@ -45,9 +45,9 @@
 }
 
 .service-tab-btn.active {
-  background: rgba(99, 102, 241, 0.12);
+  background: rgba(255, 102, 0, 0.1);
   border-color: var(--accent-primary);
-  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.15);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .service-tab-btn.active strong {
@@ -88,7 +88,7 @@
 .condition-pill.active {
   border-color: var(--accent-gold);
   color: var(--accent-gold);
-  background: rgba(245, 158, 11, 0.12);
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+  background: rgba(255, 215, 0, 0.1);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }

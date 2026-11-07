@@ -2,79 +2,17 @@
  * Unified Cart & Quote Controller
  */
 
-const LAGOS_MEETUP_HUBS = [
-  // Mainland Hubs
-  {
-    id: 'icm',
-    name: 'Ikeja City Mall (ICM)',
-    area: 'Alausa, Ikeja',
-    region: 'mainland',
-    popular: true,
-    desc: 'Public food court & central parking — monitored & safe'
-  },
-  {
-    id: 'maryland',
-    name: 'Maryland Mall',
-    area: 'Ikorodu Rd, Anthony/Maryland',
-    region: 'mainland',
-    popular: false,
-    desc: 'Underground parking & main lobby'
-  },
-  {
-    id: 'festival',
-    name: 'Festival Mall',
-    area: 'Festac Town / Amuwo Odofin',
-    region: 'mainland',
-    popular: false,
-    desc: 'Silverbird / Golden Tulip public safe zone'
-  },
-  {
-    id: 'yaba',
-    name: 'e-Center / Ozone Cinemas',
-    area: 'Commercial Ave, Yaba',
-    region: 'mainland',
-    popular: false,
-    desc: 'Central tech corridor meetup point'
-  },
-  {
-    id: 'surulere',
-    name: 'Adeniran Ogunsanya Mall (AOS)',
-    area: 'Surulere',
-    region: 'mainland',
-    popular: false,
-    desc: 'Shoprite atrium & secure parking'
-  },
-  // Island & Lekki Hubs
-  {
-    id: 'circle_mall',
-    name: 'Circle Mall (Jakande)',
-    area: 'Lekki Phase 1 / Osapa London',
-    region: 'island',
-    popular: true,
-    desc: 'Anchor plaza & safe public parking'
-  },
-  {
-    id: 'the_palms',
-    name: 'The Palms Shopping Mall',
-    area: 'BIS Way, Victoria Island',
-    region: 'island',
-    popular: true,
-    desc: 'Cinema foyer & central atrium'
-  },
-  {
-    id: 'novare',
-    name: 'Novare Mall',
-    area: 'Sangotedo, Ajah',
-    region: 'island',
-    popular: false,
-    desc: 'Genesis cinema area & main concourse'
-  }
-];
+const MEETUP_OPTIONS = [{
+  id: 'ogbate',
+  name: 'Shop location: Ogbate, Enugu',
+  area: 'Exact public meetup point confirmed on WhatsApp',
+  desc: 'Inspect and test your items at the agreed public handover before paying.'
+}];
 
 const CartController = {
   contactMethod: 'whatsapp',
-  selectedHubId: 'icm',
-  activeRegion: 'mainland',
+  selectedHubId: 'ogbate',
+  activeRegion: 'ogbate',
   customLocationText: '',
   lastSubmittedRef: null,
   lastSubmittedMessage: null,
@@ -94,8 +32,7 @@ const CartController = {
 
   filterMeetupRegion(region) {
     this.activeRegion = region;
-    document.getElementById('chip-mainland')?.classList.toggle('active', region === 'mainland');
-    document.getElementById('chip-island')?.classList.toggle('active', region === 'island');
+    document.getElementById('chip-ogbate')?.classList.toggle('active', region === 'ogbate');
     document.getElementById('chip-custom')?.classList.toggle('active', region === 'custom');
 
     const customWrap = document.getElementById('custom-location-wrap');
@@ -117,20 +54,20 @@ const CartController = {
       grid.innerHTML = `
         <div class="meetup-card custom-active active" style="grid-column: 1 / -1;">
           <div class="meetup-card-top">
-            <strong>📍 Direct Courier / Custom Meetup Address</strong>
+            <strong>📍 Another area or meetup request</strong>
             <span class="meetup-check">✓</span>
           </div>
-          <p class="meetup-desc">Enter your exact landmark, estate, or street address below. Handover details confirmed on WhatsApp.</p>
+            <p class="meetup-desc">Tell us your town or area. Availability and a safe public handover point must be confirmed on WhatsApp.</p>
         </div>
       `;
       this.updateLocationInput();
       return;
     }
 
-    const filtered = LAGOS_MEETUP_HUBS.filter(h => h.region === this.activeRegion);
+    const filtered = MEETUP_OPTIONS;
 
     if (!filtered.some(h => h.id === this.selectedHubId)) {
-      this.selectedHubId = filtered[0]?.id || 'icm';
+      this.selectedHubId = filtered[0]?.id || 'ogbate';
     }
 
     grid.innerHTML = filtered.map(hub => {
@@ -145,10 +82,7 @@ const CartController = {
             <span class="meetup-check">${isSel ? '✓' : ''}</span>
           </div>
           <p class="meetup-desc">${hub.desc}</p>
-          <div class="meetup-badges">
-            <span class="badge badge-green">Monitored Zone</span>
-            ${hub.popular ? '<span class="badge badge-gold">POPULAR HUB</span>' : ''}
-          </div>
+          <div class="meetup-badges"><span class="badge badge-green">Confirm on WhatsApp</span></div>
         </div>
       `;
     }).join('');
@@ -171,11 +105,11 @@ const CartController = {
     const meetupSummary = document.getElementById('bd-meetup-name');
 
     if (this.activeRegion === 'custom') {
-      const customVal = this.customLocationText.trim() || 'Custom Lagos Delivery Address';
+      const customVal = this.customLocationText.trim() || 'Custom area — confirm availability on WhatsApp';
       if (locInput) locInput.value = customVal;
       if (meetupSummary) meetupSummary.textContent = customVal;
     } else {
-      const hub = LAGOS_MEETUP_HUBS.find(h => h.id === this.selectedHubId) || LAGOS_MEETUP_HUBS[0];
+      const hub = MEETUP_OPTIONS.find(h => h.id === this.selectedHubId) || MEETUP_OPTIONS[0];
       const val = `${hub.name} (${hub.area})`;
       if (locInput) locInput.value = val;
       if (meetupSummary) meetupSummary.textContent = hub.name;
@@ -396,7 +330,10 @@ const CartController = {
           items_json: items,
           total_price: LegendCart.getNetTotal(),
           status: 'Pending WhatsApp Confirmation'
-        }).catch(err => console.warn('[Supabase] Order sync warn:', err));
+        }).catch(error => {
+          console.error('[Supabase] Quote sync failed; the WhatsApp request is still open.', error);
+          showToast('WhatsApp is open, but this request could not be saved online. Please tell us in chat.');
+        });
       }
     } catch (e) {
       console.error(e);

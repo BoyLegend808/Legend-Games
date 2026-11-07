@@ -5,10 +5,10 @@
 
 const LEGEND_CONFIG = {
   shopName: 'NaijaPlay / Legend Games',
-  shopSub: 'Consoles & Games Lagos',
+  shopSub: 'Consoles & Games · Ogbate, Enugu',
   whatsappNumber: '2348012345678', // Shop WhatsApp Business Number
   whatsappDisplay: '+234 801 234 5678',
-  location: 'Lagos, Nigeria (Safe Public Meetup Handover)',
+  location: 'Ogbate, Enugu (Safe Public Meetup Handover)',
   cartStorageKey: 'naijaplay_cart_v4',
   wishlistStorageKey: 'naijaplay_wishlist_v4',
   themeStorageKey: 'naijaplay_theme_v4'
@@ -65,7 +65,7 @@ function generateGameCoverSvg(title, genre = 'Action Adventure', platform = 'PS4
     <text x="150" y="278" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="900" text-anchor="middle">${cleanTitle.length > 24 ? cleanTitle.substring(0, 22) + '...' : cleanTitle}</text>
     <text x="150" y="302" fill="rgba(255,255,255,0.65)" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" text-anchor="middle">${cleanGenre}</text>
     <rect x="25" y="325" width="250" height="26" rx="13" fill="rgba(0,255,136,0.12)" stroke="rgba(0,255,136,0.35)" />
-    <text x="150" y="342" fill="#00ff88" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5" text-anchor="middle">✓ VERIFIED PLAYABLE IN LAGOS</text>
+    <text x="150" y="342" fill="#00ff88" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="10.5" font-weight="800" letter-spacing="0.5" text-anchor="middle">✓ VERIFIED PLAYABLE</text>
   </svg>`;
 
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -82,24 +82,49 @@ function handleGameCoverError(imgElement, title, genre, platform) {
 // -------------------------------------------------------------
 const LegendTheme = {
   init() {
-    const saved = localStorage.getItem(LEGEND_CONFIG.themeStorageKey) || 'dark';
-    document.documentElement.setAttribute('data-theme', saved);
-    if (document.body) {
-      document.body.setAttribute('data-theme', saved);
+    let saved = 'dark';
+    try {
+      const stored = localStorage.getItem(LEGEND_CONFIG.themeStorageKey);
+      if (stored === 'dark' || stored === 'light') saved = stored;
+    } catch (error) {
+      console.error('[Theme] Unable to read the saved appearance preference.', error);
+    }
+    this.apply(saved, false);
+  },
+  apply(theme, persist = true) {
+    const next = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    if (document.body) document.body.setAttribute('data-theme', next);
+
+    document.querySelectorAll('.theme-toggle-control').forEach(button => {
+      const switchesTo = next === 'dark' ? 'light' : 'dark';
+      button.setAttribute('aria-label', `Switch to ${switchesTo} mode`);
+      button.setAttribute('title', `Switch to ${switchesTo} mode`);
+      button.setAttribute('aria-pressed', String(next === 'light'));
+      button.textContent = switchesTo.toUpperCase();
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(LEGEND_CONFIG.themeStorageKey, next);
+      } catch (error) {
+        console.error('[Theme] Unable to save the appearance preference.', error);
+      }
     }
   },
   toggle() {
     const current = document.documentElement.getAttribute('data-theme') || 'dark';
     const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    if (document.body) {
-      document.body.setAttribute('data-theme', next);
-    }
-    localStorage.setItem(LEGEND_CONFIG.themeStorageKey, next);
+    this.apply(next);
     showToast(`Switched to ${next === 'dark' ? 'Dark' : 'Light'} mode`);
   }
 };
 LegendTheme.init();
+window.addEventListener('storage', event => {
+  if (event.key === LEGEND_CONFIG.themeStorageKey) {
+    LegendTheme.apply(event.newValue, false);
+  }
+});
 
 // -------------------------------------------------------------
 // 3. Wishlist Management
@@ -258,10 +283,15 @@ const LegendCart = {
 
   updateBadge() {
     const count = LegendCart.getCount();
-    const badges = document.querySelectorAll('#nav-cart-badge, #bottom-cart-badge, .header-badge, .nav-tab-badge');
+    const total = LegendCart.getTotal();
+    const badges = document.querySelectorAll('#nav-cart-badge, #bottom-cart-badge, .header-badge, .nav-tab-badge, .cart-badge-count, #g2a-cart-count');
     badges.forEach(badge => {
       badge.textContent = count;
-      badge.style.display = count > 0 ? 'flex' : 'none';
+      badge.style.display = count > 0 ? 'inline-flex' : 'none';
+    });
+    const totalElements = document.querySelectorAll('#g2a-cart-total-price, #g2a-cart-total-price-mobile, .cart-inline-price, .nav-cart-total-text, #nav-cart-total-price');
+    totalElements.forEach(el => {
+      el.textContent = formatNaira(total);
     });
   },
 
@@ -329,7 +359,7 @@ const LegendCart = {
     msg += `*Customer Details & Meetup:*\n`;
     msg += `• *Name:* ${customerData.name || 'Not specified'}\n`;
     msg += `• *WhatsApp/Phone:* ${customerData.phone || 'Not specified'}\n`;
-    msg += `• *Safe Meetup Hub:* ${customerData.meetupArea || 'Safe public location in Lagos'}\n`;
+    msg += `• *Safe Meetup Hub:* ${customerData.meetupArea || 'Safe public location in Ogbate, Enugu'}\n`;
     if (customerData.notes) {
       msg += `• *Additional Notes:* ${customerData.notes}\n`;
     }
@@ -370,7 +400,7 @@ function showToast(message) {
 // 6. WhatsApp Direct Trigger
 // -------------------------------------------------------------
 function openWhatsApp(customMessage) {
-  const text = customMessage || 'Hi NaijaPlay! I am looking for a console/game setup in Lagos.';
+  const text = customMessage || 'Hi NaijaPlay! I am looking for a console/game setup in Ogbate, Enugu.';
   const encoded = encodeURIComponent(text);
   window.open(`https://wa.me/${LEGEND_CONFIG.whatsappNumber}?text=${encoded}`, '_blank');
 }
@@ -387,7 +417,8 @@ function getRootPath() {
   if (path.includes('/home/') || path.includes('/disk/') || path.includes('/discs-only/') ||
       path.includes('/accessories/') || path.includes('/pc-games/') || path.includes('/wraps/') ||
       path.includes('/request-form/') || path.includes('/how-it-works/') || path.includes('/faq/') ||
-      path.includes('/price-list/') || path.includes('/cart/') || path.includes('/order-tracking/')) {
+      path.includes('/price-list/') || path.includes('/cart/') || path.includes('/order-tracking/') ||
+      path.includes('/trade-in/')) {
     return '../';
   }
   return './';
@@ -396,44 +427,83 @@ function getRootPath() {
 function initAppNavigation(options = {}) {
   const root = getRootPath();
   const path = window.location.pathname.replace(/\\/g, '/');
-  const isHome = path.includes('/home/') || path.endsWith('/index.html') || path.endsWith('/Legend%20Games/');
+  const isHome = path.includes('/home/') || path === '/' || path.endsWith('/Legend%20Games/');
+  const isAdmin = path.includes('/admin/');
 
   // Inject Header (unless page has custom header or is on home)
-  if (!document.querySelector('.app-header') && !document.querySelector('.g2a-main-header') && !document.querySelector('.legend-master-header') && !isHome) {
+  if (!isAdmin && !document.querySelector('.app-header') && !document.querySelector('.g2a-main-header') && !document.querySelector('.legend-master-header') && !isHome) {
     const headerHtml = `
       <header class="app-header">
         <div class="site-container header-inner">
           <div class="header-left">
             ${!isHome ? `
-              <button class="back-btn" onclick="history.back()" title="Go Back">
+              <button class="back-btn" onclick="history.back()" title="Go Back" aria-label="Go Back">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
               </button>
             ` : ''}
-            <div class="header-brand-wrap">
-              <span class="header-brand-title">
-                ${options.title || (isHome ? 'NaijaPlay' : 'Store')}
+            <a href="${root}home/home.html" class="header-brand-link" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+              <span class="brand-badge-icon" style="width:36px;height:36px;background:var(--accent-primary);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 12px rgba(255,107,43,0.35);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
               </span>
-              <span class="header-brand-sub">${options.subtitle || (isHome ? 'Consoles & Games' : 'Quote Request')}</span>
-            </div>
+              <div class="header-brand-wrap">
+                <span class="header-brand-title font-display" style="font-size:1.15rem;letter-spacing:0.02em;line-height:1.1;">
+                  LEGEND <span style="color:var(--accent-primary)">GAMES</span>
+                </span>
+                <span class="header-brand-sub font-tech" style="font-size:0.68rem;letter-spacing:0.06em;color:var(--text-muted);font-weight:700;">
+                  GAME LIKE A REAL LEGEND
+                </span>
+              </div>
+            </a>
           </div>
 
           <div class="header-right">
-            <button class="header-icon-btn" title="Toggle Dark/Light Mode" onclick="LegendTheme.toggle()">
+            <button class="header-icon-btn theme-toggle-control" aria-label="Switch to light mode" onclick="LegendTheme.toggle()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             </button>
-            <a href="${root}cart/cart.html" class="header-icon-btn" title="View Request Basket">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-              <span class="header-badge" id="nav-cart-badge">0</span>
+            <a href="${root}cart/cart.html" class="header-cart-pill" title="View Request Basket" style="display:flex;align-items:center;gap:8px;padding:7px 14px;background:var(--bg-card-subtle);border:1px solid var(--border-light);border-radius:var(--radius-full);text-decoration:none;transition:var(--transition-fast);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <span class="cart-inline-price font-tech tabular-numbers" id="nav-cart-total-price" style="font-weight:700;font-size:0.88rem;color:var(--text-primary);">₦0</span>
+              <span class="header-badge" id="nav-cart-badge" style="position:static;display:none;min-width:18px;height:18px;font-size:0.68rem;font-weight:800;background:var(--accent-primary);color:#fff;border-radius:999px;padding:0 5px;align-items:center;justify-content:center;">0</span>
             </a>
           </div>
         </div>
       </header>
     `;
     document.body.insertAdjacentHTML('afterbegin', headerHtml);
+    const headerInner = document.querySelector('.app-header .header-inner');
+    const headerRight = headerInner && headerInner.querySelector('.header-right');
+    if (headerRight) {
+      headerRight.insertAdjacentHTML('beforebegin', `
+        <nav class="fluffy-site-nav" aria-label="Main navigation">
+          <a href="${root}home/home.html">Home</a>
+          <a href="${root}consoles/ps5/ps5.html" class="${path.includes('/consoles/') ? 'active' : ''}">Consoles</a>
+          <a href="${root}discs-only/discs-only.html" class="${path.includes('/discs-only/') || path.includes('/disk/') || path.includes('/pc-games/') ? 'active' : ''}">Games</a>
+          <a href="${root}accessories/accessories.html" class="${path.includes('/accessories/') ? 'active' : ''}">Accessories</a>
+        </nav>
+      `);
+    }
+    document.body.insertAdjacentHTML('afterbegin', `
+      <div class="site-location-strip">
+        <div class="site-location-inner">
+          <span><i aria-hidden="true"></i> SAFE PUBLIC MEETUPS · OGBATE, ENUGU</span>
+          <span>PS5 <b>·</b> PS4 <b>·</b> XBOX <b>·</b> PC</span>
+        </div>
+      </div>
+    `);
+  }
+
+  if (!isAdmin && !isHome && !document.getElementById('fluffy-quote-dock')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <a class="fluffy-quote-dock" id="fluffy-quote-dock" href="${root}cart/cart.html" hidden>
+        <span class="fluffy-quote-copy"><strong>YOUR REQUEST</strong><small><span id="fluffy-quote-count">0</span> items · estimate</small></span>
+        <strong class="fluffy-quote-total" id="fluffy-quote-total">₦0</strong>
+        <span class="fluffy-quote-action">VIEW REQUEST <span aria-hidden="true">→</span></span>
+      </a>
+    `);
   }
 
   // Inject Bottom Tab Bar
-  if (!document.querySelector('.bottom-nav')) {
+  if (!isAdmin && !document.querySelector('.bottom-nav')) {
     const bottomNavHtml = `
       <nav class="bottom-nav">
         <div class="bottom-nav-inner">
@@ -464,7 +534,21 @@ function initAppNavigation(options = {}) {
     document.body.insertAdjacentHTML('beforeend', bottomNavHtml);
   }
 
+  window.addEventListener('legend-cart-updated', updateFluffyQuoteDock);
+  updateFluffyQuoteDock();
   LegendCart.updateBadge();
+  LegendTheme.apply(document.documentElement.getAttribute('data-theme') || 'dark', false);
+}
+
+function updateFluffyQuoteDock() {
+  const dock = document.getElementById('fluffy-quote-dock');
+  if (!dock || typeof LegendCart === 'undefined') return;
+  const count = LegendCart.getCount();
+  dock.hidden = count === 0;
+  const countElement = document.getElementById('fluffy-quote-count');
+  const totalElement = document.getElementById('fluffy-quote-total');
+  if (countElement) countElement.textContent = String(count);
+  if (totalElement) totalElement.textContent = formatNaira(LegendCart.getTotal());
 }
 
 // -------------------------------------------------------------
@@ -923,7 +1007,7 @@ const LegendModal = {
     subtitle = 'Please review your quote request before sending to WhatsApp.',
     icon = 'whatsapp',
     summaryRows = [],
-    note = 'No online payment required. Final stock availability, price, and safe meetup location in Lagos are confirmed directly on WhatsApp.',
+    note = 'No online payment required. Final stock availability, price, and safe meetup location in Ogbate, Enugu are confirmed directly on WhatsApp.',
     confirmText = 'Yes, Submit via WhatsApp',
     cancelText = 'Cancel & Edit',
     onConfirm,
@@ -1023,10 +1107,99 @@ const LegendModal = {
 
 window.LegendModal = LegendModal;
 
+function initCatalogStatus() {
+  const mount = document.querySelector('.site-location-inner, .trust-banner-inner');
+  if (!mount || mount.querySelector('.catalog-status')) return;
+
+  const status = document.createElement('span');
+  status.className = 'catalog-status is-checking';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  status.innerHTML = '<i aria-hidden="true"></i><span>Checking catalog</span>';
+  mount.appendChild(status);
+
+  const shortcut = document.createElement('span');
+  shortcut.className = 'catalog-search-hint';
+  shortcut.innerHTML = '<kbd>/</kbd> SEARCH';
+  mount.appendChild(shortcut);
+
+  fetch('/api/health')
+    .then(response => response.json())
+    .then(health => {
+      const catalog = health.catalog || {};
+      const supabase = health.supabase || {};
+      const count = Number(catalog.items ?? health.dbItems) || 0;
+      const remoteReady = supabase.status === 'connected';
+      const catalogReady = catalog.status === 'connected' && count > 0;
+      const state = remoteReady ? 'is-live' : catalogReady ? 'is-local' : 'is-offline';
+      const label = remoteReady
+        ? `DATABASE LIVE · ${count} GAMES`
+        : catalogReady
+          ? `LOCAL CATALOG · ${count} GAMES`
+          : 'CATALOG UNAVAILABLE';
+
+      status.className = `catalog-status ${state}`;
+      status.querySelector('span').textContent = label;
+      status.title = remoteReady
+        ? 'The online game database is responding.'
+        : catalogReady
+          ? 'Using the available local catalog. Online database sync is not available.'
+          : 'The catalog could not be verified. Please retry shortly.';
+    })
+    .catch(error => {
+      status.className = 'catalog-status is-offline';
+      status.querySelector('span').textContent = 'DATABASE STATUS UNKNOWN';
+      status.title = 'Could not reach the catalog health endpoint.';
+      console.error('[Catalog] Health check failed.', error);
+    });
+}
+
+function initReferenceFooter() {
+  if (document.body.classList.contains('admin-body') || document.querySelector('.site-footer, .reference-site-footer')) return;
+
+  const footer = document.createElement('footer');
+  footer.className = 'site-footer reference-site-footer';
+  footer.innerHTML = `
+    <div class="footer-top-row">
+      <span class="footer-brand-title">LEGEND GAMES — NAIJAPLAY</span>
+      <span class="footer-tagline">Good games. No stories.</span>
+    </div>
+    <div class="footer-giant-wordmark">LEGEND.</div>
+    <div class="footer-bottom-disclaimer">
+      Independent reseller based in Lagos/Nigeria. Confirm availability before payment.
+    </div>
+  `;
+  document.body.appendChild(footer);
+}
+
+function initSearchShortcut() {
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (event.target instanceof HTMLElement && (
+      event.target.isContentEditable ||
+      event.target.matches('input, textarea, select, [role="textbox"]')
+    )) return;
+
+    const search = Array.from(document.querySelectorAll('input[placeholder], input[aria-label]'))
+      .find(input => {
+        const label = `${input.placeholder || ''} ${input.getAttribute('aria-label') || ''}`.toLowerCase();
+        return label.includes('search') && !input.disabled && input.getClientRects().length > 0;
+      });
+
+    if (!search) return;
+    event.preventDefault();
+    search.focus();
+    search.select?.();
+  });
+}
+
 // -------------------------------------------------------------
 // Auto-initialize on load
 // -------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
   initAppNavigation();
+  initCatalogStatus();
+  initReferenceFooter();
+  initSearchShortcut();
   initFloatingWhatsApp();
 });

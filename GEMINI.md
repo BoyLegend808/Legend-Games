@@ -24,3 +24,8 @@ This project follows the **Impeccable Design System** standards for all frontend
    - This is a **request/quote system with direct WhatsApp confirmation and safe public handover meetups**, not an automated credit card gateway.
    - PS4 & PS5 purchases automatically include the current year's FC edition.
    - Modded/offline installs must display unambiguous disclaimers regarding PSN network restrictions.
+
+5. **System Design & Pre-Deployment Directives**:
+   - **Rate Limiting Architecture**: Employ Token Bucket rate limiting algorithms (rather than fixed-window counters) for API and request endpoints to gracefully accommodate traffic bursts while maintaining continuous steady refill rates without boundary spikes. In distributed setups, store remaining token counts and timestamp state in Redis.
+   - **Pre-Deployment Protocol**: Before any production deployment, strictly verify pending changes, test and sanitize database catalogs against duplicates, validate environment variables, and ensure cross-platform consistency.
+

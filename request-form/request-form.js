@@ -48,7 +48,7 @@ const ServiceRequest = {
 
         <div class="form-group">
           <label class="form-label">Urgency / Meetup Preference</label>
-          <input type="text" class="form-input" id="req-location" placeholder="e.g. Ikeja, Lekki, Surulere, Festac, etc.">
+          <input type="text" class="form-input" id="req-location" placeholder="e.g. Ogbate, Enugu, or your town/area">
         </div>
       `;
     } else if (this.activeType === 'install') {
@@ -164,7 +164,7 @@ const ServiceRequest = {
           { label: 'Console Model', value: data.model || 'PlayStation / Xbox' },
           { label: 'Details', value: data.summary || 'Repair / Modding / Trade-In' }
         ],
-        note: '💬 We will review your inquiry and message you on WhatsApp to confirm cost and safe Lagos meetup options.',
+        note: '💬 We will review your inquiry and message you on WhatsApp to confirm cost and safe Ogbate, Enugu meetup options.',
         confirmText: 'Yes, Send to WhatsApp',
         cancelText: 'Cancel & Edit',
         onConfirm: () => {
@@ -175,7 +175,7 @@ const ServiceRequest = {
               type: (data.type || '').toUpperCase(),
               model: data.model,
               description: data.summary || data.desc,
-              location: data.location || 'Lagos',
+              location: data.location || 'Ogbate, Enugu',
               phone: '+234...',
               date: new Date().toISOString()
             });
@@ -183,7 +183,7 @@ const ServiceRequest = {
           } catch (e) {
             console.warn('Service save warn:', e);
           }
-          const msg = `*🛠️ SERVICE INQUIRY — Legend Games*\n*Type:* ${(data.type || '').toUpperCase()}\n*Model:* ${data.model}\n*Details:* ${data.summary}\n\nPlease let me know the cost / offer and when we can arrange a safe meetup in Lagos.`;
+          const msg = `*🛠️ SERVICE INQUIRY — Legend Games*\n*Type:* ${(data.type || '').toUpperCase()}\n*Model:* ${data.model}\n*Details:* ${data.summary}\n\nPlease let me know the cost / offer and when we can arrange a safe meetup in Ogbate, Enugu.`;
           openWhatsApp(msg);
         }
       });
@@ -195,7 +195,7 @@ const ServiceRequest = {
           type: (data.type || '').toUpperCase(),
           model: data.model,
           description: data.summary || data.desc,
-          location: data.location || 'Lagos',
+          location: data.location || 'Ogbate, Enugu',
           phone: '+234...',
           date: new Date().toISOString()
         });
@@ -203,7 +203,7 @@ const ServiceRequest = {
       } catch (e) {
         console.warn('Service save warn:', e);
       }
-      const msg = `*🛠️ SERVICE INQUIRY — Legend Games*\n*Type:* ${(data.type || '').toUpperCase()}\n*Model:* ${data.model}\n*Details:* ${data.summary}\n\nPlease let me know the cost / offer and when we can arrange a safe meetup in Lagos.`;
+      const msg = `*🛠️ SERVICE INQUIRY — Legend Games*\n*Type:* ${(data.type || '').toUpperCase()}\n*Model:* ${data.model}\n*Details:* ${data.summary}\n\nPlease let me know the cost / offer and when we can arrange a safe meetup in Ogbate, Enugu.`;
       openWhatsApp(msg);
     }
   }

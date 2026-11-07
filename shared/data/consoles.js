@@ -58,16 +58,16 @@ const CONSOLES_DATA = {
         id: 'ps4-fat',
         name: 'PS4 Fat (Original Matte/Gloss)',
         storage: '500GB HDD',
-        basePrice: 170000,
-        specBlurb: 'Classic launch model delivering raw PS4 performance and optical audio output at the most affordable price point.',
+        basePrice: 195000,
+        specBlurb: 'Classic launch model delivering raw PS4 performance. Includes 6 games pre-loaded ready to play.',
         popular: false
       },
       {
         id: 'ps4-slim',
         name: 'PS4 Slim',
         storage: '500GB - 1TB HDD',
-        basePrice: 215000,
-        specBlurb: 'Sleek, power-efficient, whisper-quiet revision with 5GHz Wi-Fi and HDR support. High demand for modded firmware (9.00 / 11.00).',
+        basePrice: 230000,
+        specBlurb: 'Sleek, power-efficient, whisper-quiet revision with 5GHz Wi-Fi and HDR support. Includes 7 games pre-loaded ready to play.',
         popular: true
       },
       {
@@ -75,7 +75,7 @@ const CONSOLES_DATA = {
         name: 'PS4 Pro',
         storage: '1TB HDD',
         basePrice: 285000,
-        specBlurb: 'Enhanced 4.2 TFLOP GPU enabling 4K gaming, boost mode for high frame rates, extra rear USB port for external hard drives.',
+        specBlurb: 'Enhanced 4.2 TFLOP GPU enabling 4K gaming, boost mode for high frame rates. Includes 15 games pre-loaded ready to play.',
         popular: false
       }
     ]

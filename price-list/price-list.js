@@ -127,7 +127,7 @@ const PriceListController = {
     if (navigator.share) {
       navigator.share({
         title: 'Legend Games Price List (2026)',
-        text: 'Check out the official 2026 console and game price list from Legend Games Lagos:',
+        text: 'Check out the official 2026 console and game price list from Legend Games Ogbate, Enugu:',
         url: window.location.href
       }).catch(() => {});
     } else {

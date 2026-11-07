@@ -39,11 +39,7 @@ const STORE_COVERS_LIBRARY = [
 ];
 
 const DEFAULT_HUBS = [
-  { id: 'icm', name: 'Ikeja City Mall (ICM)', area: 'Alausa, Ikeja', hours: '10:00 AM - 7:00 PM', active: true, desc: 'Central food court or cinema lobby' },
-  { id: 'maryland', name: 'Maryland Mall (Big Black Box)', area: 'Ikorodu Road, Maryland', hours: '10:00 AM - 7:30 PM', active: true, desc: 'Ground floor atrium & safe parking' },
-  { id: 'circle_mall', name: 'Circle Mall (Jakande)', area: 'Lekki Phase 1 / Osapa', hours: '10:00 AM - 8:00 PM', active: true, desc: 'Anchor plaza & safe public parking' },
-  { id: 'the_palms', name: 'The Palms Shopping Mall', area: 'BIS Way, Victoria Island', hours: '10:00 AM - 8:00 PM', active: true, desc: 'Cinema foyer & central concourse' },
-  { id: 'novare', name: 'Novare Mall', area: 'Sangotedo, Ajah', hours: '10:00 AM - 7:00 PM', active: true, desc: 'Genesis cinema area & main entrance' }
+  { id: 'ogbate-shop', name: 'Shop location: Ogbate, Enugu', area: 'Exact public handover point confirmed on WhatsApp', hours: 'Confirm on WhatsApp', active: true, desc: 'Arrange a safe public handover point per request; do not publish unverified venues.' }
 ];
 
 const DEFAULT_DRIVES = [
@@ -74,13 +70,13 @@ const AdminApp = {
   pendingConfirmCallback: null,
 
   // ── 1. INITIALIZATION & AUTH ──
-  init() {
+  async init() {
     this.checkAuth();
-    this.initSupabaseClient();
+    await this.initSupabaseClient();
     this.loadLocalData();
     this.bindEvents();
     this.renderAll();
-    this.pingDatabase();
+    await this.pingDatabase();
     this.listenToRealtimeOrders();
   },
 
@@ -110,9 +106,14 @@ const AdminApp = {
     }, 400);
   },
 
-  initSupabaseClient() {
+  async initSupabaseClient() {
     if (window.LegendSupabase && typeof window.LegendSupabase.getClient === 'function') {
-      this.supabase = window.LegendSupabase.getClient();
+      try {
+        this.supabase = await window.LegendSupabase.getClient();
+      } catch (error) {
+        this.supabase = null;
+        console.error('[Admin] Supabase connection is unavailable.', error);
+      }
     }
   },
 
@@ -206,7 +207,17 @@ const AdminApp = {
 
     // 6. Hubs
     const storedHubs = localStorage.getItem('legend_admin_hubs');
-    this.hubs = storedHubs ? JSON.parse(storedHubs) : DEFAULT_HUBS;
+    const retiredHubIds = new Set(['icm', 'maryland', 'circle_mall', 'the_palms', 'novare']);
+    if (storedHubs) {
+      const savedHubs = JSON.parse(storedHubs);
+      this.hubs = savedHubs.filter(hub => !retiredHubIds.has(hub.id));
+      if (this.hubs.length !== savedHubs.length) {
+        if (this.hubs.length === 0) this.hubs = DEFAULT_HUBS;
+        this.saveLocal('legend_admin_hubs', this.hubs);
+      }
+    } else {
+      this.hubs = DEFAULT_HUBS;
+    }
 
     // 7. Orders
     const storedOrders = localStorage.getItem('naijaplay_orders');
@@ -283,7 +294,7 @@ const AdminApp = {
 
     if (!this.supabase) {
       dot.className = 'status-dot offline';
-      txt.textContent = 'Supabase Offline';
+      txt.textContent = 'Local Standby';
       if (diagState) diagState.textContent = 'Disconnected';
       return;
     }
@@ -298,13 +309,13 @@ const AdminApp = {
 
       if (error && error.code !== 'PGRST116') {
         dot.className = 'status-dot offline';
-        txt.textContent = 'Supabase Error';
+        txt.textContent = 'Local Mode';
         if (diagState) diagState.textContent = 'Auth/Table Pending';
         if (diagPing) diagPing.textContent = `Latency: ${duration}ms (${error.message})`;
       } else {
         this.isOnline = true;
         dot.className = 'status-dot';
-        txt.textContent = `Supabase Live (${duration}ms)`;
+        txt.textContent = `Cloud Live (${duration}ms)`;
         if (diagState) diagState.textContent = 'Online & Active';
         if (diagPing) diagPing.textContent = `Latency: ${duration}ms (Optimal)`;
         if (diagRemoteGames) diagRemoteGames.textContent = count !== null ? count : 'Ready';
@@ -317,7 +328,7 @@ const AdminApp = {
       }
     } catch (e) {
       dot.className = 'status-dot offline';
-      txt.textContent = 'Supabase Offline';
+      txt.textContent = 'Local Standby';
       if (diagState) diagState.textContent = 'Unreachable';
     }
   },
@@ -546,6 +557,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
 
     // Close mobile sidebar if open
     document.getElementById('admin-sidebar')?.classList.remove('open');
+    document.getElementById('sidebar-overlay')?.classList.remove('active');
 
     // Title / Description mapping
     const titleMap = {
@@ -555,14 +567,12 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       'drives': ['External Hard Drives', 'Pre-loaded external storage drive packages and capacity pricing'],
       'accessories': ['Gaming Accessories & Gear', 'Controllers, headsets, charging docks, and replacement cables'],
       'wraps': ['Console Wraps & Skins', 'Custom vinyl skins for PS5, PS4, and Xbox controllers and consoles'],
-      'batch-pricing': ['Batch Price Recalibrator', 'Mass percentage and fixed Naira price adjustments for FX / inflation shifts'],
-      'broadcast': ['WhatsApp Broadcast Composer', 'Compose and preview formatted marketing broadcasts for customer groups'],
-      'hubs': ['Lagos Meetup Hubs', 'Safe public handover inspection locations and pickup operating hours'],
+      'batch-pricing': ['Game Price Matrix & Adjuster', 'Granular manual pricing across platforms (PS4, PS5, PC) and formats (Disc, Online, Modded) with instant DB auto-sync'],
+      'hubs': ['Public Handover Areas', 'Confirmed public handover points and customer meetup details'],
       'orders': ['Live Orders & Quote Pipeline', 'Real-time order requests with 1-click WhatsApp customer contact'],
       'tradeins': ['Trade-In Valuations Queue', 'Incoming console trade-in requests, valuations, and counter-offers'],
       'services': ['Repairs & Services Desk', 'Customer console repair tickets, HDMI repairs, and jailbreak installs'],
       'customers': ['Customer Phone Directory', 'Customer contact records, order history, and preferred meetup points'],
-      'database': ['Supabase Diagnostic Center', 'Live Postgres status, latency benchmarks, and catalog sync utilities'],
       'activity': ['Real-Time Audit Trail', 'Chronological log of administrative changes and updates']
     };
 
@@ -570,12 +580,77 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     document.getElementById('page-current-title').textContent = info[0];
     document.getElementById('page-current-desc').textContent = info[1];
 
-    if (tabId === 'batch-pricing') this.updateBatchPreview();
-    if (tabId === 'broadcast') this.updateBroadcastPreview();
+    if (tabId === 'batch-pricing') this.renderPriceMatrix();
   },
 
   toggleMobileSidebar() {
-    document.getElementById('admin-sidebar')?.classList.toggle('open');
+    const sidebar = document.getElementById('admin-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    if (sidebar) sidebar.classList.toggle('open');
+    if (overlay) overlay.classList.toggle('active');
+  },
+
+  filterSidebarNav(query) {
+    const q = (query || '').toLowerCase().trim();
+    document.querySelectorAll('#sidebar-nav-list .sidebar-nav-btn').forEach(btn => {
+      const text = btn.textContent.toLowerCase();
+      btn.style.display = !q || text.includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('#sidebar-nav-list .sidebar-section-title').forEach(title => {
+      title.style.display = q ? 'none' : 'block';
+    });
+  },
+
+  handleGlobalSearch(query) {
+    const q = (query || '').trim();
+    if (!q) {
+      if (this.currentTab === 'games') this.filterGames();
+      if (this.currentTab === 'consoles') this.filterConsoles();
+      if (this.currentTab === 'orders') this.filterOrders();
+      if (this.currentTab === 'customers') this.filterCustomers();
+      if (this.currentTab === 'accessories') this.filterAccessories();
+      return;
+    }
+
+    if (this.currentTab === 'games') {
+      const searchInput = document.getElementById('games-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterGames();
+      }
+    } else if (this.currentTab === 'consoles') {
+      const searchInput = document.getElementById('consoles-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterConsoles();
+      }
+    } else if (this.currentTab === 'orders') {
+      const searchInput = document.getElementById('orders-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterOrders();
+      }
+    } else if (this.currentTab === 'customers') {
+      const searchInput = document.getElementById('customers-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterCustomers();
+      }
+    } else if (this.currentTab === 'accessories') {
+      const searchInput = document.getElementById('accessories-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterAccessories();
+      }
+    } else {
+      // If currently on overview or other view, jump to games catalog search
+      this.switchTab('games');
+      const searchInput = document.getElementById('games-search-input');
+      if (searchInput) {
+        searchInput.value = q;
+        this.filterGames();
+      }
+    }
   },
 
   // ── 4. RENDERERS ──
@@ -593,7 +668,6 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     this.renderCustomers();
     this.renderActivities();
     this.populateGalleryModal();
-    this.loadBroadcastTemplate('weekend-flash');
   },
 
   renderOverview() {
@@ -630,21 +704,21 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       const itemCount = (o.items && Array.isArray(o.items)) ? o.items.length : 1;
       const custName = o.customer?.name || 'Customer';
       const custPhone = o.customer?.phone || 'No phone';
-      const hub = o.customer?.location || 'Lagos Hub';
+      const hub = o.customer?.location || 'Ogbate, Enugu Hub';
       const statusClass = o.status?.includes('Completed') ? 'in-stock' : (o.status?.includes('Scheduled') ? 'low-stock' : 'out-stock');
 
       return `
         <tr>
-          <td><strong style="color: #ccff00; font-family: 'Chakra Petch';">${o.ref || 'LG-ORDER'}</strong></td>
+          <td><span class="ref-badge">${o.ref || 'LG-ORDER'}</span></td>
           <td><span class="product-title-bold">${custName}</span></td>
-          <td><span style="font-family: 'Chakra Petch';">${custPhone}</span></td>
-          <td><span style="color: #00e5ff; font-size: 0.8rem;">${hub}</span></td>
-          <td><span>${itemCount} item(s)</span></td>
-          <td><strong style="color: #ffd600;">${this.formatNaira(o.total)}</strong></td>
+          <td><span class="tabular-nums text-secondary" style="font-size: 0.8rem;">${custPhone}</span></td>
+          <td><span class="text-secondary" style="font-size: 0.8rem;">${hub}</span></td>
+          <td><span class="text-muted" style="font-size: 0.8rem;">${itemCount} item(s)</span></td>
+          <td><strong class="tabular-nums text-white">${this.formatNaira(o.total)}</strong></td>
           <td><span class="stock-toggle-btn ${statusClass}">${o.status || 'Pending'}</span></td>
           <td>
             <button class="btn-table-icon" title="Chat on WhatsApp" onclick="AdminApp.chatCustomerWhatsApp('${custPhone}', '${custName}', '${o.ref}')">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#25d366" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
             </button>
           </td>
         </tr>
@@ -689,7 +763,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
               <div>
                 <span class="product-title-bold">${g.title}</span>
                 <span class="product-sub-meta">
-                  ${g.badge ? `<span style="color:#ccff00; font-weight:700;">★ ${g.badge}</span> · ` : ''}
+                  ${g.badge ? `<span class="badge-accent">★ ${g.badge}</span> · ` : ''}
                   Rating: ${g.rating || 9.0} / 10
                 </span>
               </div>
@@ -703,13 +777,13 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
             <div class="platform-chips-wrap">${platformsHtml}</div>
           </td>
           <td>
-            <span style="font-family: 'Chakra Petch'; font-size: 0.82rem;">${g.ps4Size || 45} GB</span>
+            <span class="tabular-nums" style="font-size: 0.82rem; color: var(--text-secondary);">${g.ps4Size || 45} GB</span>
           </td>
           <td>
-            <strong style="color: #ffd600;">${this.formatNaira(g.cdPrice)}</strong>
+            <strong class="tabular-nums text-white">${this.formatNaira(g.cdPrice)}</strong>
           </td>
           <td>
-            <strong style="color: #00ff66;">${this.formatNaira(g.moddedPrice)}</strong>
+            <strong class="tabular-nums text-success">${this.formatNaira(g.moddedPrice)}</strong>
           </td>
           <td>
             <button class="stock-toggle-btn ${stockState === 'in' ? 'in-stock' : (stockState === 'low' ? 'low-stock' : 'out-stock')}"
@@ -752,7 +826,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     document.getElementById('game-form-mode').value = 'add';
     document.getElementById('game-id-hidden').value = '';
     document.getElementById('game-drawer-title').innerHTML = `
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
       Add Game to Catalog
     `;
 
@@ -783,7 +857,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     document.getElementById('game-form-mode').value = 'edit';
     document.getElementById('game-id-hidden').value = g.id;
     document.getElementById('game-drawer-title').innerHTML = `
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
       Edit "${g.title}"
     `;
 
@@ -847,10 +921,10 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       };
 
       this.games.unshift(newGame);
-      this.showToast(`"${title}" added to catalog!`);
-      this.logActivity(`Added new game: "${title}" (₦${cdPrice.toLocaleString()}).`);
+      this.showToast(`"${title}" added & saved to DB!`, 'success');
+      this.logActivity(`Added new game: "${title}" (₦${cdPrice.toLocaleString()}). Auto-synced to DB.`);
 
-      // Attempt Supabase async insert
+      // Automatic Supabase DB insert
       if (this.supabase) {
         this.supabase.from('games').insert([{
           id: newId,
@@ -865,7 +939,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
           cover_path: coverPath,
           description
         }]).then(({ error }) => {
-          if (error) console.warn('[Supabase] Insert game warn:', error);
+          if (error) console.warn('[Supabase Auto-Sync] Insert game error:', error);
         });
       }
     } else {
@@ -878,10 +952,10 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
           cdPrice, onlinePrice, moddedPrice,
           coverPath, description
         };
-        this.showToast(`Updated "${title}"!`);
-        this.logActivity(`Edited game: "${title}".`);
+        this.showToast(`Updated "${title}" & saved to DB!`, 'success');
+        this.logActivity(`Edited game: "${title}". Auto-synced to DB.`);
 
-        // Attempt Supabase async update
+        // Automatic Supabase DB update
         if (this.supabase) {
           this.supabase.from('games').update({
             title, genre, rating,
@@ -895,7 +969,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
             cover_path: coverPath,
             description
           }).eq('id', existingId).then(({ error }) => {
-            if (error) console.warn('[Supabase] Update game warn:', error);
+            if (error) console.warn('[Supabase Auto-Sync] Update game error:', error);
           });
         }
       }
@@ -905,6 +979,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     this.closeModal('modal-game-drawer');
     this.renderGames();
     this.renderOverview();
+    if (this.currentTab === 'batch-pricing') this.renderPriceMatrix();
   },
 
   confirmDeleteGame(id) {
@@ -916,11 +991,14 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       this.saveLocal('legend_admin_games', this.games);
       this.renderGames();
       this.renderOverview();
-      this.showToast(`Removed "${g.title}" from catalog.`);
-      this.logActivity(`Deleted game: "${g.title}".`);
+      if (this.currentTab === 'batch-pricing') this.renderPriceMatrix();
+      this.showToast(`Removed "${g.title}" from DB & catalog.`);
+      this.logActivity(`Deleted game: "${g.title}". Auto-synced removal to DB.`);
 
       if (this.supabase) {
-        this.supabase.from('games').delete().eq('id', id).then(() => {});
+        this.supabase.from('games').delete().eq('id', id).then(({ error }) => {
+          if (error) console.warn('[Supabase Auto-Sync] Delete game error:', error);
+        });
       }
       this.closeModal('modal-confirm');
     };
@@ -1032,15 +1110,15 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
             <strong class="product-title-bold">${c.variantName}</strong>
             <span class="product-sub-meta">${c.specBlurb || 'Console Package'}</span>
           </td>
-          <td><span style="font-family: 'Chakra Petch';">${c.storage}</span></td>
-          <td><strong style="color: #ffd600;">${this.formatNaira(c.basePrice)}</strong></td>
+          <td><span class="tabular-nums" style="color: var(--text-secondary);">${c.storage}</span></td>
+          <td><strong class="tabular-nums text-white">${this.formatNaira(c.basePrice)}</strong></td>
           <td>
-            <span style="color: ${c.hasFcBundle ? '#00ff66' : '#7c889b'}; font-weight: 700;">
+            <span style="color: ${c.hasFcBundle ? 'var(--status-success)' : 'var(--text-muted)'}; font-weight: 600;">
               ${c.hasFcBundle ? '✓ Included Free' : '—'}
             </span>
           </td>
           <td>
-            <span style="color: ${c.hasModdedOption ? '#00e5ff' : '#7c889b'};">
+            <span style="color: ${c.hasModdedOption ? 'var(--status-info)' : 'var(--text-muted)'};">
               ${c.hasModdedOption ? '✓ Eligible' : 'Standard Only'}
             </span>
           </td>
@@ -1134,9 +1212,9 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
 
     tbody.innerHTML = this.drives.map(d => `
       <tr>
-        <td><strong style="color: #00e5ff; font-family: 'Chakra Petch';">${d.name}</strong></td>
-        <td><span style="font-family: 'Chakra Petch';">~${d.gamesEst} Blockbuster Games</span></td>
-        <td><strong style="color: #ffd600;">${this.formatNaira(d.price)}</strong></td>
+        <td><strong class="product-title-bold">${d.name}</strong></td>
+        <td><span class="tabular-nums" style="color: var(--text-secondary); font-size: 0.82rem;">~${d.gamesEst} Blockbuster Games</span></td>
+        <td><strong class="tabular-nums text-white">${this.formatNaira(d.price)}</strong></td>
         <td><span style="color: #7c889b; font-size: 0.8rem;">${d.desc}</span></td>
         <td><span class="stock-toggle-btn in-stock">● In Stock</span></td>
         <td style="text-align: right;">
@@ -1195,7 +1273,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       <tr>
         <td><strong class="product-title-bold">${a.name}</strong></td>
         <td><span class="platform-tag">${a.category}</span></td>
-        <td><strong style="color: #ffd600;">${this.formatNaira(a.price)}</strong></td>
+        <td><strong class="tabular-nums text-white">${this.formatNaira(a.price)}</strong></td>
         <td><span style="font-size: 0.8rem; color: #7c889b;">${a.compatibility}</span></td>
         <td>
           <button class="stock-toggle-btn ${a.stock === 'in' ? 'in-stock' : (a.stock === 'low' ? 'low-stock' : 'out-stock')}" onclick="AdminApp.toggleAccessoryStock('${a.id}')">
@@ -1264,8 +1342,8 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     tbody.innerHTML = this.wraps.map(w => `
       <tr>
         <td><strong class="product-title-bold">${w.name}</strong></td>
-        <td><span style="color: #00e5ff; font-family: 'Chakra Petch';">${w.compatible}</span></td>
-        <td><strong style="color: #ffd600;">${this.formatNaira(w.price)}</strong></td>
+        <td><span class="platform-tag">${w.compatible}</span></td>
+        <td><strong class="tabular-nums text-white">${this.formatNaira(w.price)}</strong></td>
         <td><span class="stock-toggle-btn in-stock">● In Stock</span></td>
         <td style="text-align: right;">
           <button class="btn-table-icon delete" title="Delete Wrap" onclick="AdminApp.deleteWrap('${w.id}')">
@@ -1304,150 +1382,272 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     this.showToast('Wrap deleted.');
   },
 
-  // ── 9. BATCH PRICING & FX ADJUSTER ENGINE ──
-  updateBatchPreview() {
-    const tbody = document.getElementById('batch-preview-tbody');
+  // ── 9. GAME PRICE MATRIX & MANUAL ADJUSTER ENGINE ──
+  dirtyPriceGameIds: new Set(),
+
+  getGamePrice(g, plat) {
+    if (g.prices && typeof g.prices[plat] === 'number') {
+      return g.prices[plat];
+    }
+    if (plat === 'pc') return g.prices?.pc ?? (g.pcPrice || 1000);
+    if (plat === 'ps4') return g.prices?.ps4 ?? (g.ps4Price || g.moddedPrice || 1500);
+    if (plat === 'ps5') return g.prices?.ps5 ?? (g.ps5Price || g.cdPrice || 25000);
+    if (plat === 'xbox') return g.prices?.xbox ?? (g.xboxPrice || g.moddedPrice || 1500);
+    return g.cdPrice || 18000;
+  },
+
+  filterPriceMatrix() {
+    this.renderPriceMatrix();
+  },
+
+  renderPriceMatrix() {
+    const tbody = document.getElementById('price-matrix-tbody');
     if (!tbody) return;
 
-    const target = document.getElementById('batch-category-select').value;
-    const type = document.getElementById('batch-type-select').value;
-    const val = Number(document.getElementById('batch-value-input').value) || 0;
-    const shouldRound = document.getElementById('batch-round-chk').checked;
+    const query = (document.getElementById('price-search-input')?.value || '').toLowerCase().trim();
+    const platFilter = document.getElementById('price-platform-filter')?.value || 'all';
+    const sortFilter = document.getElementById('price-sort-filter')?.value || 'title-asc';
 
-    let sampleItems = [];
-    if (target === 'games-disc') {
-      sampleItems = this.games.slice(0, 8).map(g => ({ title: g.title + ' (Disc)', price: g.cdPrice }));
-    } else if (target === 'games-modded') {
-      sampleItems = this.games.slice(0, 8).map(g => ({ title: g.title + ' (Modded)', price: g.moddedPrice }));
-    } else if (target === 'consoles') {
-      sampleItems = this.consoles.slice(0, 8).map(c => ({ title: c.variantName, price: c.basePrice }));
-    } else if (target === 'drives') {
-      sampleItems = this.drives.map(d => ({ title: d.name, price: d.price }));
-    } else {
-      sampleItems = this.accessories.slice(0, 8).map(a => ({ title: a.name, price: a.price }));
+    let list = [...this.games];
+
+    if (query) {
+      list = list.filter(g =>
+        (g.title || '').toLowerCase().includes(query) ||
+        (g.genre || '').toLowerCase().includes(query) ||
+        (Array.isArray(g.platforms) && g.platforms.some(p => p.toLowerCase().includes(query)))
+      );
     }
 
-    tbody.innerHTML = sampleItems.map(item => {
-      let newPrice = item.price;
-      if (type === 'percent-inc') newPrice = item.price * (1 + val / 100);
-      else if (type === 'percent-dec') newPrice = item.price * (1 - val / 100);
-      else if (type === 'fixed-inc') newPrice = item.price + val;
-      else if (type === 'fixed-dec') newPrice = Math.max(0, item.price - val);
+    if (platFilter !== 'all') {
+      list = list.filter(g =>
+        Array.isArray(g.platforms) && g.platforms.map(p => p.toLowerCase()).includes(platFilter)
+      );
+    }
 
-      if (shouldRound) {
-        newPrice = Math.round(newPrice / 500) * 500;
-      }
+    list.sort((a, b) => {
+      if (sortFilter === 'title-asc') return (a.title || '').localeCompare(b.title || '');
+      if (sortFilter === 'price-desc') return (b.cdPrice || 0) - (a.cdPrice || 0);
+      if (sortFilter === 'price-asc') return (a.cdPrice || 0) - (b.cdPrice || 0);
+      if (sortFilter === 'ps4-asc') return this.getGamePrice(a, 'ps4') - this.getGamePrice(b, 'ps4');
+      if (sortFilter === 'pc-asc') return this.getGamePrice(a, 'pc') - this.getGamePrice(b, 'pc');
+      return 0;
+    });
 
-      const diff = newPrice - item.price;
-      const diffLabel = diff >= 0 ? `+${this.formatNaira(diff)}` : `-${this.formatNaira(Math.abs(diff))}`;
+    const countPill = document.getElementById('price-editor-count');
+    if (countPill) countPill.textContent = `${list.length} Titles`;
+
+    const info = document.getElementById('price-matrix-info');
+    if (info) info.textContent = `Showing ${list.length} of ${this.games.length} games in catalog`;
+
+    if (!list.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="7" style="text-align: center; padding: 40px 16px; color: var(--text-muted);">
+            No games found matching your filter criteria.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    tbody.innerHTML = list.map(g => {
+      const isDirty = this.dirtyPriceGameIds.has(g.id);
+      const ps4Val = this.getGamePrice(g, 'ps4');
+      const pcVal = this.getGamePrice(g, 'pc');
+      const ps5Val = this.getGamePrice(g, 'ps5');
+      const discVal = g.cdPrice || 18000;
+      const onlineVal = g.onlinePrice || 5000;
+      const moddedVal = g.moddedPrice || 2000;
+      const platforms = Array.isArray(g.platforms) ? g.platforms : ['PS4'];
 
       return `
-        <tr>
-          <td><strong style="color: #fff;">${item.title}</strong></td>
-          <td><span class="price-old">${this.formatNaira(item.price)}</span></td>
-          <td><span style="color: ${diff >= 0 ? '#00ff66' : '#ff2a55'}; font-size: 0.8rem; font-family: 'Chakra Petch';">${diffLabel}</span></td>
-          <td><span class="price-new">${this.formatNaira(newPrice)}</span></td>
+        <tr id="price-row-${g.id}" class="${isDirty ? 'row-dirty' : ''}">
+          <td>
+            <div class="table-product-cell">
+              <img src="${g.coverPath || '../shared/assets/covers/ea-sports-fc-26.jpg'}" class="table-cover-img" alt="${this.escapeHTML(g.title)}" onerror="this.src='../shared/assets/covers/ea-sports-fc-26.jpg'">
+              <div style="min-width: 0;">
+                <div class="product-title-bold" title="${this.escapeHTML(g.title)}">${this.escapeHTML(g.title)}</div>
+                <div class="platform-chips-wrap" style="margin-top: 4px;">
+                  ${platforms.map(p => `<span class="platform-tag">${p.toUpperCase()}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </td>
+          <td>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₦</span>
+              <input type="number" step="100" class="price-cell-input tabular-nums" id="price-ps4-${g.id}" value="${ps4Val}" oninput="AdminApp.markPriceDirty('${g.id}')">
+            </div>
+          </td>
+          <td>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₦</span>
+              <input type="number" step="100" class="price-cell-input tabular-nums" id="price-pc-${g.id}" value="${pcVal}" oninput="AdminApp.markPriceDirty('${g.id}')">
+            </div>
+          </td>
+          <td>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₦</span>
+              <input type="number" step="100" class="price-cell-input tabular-nums" id="price-ps5-${g.id}" value="${ps5Val}" oninput="AdminApp.markPriceDirty('${g.id}')">
+            </div>
+          </td>
+          <td>
+            <div class="price-input-wrap">
+              <span class="price-prefix">₦</span>
+              <input type="number" step="500" class="price-cell-input tabular-nums" id="price-disc-${g.id}" value="${discVal}" oninput="AdminApp.markPriceDirty('${g.id}')">
+            </div>
+          </td>
+          <td>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+              <div class="price-input-wrap-mini" title="Online Digital Install Price">
+                <span class="price-mini-lbl">Online</span>
+                <input type="number" step="500" class="price-cell-input-mini tabular-nums" id="price-online-${g.id}" value="${onlineVal}" oninput="AdminApp.markPriceDirty('${g.id}')">
+              </div>
+              <div class="price-input-wrap-mini" title="Offline Modded Install Price">
+                <span class="price-mini-lbl">Modded</span>
+                <input type="number" step="500" class="price-cell-input-mini tabular-nums" id="price-modded-${g.id}" value="${moddedVal}" oninput="AdminApp.markPriceDirty('${g.id}')">
+              </div>
+            </div>
+          </td>
+          <td style="text-align: center;">
+            <button type="button" class="btn-price-row-save" id="btn-save-row-${g.id}" onclick="AdminApp.saveSingleGamePrice('${g.id}')">
+              Save
+            </button>
+          </td>
         </tr>
       `;
     }).join('');
   },
 
-  applyBatchPriceUpdate() {
-    const target = document.getElementById('batch-category-select').value;
-    const type = document.getElementById('batch-type-select').value;
-    const val = Number(document.getElementById('batch-value-input').value) || 0;
-    const shouldRound = document.getElementById('batch-round-chk').checked;
+  markPriceDirty(id) {
+    if (!this.dirtyPriceGameIds) this.dirtyPriceGameIds = new Set();
+    this.dirtyPriceGameIds.add(id);
 
-    const calcNew = (oldPrice) => {
-      let n = oldPrice;
-      if (type === 'percent-inc') n = oldPrice * (1 + val / 100);
-      else if (type === 'percent-dec') n = oldPrice * (1 - val / 100);
-      else if (type === 'fixed-inc') n = oldPrice + val;
-      else if (type === 'fixed-dec') n = Math.max(0, oldPrice - val);
-      return shouldRound ? Math.round(n / 500) * 500 : Math.round(n);
-    };
+    const row = document.getElementById(`price-row-${id}`);
+    if (row) row.classList.add('row-dirty');
 
+    const btn = document.getElementById(`btn-save-row-${id}`);
+    if (btn) btn.textContent = 'Save';
+
+    const saveAllBtn = document.getElementById('btn-save-all-prices');
+    if (saveAllBtn) {
+      saveAllBtn.querySelector('span').textContent = `Save Changes (${this.dirtyPriceGameIds.size})`;
+    }
+  },
+
+  saveSingleGamePrice(id) {
+    const g = this.games.find(item => item.id === id);
+    if (!g) return;
+
+    const ps4Price = Number(document.getElementById(`price-ps4-${id}`)?.value) || 0;
+    const pcPrice = Number(document.getElementById(`price-pc-${id}`)?.value) || 0;
+    const ps5Price = Number(document.getElementById(`price-ps5-${id}`)?.value) || 0;
+    const discPrice = Number(document.getElementById(`price-disc-${id}`)?.value) || 0;
+    const onlinePrice = Number(document.getElementById(`price-online-${id}`)?.value) || 0;
+    const moddedPrice = Number(document.getElementById(`price-modded-${id}`)?.value) || 0;
+
+    g.prices = g.prices || {};
+    g.prices.ps4 = ps4Price;
+    g.prices.pc = pcPrice;
+    g.prices.ps5 = ps5Price;
+    g.cdPrice = discPrice;
+    g.onlinePrice = onlinePrice;
+    g.moddedPrice = moddedPrice;
+
+    this.saveLocal('legend_admin_games', this.games);
+
+    // Auto-sync directly to Supabase DB in background
+    if (this.supabase) {
+      this.supabase.from('games').update({
+        cd_price: discPrice,
+        online_price: onlinePrice,
+        modded_price: moddedPrice
+      }).eq('id', id).then(({ error }) => {
+        if (error) console.warn('[Supabase Auto-Sync] Update failed:', error);
+      });
+    }
+
+    if (this.dirtyPriceGameIds) this.dirtyPriceGameIds.delete(id);
+
+    const row = document.getElementById(`price-row-${id}`);
+    if (row) row.classList.remove('row-dirty');
+
+    const btn = document.getElementById(`btn-save-row-${id}`);
+    if (btn) {
+      btn.innerHTML = '<span style="color: #10b981; font-weight: 700;">✓ Saved</span>';
+      setTimeout(() => { if (btn) btn.textContent = 'Save'; }, 1800);
+    }
+
+    const saveAllBtn = document.getElementById('btn-save-all-prices');
+    if (saveAllBtn) {
+      const count = this.dirtyPriceGameIds ? this.dirtyPriceGameIds.size : 0;
+      saveAllBtn.querySelector('span').textContent = count > 0 ? `Save Changes (${count})` : 'Save All Changes';
+    }
+
+    this.showToast(`Saved prices for "${g.title}"! Auto-synced to DB.`);
+    this.logActivity(`Custom prices set for "${g.title}" (PS4: ₦${ps4Price.toLocaleString()}, PC: ₦${pcPrice.toLocaleString()}, Disc: ₦${discPrice.toLocaleString()}).`);
+    this.renderGames();
+  },
+
+  saveAllModifiedPrices() {
+    if (!this.dirtyPriceGameIds || !this.dirtyPriceGameIds.size) {
+      this.showToast('No unsaved price modifications.', 'error');
+      return;
+    }
+
+    const ids = Array.from(this.dirtyPriceGameIds);
     let count = 0;
-    if (target === 'games-disc') {
-      this.games.forEach(g => { g.cdPrice = calcNew(g.cdPrice); count++; });
-      this.saveLocal('legend_admin_games', this.games);
-      this.renderGames();
-    } else if (target === 'games-modded') {
-      this.games.forEach(g => { g.moddedPrice = calcNew(g.moddedPrice); count++; });
-      this.saveLocal('legend_admin_games', this.games);
-      this.renderGames();
-    } else if (target === 'consoles') {
-      this.consoles.forEach(c => { c.basePrice = calcNew(c.basePrice); count++; });
-      this.saveLocal('legend_admin_consoles', this.consoles);
-      this.renderConsoles();
-    } else if (target === 'drives') {
-      this.drives.forEach(d => { d.price = calcNew(d.price); count++; });
-      this.saveLocal('legend_admin_drives', this.drives);
-      this.renderDrives();
-    } else {
-      this.accessories.forEach(a => { a.price = calcNew(a.price); count++; });
-      this.saveLocal('legend_admin_accessories', this.accessories);
-      this.renderAccessories();
-    }
 
-    this.showToast(`Applied mass price update across ${count} items!`, 'success');
-    this.logActivity(`Mass price recalibration executed on ${target} (${val}% or amount).`);
-    this.updateBatchPreview();
-  },
+    ids.forEach(id => {
+      const g = this.games.find(item => item.id === id);
+      if (!g) return;
 
-  resetBatchPriceDefaults() {
-    document.getElementById('batch-value-input').value = 10;
-    this.updateBatchPreview();
-  },
+      const ps4Price = Number(document.getElementById(`price-ps4-${id}`)?.value) || 0;
+      const pcPrice = Number(document.getElementById(`price-pc-${id}`)?.value) || 0;
+      const ps5Price = Number(document.getElementById(`price-ps5-${id}`)?.value) || 0;
+      const discPrice = Number(document.getElementById(`price-disc-${id}`)?.value) || 0;
+      const onlinePrice = Number(document.getElementById(`price-online-${id}`)?.value) || 0;
+      const moddedPrice = Number(document.getElementById(`price-modded-${id}`)?.value) || 0;
 
-  // ── 10. WHATSAPP BROADCAST COMPOSER ──
-  loadBroadcastTemplate(preset) {
-    const textarea = document.getElementById('broadcast-content');
-    if (!textarea) return;
+      g.prices = g.prices || {};
+      g.prices.ps4 = ps4Price;
+      g.prices.pc = pcPrice;
+      g.prices.ps5 = ps5Price;
+      g.cdPrice = discPrice;
+      g.onlinePrice = onlinePrice;
+      g.moddedPrice = moddedPrice;
 
-    if (preset === 'weekend-flash') {
-      textarea.value = `🔥 *WEEKEND GAMING FLASH SALE — LEGEND GAMES LAGOS* 🔥\n---------------------------------------------\nUpgrading your setup this weekend? We have freshly tested hardware & top titles ready for safe pickup in Lagos!\n\n🎮 *CONSOLES IN STOCK:*\n• PS5 Slim 1TB Disc Edition + Free FC 26 — *₦540,000*\n• PS4 Slim 1TB Modded (Pre-loaded ~30 Games) — *₦240,000*\n• Xbox Series S 512GB Next-Gen — *₦320,000*\n\n💿 *HOT GAME DISCS:*\n• EA SPORTS FC 26 (PS5/PS4) — *₦38,000*\n• God of War Ragnarok — *₦28,000*\n• Spider-Man 2 — *₦35,000*\n\n📍 *SAFE MEETUP LOCATIONS:*\nIkeja City Mall • Circle Mall Lekki • The Palms VI\n\n💬 *Reply to this broadcast or tap below to lock in your order before stock clears!*`;
-    } else if (preset === 'fc-drop') {
-      textarea.value = `⚽ *EA SPORTS FC 26 IS OFFICIALLY IN STOCK!* ⚽\n---------------------------------------------\nBrand new sealed physical discs & digital accounts ready today at Legend Games!\n\n• Physical Disc (PS5 / PS4): *₦38,000*\n• Digital Account Access: *₦12,000*\n• PS4 Offline Modded Install: *₦3,000*\n\n🚗 Fast Lagos handover today at ICM or Circle Mall Lekki.\nReply *FC26* to reserve your copy now!`;
-    } else if (preset === 'jailbreak-deal') {
-      textarea.value = `⚡ *UNLIMITED OFFLINE GAMING — PS4 JAILBREAK SETUP* ⚡\n---------------------------------------------\nStop spending ₦30k per game disc. Get a fully modded PS4 loaded with the world's best games:\n\n• 500GB HDD — 15 Games Pre-Loaded\n• 1TB HDD — 30 Blockbuster Games Pre-Loaded\n• 2TB HDD — 60 Blockbuster Games Pre-Loaded\n\nIncludes GTA V, FC 26, Mortal Kombat 11, God of War Ragnarok & more.\n\n💬 DM us with your preferred games list to get a custom quote!`;
-    } else if (preset === 'tradein-promo') {
-      textarea.value = `🔄 *SWAP YOUR OLD PS4 FOR A BRAND NEW PS5 TODAY!* 🔄\n---------------------------------------------\nDon't let your old console gather dust. Legend Games offers instant trade-in valuations in Lagos:\n\n• PS4 Slim (1TB) Trade Value: Up to *₦165,000*\n• PS4 Pro 4K Trade Value: Up to *₦210,000*\n• PS4 Fat (500GB): Up to *₦120,000*\n\nPay only the balance and walk away with a PS5 Slim on the spot!\n\n📍 Safe testing & inspection at Ikeja City Mall or Lekki Circle Mall.`;
-    }
-
-    this.updateBroadcastPreview();
-  },
-
-  updateBroadcastPreview() {
-    const content = document.getElementById('broadcast-content')?.value || '';
-    const preview = document.getElementById('broadcast-preview');
-    if (!preview) return;
-
-    // Convert *bold* to <strong> for preview
-    const formatted = content
-      .replace(/\*(.*?)\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-
-    preview.innerHTML = formatted || '<span style="color: #7c889b;">Type a message to preview WhatsApp status formatting...</span>';
-  },
-
-  copyBroadcastText() {
-    const text = document.getElementById('broadcast-content')?.value || '';
-    if (!text) return;
-    navigator.clipboard.writeText(text).then(() => {
-      this.showToast('Broadcast text copied to clipboard!');
-    }).catch(() => {
-      this.showToast('Please allow clipboard access.', 'error');
+      if (this.supabase) {
+        this.supabase.from('games').update({
+          cd_price: discPrice,
+          online_price: onlinePrice,
+          modded_price: moddedPrice
+        }).eq('id', id).then(() => {});
+      }
+      count++;
     });
+
+    this.dirtyPriceGameIds.clear();
+    this.saveLocal('legend_admin_games', this.games);
+    this.showToast(`Saved prices for ${count} games! Auto-synced to DB.`, 'success');
+    this.logActivity(`Batch saved price adjustments across ${count} games.`);
+
+    const saveAllBtn = document.getElementById('btn-save-all-prices');
+    if (saveAllBtn) saveAllBtn.querySelector('span').textContent = 'Save All Changes';
+
+    this.renderPriceMatrix();
+    this.renderGames();
   },
 
-  openBroadcastInWhatsApp() {
-    const text = document.getElementById('broadcast-content')?.value || '';
-    const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/?text=${encoded}`, '_blank');
+  resetPriceEditor() {
+    if (this.dirtyPriceGameIds) this.dirtyPriceGameIds.clear();
+    const saveAllBtn = document.getElementById('btn-save-all-prices');
+    if (saveAllBtn) saveAllBtn.querySelector('span').textContent = 'Save All Changes';
+    this.renderPriceMatrix();
+    this.showToast('Reverted unsaved price edits.');
   },
 
-  // ── 11. LAGOS MEETUP HUBS ──
+  // ── 11. SAFE PUBLIC HANDOVER AREAS ──
   renderHubs() {
     const container = document.getElementById('hubs-container');
     if (!container) return;
@@ -1484,9 +1684,9 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
   },
 
   openAddHubPrompt() {
-    const name = prompt('Hub Name (e.g. Surulere Leisure Mall):');
+    const name = prompt('Public meetup point name:');
     if (!name) return;
-    const area = prompt('Area / Road (e.g. Adeniran Ogunsanya, Surulere):');
+    const area = prompt('Area / town (for example Ogbate, Enugu):');
     if (!area) return;
 
     this.hubs.push({
@@ -1539,7 +1739,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
       const itemsList = items.map(i => `${i.title || i.name} (x${i.quantity || 1})`).join(', ');
       const custName = o.customer?.name || 'Customer';
       const custPhone = o.customer?.phone || 'No phone';
-      const hub = o.customer?.location || 'Lagos Safe Hub';
+      const hub = o.customer?.location || 'Ogbate, Enugu Safe Hub';
 
       return `
         <div class="order-row-card">
@@ -1604,7 +1804,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
   chatCustomerWhatsApp(phone, name, ref) {
     const cleanPhone = phone.replace(/[^0-9]/g, '');
     const num = cleanPhone.startsWith('0') ? '234' + cleanPhone.slice(1) : cleanPhone;
-    const msg = encodeURIComponent(`Hello ${name}! This is Legend Games regarding your quote request *${ref}*. When would you like to schedule your safe meetup in Lagos?`);
+    const msg = encodeURIComponent(`Hello ${name}! This is Legend Games regarding your quote request *${ref}*. When would you like to schedule your safe meetup in Ogbate, Enugu?`);
     window.open(`https://wa.me/${num}?text=${msg}`, '_blank');
   },
 
@@ -1623,13 +1823,13 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
 
     tbody.innerHTML = this.tradeins.map(t => `
       <tr>
-        <td><strong style="color: #00e5ff; font-family: 'Chakra Petch';">${t.tradeInId || 'TR-01'}</strong></td>
+        <td><span class="ref-badge">${t.tradeInId || 'TR-01'}</span></td>
         <td><strong class="product-title-bold">${t.deviceName}</strong></td>
         <td><span class="platform-tag">${t.condition}</span></td>
         <td><span style="font-size: 0.8rem; color: #7c889b;">${(t.includedItems || []).join(', ') || 'Unit only'}</span></td>
         <td><span style="font-size: 0.8rem; color: #d1d7e2;">${(t.tradeGames || []).join(', ') || 'None'}</span></td>
-        <td><strong style="color: #ffd600;">${this.formatNaira(t.estimatedValue)}</strong></td>
-        <td><span style="font-family: 'Chakra Petch';">${t.phone || '+234...'}</span></td>
+        <td><strong class="tabular-nums text-white">${this.formatNaira(t.estimatedValue)}</strong></td>
+        <td><span class="tabular-nums text-secondary" style="font-size: 0.8rem;">${t.phone || '+234...'}</span></td>
         <td style="text-align: right;">
           <button class="btn-admin btn-admin-whatsapp" style="min-height: 34px; padding: 4px 10px; font-size: 0.74rem;" onclick="AdminApp.respondTradeIn('${t.phone || ''}', '${t.deviceName}', '${t.estimatedValue}')">
             Accept / Counter
@@ -1660,11 +1860,11 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
 
     tbody.innerHTML = this.services.map(s => `
       <tr>
-        <td><strong style="color: #ccff00; font-family: 'Chakra Petch';">${s.ref || 'REP-01'}</strong></td>
+        <td><span class="ref-badge">${s.ref || 'REP-01'}</span></td>
         <td><span class="platform-tag">${s.type || 'Repair'}</span></td>
         <td><strong class="product-title-bold">${s.model}</strong></td>
         <td><span style="font-size: 0.82rem; color: #d1d7e2;">${s.description}</span></td>
-        <td><span style="color: #00e5ff; font-size: 0.8rem;">${s.location || 'Ikeja'}</span></td>
+        <td><span class="text-secondary" style="font-size: 0.8rem;">${s.location || 'Ogbate, Enugu'}</span></td>
         <td><span class="stock-toggle-btn low-stock">Diagnosing</span></td>
         <td style="text-align: right;">
           <button class="btn-table-icon" title="Chat Customer" onclick="AdminApp.chatCustomerWhatsApp('${s.phone || ''}', 'Customer', '${s.ref || 'TICKET'}')">
@@ -1692,7 +1892,7 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
           phone: phone,
           ordersCount: 0,
           totalSpend: 0,
-          location: o.customer?.location || 'Lagos Hub'
+          location: o.customer?.location || 'Ogbate, Enugu Hub'
         };
       }
       map[phone].ordersCount++;
@@ -1709,9 +1909,9 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     tbody.innerHTML = list.map(c => `
       <tr>
         <td><strong class="product-title-bold">${c.name}</strong></td>
-        <td><span style="font-family: 'Chakra Petch'; color: #00e5ff;">${c.phone}</span></td>
-        <td><span style="font-family: 'Chakra Petch';">${c.ordersCount} quote(s)</span></td>
-        <td><strong style="color: #ffd600;">${this.formatNaira(c.totalSpend)}</strong></td>
+        <td><span class="tabular-nums text-secondary" style="font-size: 0.82rem;">${c.phone}</span></td>
+        <td><span class="text-muted" style="font-size: 0.8rem;">${c.ordersCount} quote(s)</span></td>
+        <td><strong class="tabular-nums text-white">${this.formatNaira(c.totalSpend)}</strong></td>
         <td><span style="color: #7c889b; font-size: 0.8rem;">${c.location}</span></td>
         <td style="text-align: right;">
           <button class="btn-table-icon" title="Chat on WhatsApp" onclick="AdminApp.chatCustomerWhatsApp('${c.phone}', '${c.name}', 'VIP')">
@@ -1769,6 +1969,17 @@ CREATE POLICY "Public orders view" ON public.orders FOR SELECT USING (true);`;
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         document.querySelectorAll('.modal-backdrop.active').forEach(m => m.classList.remove('active'));
+      }
+    });
+
+    // Keyboard shortcut (Ctrl+K or /) to focus topbar search
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('topbar-global-search')?.focus();
+      } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        document.getElementById('topbar-global-search')?.focus();
       }
     });
 

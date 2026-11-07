@@ -3,985 +3,861 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Master Admin Command Center — Legend Games</title>
-  <meta name="description" content="Central administrative suite for Legend Games: inventory management, WhatsApp order quotes, and Supabase synchronization.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../shared/shared.css">
-  <link rel="stylesheet" href="../home/home.css">
-  <link rel="stylesheet" href="admin.css">
+  <title>Master Admin Command Center — Legend Games Ogbate, Enugu</title>
+  <meta name="description" content="Central operations cockpit for Legend Games Ogbate, Enugu: inventory management, WhatsApp order quotes, pricing recalibration, and Supabase synchronization.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080a10'/><polygon points='30,20 80,50 30,80' fill='%2310b981'/></svg>">
+  
+  <!-- Modern Clean Typography: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Dedicated Admin Stylesheet -->
+  <link rel="preload" href="../shared/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/shared.css?v=20260601">
+  <link rel="stylesheet" href="admin.css?v=20260601">
   
   <!-- Supabase & Data Assets -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../db/supabase.js"></script>
-  <script src="../shared/data/games.js"></script>
-  <script src="../shared/data/consoles.js"></script>
-  <script src="../shared/data/accessories.js"></script>
-  <script src="../shared/data/wraps.js"></script>
+  <script src="../db/supabase.js?v=20260601"></script>
+  <script src="../shared/data/games.js?v=20260601"></script>
+  <script src="../shared/data/consoles.js?v=20260601"></script>
+  <script src="../shared/data/accessories.js?v=20260601"></script>
+  <script src="../shared/data/wraps.js?v=20260601"></script>
 </head>
-<body class="admin-body legend-storefront-body">
+<body class="admin-body">
   <div class="cyber-grid-overlay"></div>
+  <div class="sidebar-overlay-backdrop" id="sidebar-overlay" onclick="AdminApp.toggleMobileSidebar()"></div>
 
-  <!-- =========================================================
-       1. TOP MARQUEE TICKER (MATCHING SITE)
-       ========================================================= -->
-  <aside class="legend-marquee-bar" aria-label="Staff Announcement Ticker">
-    <div class="marquee-track">
-      <div class="marquee-content">
-        <span class="m-item">⚡ <strong>STAFF COMMAND CENTER</strong> LAGOS REAL-TIME INVENTORY &amp; CATALOG ENGINE</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>130+ TITLES IN CATALOG</strong> COVER ART STUDIO &amp; GALLERY READY</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>DIRECT WHATSAPP QUOTES</strong> REAL-TIME CUSTOMER ORDER PIPELINE</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>SAFE PUBLIC MEETUPS</strong> IKEJA, LEKKI, SURULERE, FESTAC</span>
-        <span class="m-sep">·</span>
-      </div>
-      <div class="marquee-content" aria-hidden="true">
-        <span class="m-item">⚡ <strong>STAFF COMMAND CENTER</strong> LAGOS REAL-TIME INVENTORY &amp; CATALOG ENGINE</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>130+ TITLES IN CATALOG</strong> COVER ART STUDIO &amp; GALLERY READY</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>DIRECT WHATSAPP QUOTES</strong> REAL-TIME CUSTOMER ORDER PIPELINE</span>
-        <span class="m-sep">·</span>
-        <span class="m-item"><strong>SAFE PUBLIC MEETUPS</strong> IKEJA, LEKKI, SURULERE, FESTAC</span>
-        <span class="m-sep">·</span>
-      </div>
-    </div>
-  </aside>
+  <!-- Master Cockpit Two-Column Layout -->
+  <div class="admin-layout" id="admin-app-root">
 
-  <!-- =========================================================
-       2. MASTER COMMAND HEADER (MATCHING SITE)
-       ========================================================= -->
-  <header class="legend-master-header">
-    <div class="site-container">
-      <div class="header-main-row">
-        <!-- Brand Logo -->
-        <a href="index.html" class="legend-brand" aria-label="Legend Games Command Center">
-          <div class="brand-badge-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-          </div>
-          <div class="brand-text-block">
-            <span class="brand-title">LEGEND<span class="brand-accent">GAMES</span></span>
-            <span class="brand-subtitle">STAFF COMMAND CENTER</span>
-          </div>
-        </a>
-
-        <!-- Header Action Controls -->
-        <div class="header-action-controls">
-          <!-- Database Sync / Health Pill -->
-          <div class="db-status-pill" id="db-status-indicator" onclick="AdminApp.switchTab('database')" title="Check Supabase Connection Health" style="cursor: pointer;">
-            <div class="status-dot" id="db-status-dot"></div>
-            <span id="db-status-text">Checking Database...</span>
-          </div>
-
-          <!-- Add Game Quick Action Button -->
-          <button type="button" class="header-tradein-btn" onclick="AdminApp.openAddGameModal()" title="Add New Game Title">
-            <svg class="tradein-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span class="tradein-btn-text">+ Add Game</span>
-          </button>
-
-          <!-- Live Storefront View Link Button -->
-          <a href="../home/home.html" target="_blank" class="header-cart-card" title="Open Customer Storefront" style="background: rgba(0, 229, 255, 0.1); border-color: rgba(0, 229, 255, 0.35);">
-            <div class="cart-icon-cell" style="color: #00e5ff;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </div>
-            <div class="cart-text-cell">
-              <span class="cart-text-lbl" style="color: #a3b1c6;">CUSTOMER</span>
-              <span class="cart-text-price" style="color: #00e5ff; font-size: 0.78rem;">LIVE VAULT ↗</span>
-            </div>
-          </a>
-
-          <!-- Staff Profile Card -->
-          <div class="header-staff-pill" title="Current Operator">
-            <div class="profile-avatar" id="admin-avatar">AD</div>
-            <div class="profile-info-compact">
-              <span class="profile-name" id="admin-user-name">Shop Admin</span>
-              <span class="profile-role" id="admin-user-role">Operations</span>
-            </div>
-          </div>
-
-          <!-- Lock Terminal / Log Out Button -->
-          <button type="button" class="icon-action-btn" onclick="AdminApp.logout()" title="Lock Terminal / Log Out">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================
-       3. HORIZONTAL CATEGORY PILL STRIP (MATCHING SITE)
-       ========================================================= -->
-  <nav class="legend-category-strip" aria-label="Admin Navigation Tabs">
-    <div class="site-container cat-strip-inner">
-      <button type="button" class="cat-pill active" data-tab="overview" onclick="AdminApp.switchTab('overview')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        <span class="cat-label">Overview &amp; KPIs</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="games" onclick="AdminApp.switchTab('games')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-        <span class="cat-label">Games Catalog</span>
-        <span class="cat-count-tag" id="badge-games-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="consoles" onclick="AdminApp.switchTab('consoles')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8" cy="12" r="2"/></svg>
-        <span class="cat-label">Consoles &amp; Hardware</span>
-        <span class="cat-count-tag" id="badge-consoles-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="drives" onclick="AdminApp.switchTab('drives')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
-        <span class="cat-label">Hard Drives</span>
-        <span class="cat-hot-tag">HOT</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="accessories" onclick="AdminApp.switchTab('accessories')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
-        <span class="cat-label">Accessories &amp; Gear</span>
-        <span class="cat-count-tag" id="badge-accessories-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="wraps" onclick="AdminApp.switchTab('wraps')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-        <span class="cat-label">Console Wraps</span>
-        <span class="cat-count-tag" id="badge-wraps-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="batch-pricing" onclick="AdminApp.switchTab('batch-pricing')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <span class="cat-label">Batch Pricing &amp; FX</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="broadcast" onclick="AdminApp.switchTab('broadcast')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-        <span class="cat-label">WhatsApp Broadcast</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="hubs" onclick="AdminApp.switchTab('hubs')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        <span class="cat-label">Meetup Hubs</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="orders" onclick="AdminApp.switchTab('orders')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-        <span class="cat-label">Live Orders</span>
-        <span class="cat-hot-tag" id="badge-orders-count" style="background:#ff2a55; color:#fff;">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="tradeins" onclick="AdminApp.switchTab('tradeins')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/></svg>
-        <span class="cat-label">Trade-In Queue</span>
-        <span class="cat-count-tag" id="badge-tradeins-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="services" onclick="AdminApp.switchTab('services')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-        <span class="cat-label">Repairs &amp; Services</span>
-        <span class="cat-count-tag" id="badge-services-count">0</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="customers" onclick="AdminApp.switchTab('customers')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        <span class="cat-label">Customer Directory</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="database" onclick="AdminApp.switchTab('database')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
-        <span class="cat-label">Database &amp; Sync</span>
-      </button>
-
-      <button type="button" class="cat-pill" data-tab="activity" onclick="AdminApp.switchTab('activity')">
-        <svg class="cat-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        <span class="cat-label">Audit Log</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- =========================================================
-       4. MAIN STOREFRONT VIEWPORT
-       ========================================================= -->
-  <main class="legend-main-viewport">
-    <div class="site-container" style="padding-top: 24px; padding-bottom: 60px;">
+    <!-- =========================================================
+         1. FIXED SIDEBAR NAVIGATION RAIL (264px)
+         ========================================================= -->
+    <aside class="admin-sidebar" id="admin-sidebar">
       
-      <!-- Module Subheader & Context Card -->
-      <div class="admin-page-hero">
-        <div class="page-title-wrap">
-          <div class="admin-module-tag">STAFF COMMAND MODULE</div>
-          <h1 class="topbar-page-title" id="page-current-title">Overview &amp; KPIs</h1>
-          <p class="topbar-page-desc" id="page-current-desc">Store telemetry, inventory counts, and pending customer requests</p>
-        </div>
-      </div>
-
-      <!-- Main Dynamic Content Views -->
-      <div class="admin-content">
-
-      <!-- ── TAB 1: OVERVIEW & TELEMETRY ── -->
-      <section class="admin-tab-view active" id="view-overview">
-        <div class="stats-grid">
-          <div class="stat-card" style="--stat-accent: #ccff00;">
-            <div class="stat-card-header">
-              <span class="stat-card-label">Games in Catalog</span>
-              <svg class="stat-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="15" cy="11" r="1"/></svg>
-            </div>
-            <div class="stat-card-value" id="stat-total-games">0</div>
-            <div class="stat-card-sub">PS5, PS4, PC & Xbox Titles</div>
+      <!-- Sidebar Brand Header -->
+      <div class="sidebar-header">
+        <a href="index.html" class="admin-logo-mark" aria-label="Legend Games Admin">
+          <div class="admin-logo-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
           </div>
-
-          <div class="stat-card" style="--stat-accent: #00e5ff;">
-            <div class="stat-card-header">
-              <span class="stat-card-label">Hardware Models</span>
-              <svg class="stat-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
-            </div>
-            <div class="stat-card-value" id="stat-total-consoles">0</div>
-            <div class="stat-card-sub">PS5 Slim, PS4 Pro, Xbox, PS3</div>
-          </div>
-
-          <div class="stat-card" style="--stat-accent: #ffd600;">
-            <div class="stat-card-header">
-              <span class="stat-card-label">Incoming Orders</span>
-              <svg class="stat-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/></svg>
-            </div>
-            <div class="stat-card-value" id="stat-total-orders">0</div>
-            <div class="stat-card-sub" id="stat-pending-orders-sub">0 Pending Confirmation</div>
-          </div>
-
-          <div class="stat-card" style="--stat-accent: #00ff66;">
-            <div class="stat-card-header">
-              <span class="stat-card-label">Pipeline Value</span>
-              <svg class="stat-card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <div class="stat-card-value tabular-nums" id="stat-pipeline-value">₦0</div>
-            <div class="stat-card-sub">Active quotes & orders</div>
-          </div>
-        </div>
-
-        <!-- Quick Launch Action Bar -->
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                Operational Command Shortcuts
-              </h2>
-            </div>
-          </div>
-          <div style="padding: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddGameModal()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add New Game to Catalog
-            </button>
-            <button class="btn-admin btn-admin-cyan" onclick="AdminApp.openAddConsoleModal()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Console Variant
-            </button>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('batch-pricing')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              Batch Adjust Prices
-            </button>
-            <button class="btn-admin btn-admin-whatsapp" onclick="AdminApp.switchTab('broadcast')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-              Draft WhatsApp Broadcast
-            </button>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('database')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/></svg>
-              Sync to Supabase
-            </button>
-          </div>
-        </div>
-
-        <!-- Recent Orders Preview -->
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Latest Quote & Order Requests</h2>
-              <span class="panel-count-badge" id="overview-orders-badge">0 Live</span>
-            </div>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('orders')" style="min-height: 36px; padding: 6px 14px;">
-              View All Orders Feed →
-            </button>
-          </div>
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Order Ref</th>
-                  <th>Customer</th>
-                  <th>WhatsApp</th>
-                  <th>Meetup Hub</th>
-                  <th>Items</th>
-                  <th>Total (₦)</th>
-                  <th>Status</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody id="overview-orders-tbody">
-                <tr><td colspan="8" style="text-align: center; color: #7c889b; padding: 24px;">No incoming orders yet.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 2: GAMES CATALOG CRUD ── -->
-      <section class="admin-tab-view" id="view-games">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Games Master Catalog</h2>
-              <span class="panel-count-badge" id="games-total-pill">0 Titles</span>
-            </div>
-            <div class="panel-actions">
-              <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddGameModal()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                Add New Game
-              </button>
-            </div>
-          </div>
-
-          <div class="table-toolbar">
-            <div class="toolbar-search-wrap">
-              <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="games-search-input" class="toolbar-search-input" placeholder="Search by game title, genre or tag..." oninput="AdminApp.filterGames()">
-            </div>
-            <div class="toolbar-filters">
-              <select id="games-platform-filter" class="toolbar-select" onchange="AdminApp.filterGames()">
-                <option value="all">All Platforms</option>
-                <option value="PS5">PlayStation 5</option>
-                <option value="PS4">PlayStation 4</option>
-                <option value="PC">PC Games</option>
-                <option value="XBOX">Xbox Series / One</option>
-                <option value="PS3">PlayStation 3</option>
-              </select>
-              <select id="games-stock-filter" class="toolbar-select" onchange="AdminApp.filterGames()">
-                <option value="all">All Stock Statuses</option>
-                <option value="in">In Stock</option>
-                <option value="low">Low Stock</option>
-                <option value="out">Out of Stock</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Game Title & Cover</th>
-                  <th>Genre & Year</th>
-                  <th>Platforms</th>
-                  <th>Storage Footprint</th>
-                  <th>Disc Price</th>
-                  <th>Modded Price</th>
-                  <th>Stock State</th>
-                  <th style="text-align: right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="games-tbody">
-                <!-- Dynamically Rendered -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 3: CONSOLES & HARDWARE CRUD ── -->
-      <section class="admin-tab-view" id="view-consoles">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Consoles & Hardware Variants</h2>
-              <span class="panel-count-badge" id="consoles-total-pill">0 Variants</span>
-            </div>
-            <button class="btn-admin btn-admin-cyan" onclick="AdminApp.openAddConsoleModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Console Variant
-            </button>
-          </div>
-
-          <div class="table-toolbar">
-            <div class="toolbar-search-wrap">
-              <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="consoles-search-input" class="toolbar-search-input" placeholder="Search consoles (PS5, PS4 Slim, Xbox...)" oninput="AdminApp.filterConsoles()">
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Console Model</th>
-                  <th>Storage Spec</th>
-                  <th>Base Price (₦)</th>
-                  <th>FC Edition Bundle</th>
-                  <th>Modded / Jailbreak Option</th>
-                  <th>Stock Status</th>
-                  <th style="text-align: right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="consoles-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 4: EXTERNAL HARD DRIVES CRUD ── -->
-      <section class="admin-tab-view" id="view-drives">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">External Hard Drives & Storage Packages</h2>
-              <span class="panel-count-badge">Pre-loaded Disks</span>
-            </div>
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddDriveModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Drive Package
-            </button>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Capacity / Package</th>
-                  <th>Estimated Game Load</th>
-                  <th>Price (₦)</th>
-                  <th>Description</th>
-                  <th>Stock State</th>
-                  <th style="text-align: right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="drives-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 5: ACCESSORIES & GEAR CRUD ── -->
-      <section class="admin-tab-view" id="view-accessories">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Gaming Accessories & Gear</h2>
-              <span class="panel-count-badge" id="accessories-total-pill">0 Items</span>
-            </div>
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddAccessoryModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Accessory
-            </button>
-          </div>
-
-          <div class="table-toolbar">
-            <div class="toolbar-search-wrap">
-              <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="accessories-search-input" class="toolbar-search-input" placeholder="Search controllers, headsets, docks..." oninput="AdminApp.filterAccessories()">
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Accessory</th>
-                  <th>Category</th>
-                  <th>Price (₦)</th>
-                  <th>Compatibility</th>
-                  <th>Stock State</th>
-                  <th style="text-align: right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="accessories-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 6: CONSOLE WRAPS & SKINS CRUD ── -->
-      <section class="admin-tab-view" id="view-wraps">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Console Wraps & Custom Vinyl Skins</h2>
-              <span class="panel-count-badge" id="wraps-total-pill">0 Designs</span>
-            </div>
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddWrapModal()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add Wrap Design
-            </button>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Wrap Design</th>
-                  <th>Console Compatibility</th>
-                  <th>Price (₦)</th>
-                  <th>Stock Status</th>
-                  <th style="text-align: right;">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="wraps-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 7: BATCH PRICING & FX INFLATION ADJUSTER ── -->
-      <section class="admin-tab-view" id="view-batch-pricing">
-        <div class="batch-pricing-box">
-          <h2 style="font-family: 'Russo One', sans-serif; margin-top: 0; color: #ccff00;">
-            Mass Price & FX Inflation Recalibrator
-          </h2>
-          <p style="color: #a3b1c6; font-size: 0.88rem; margin-bottom: 20px;">
-            Apply across-the-board percentage or fixed Naira adjustments to compensate for currency shifts, import tariffs, or seasonal promotions.
-          </p>
-
-          <div class="form-grid-3">
-            <div class="form-group">
-              <label class="form-label">Target Category</label>
-              <select id="batch-category-select" class="form-select" onchange="AdminApp.updateBatchPreview()">
-                <option value="games-disc">All Game Physical Discs (cd_price)</option>
-                <option value="games-modded">All Game Modded Installs (modded_price)</option>
-                <option value="consoles">All Console Variants (base_price)</option>
-                <option value="drives">All External Hard Drives (price)</option>
-                <option value="accessories">All Accessories & Controllers (price)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Adjustment Type</label>
-              <select id="batch-type-select" class="form-select" onchange="AdminApp.updateBatchPreview()">
-                <option value="percent-inc">Percentage Increase (+%)</option>
-                <option value="percent-dec">Percentage Decrease (-%)</option>
-                <option value="fixed-inc">Fixed Naira Addition (+₦)</option>
-                <option value="fixed-dec">Fixed Naira Reduction (-₦)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Value</label>
-              <input type="number" id="batch-value-input" class="form-input" value="10" placeholder="e.g. 10 for 10%" oninput="AdminApp.updateBatchPreview()">
-            </div>
-          </div>
-
-          <div class="form-group" style="margin-top: 8px;">
-            <label style="display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: #d1d7e2; cursor: pointer;">
-              <input type="checkbox" id="batch-round-chk" checked onchange="AdminApp.updateBatchPreview()">
-              <span>Auto-round adjusted prices to the nearest <strong>₦500</strong> for clean cash handover</span>
-            </label>
-          </div>
-
-          <div style="display: flex; gap: 12px; margin-top: 20px;">
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.applyBatchPriceUpdate()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-              Apply Mass Recalibration
-            </button>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.resetBatchPriceDefaults()">
-              Reset Form
-            </button>
-          </div>
-
-          <!-- Preview Before Applying -->
-          <div style="margin-top: 28px;">
-            <h3 style="font-family: 'Chakra Petch', sans-serif; font-size: 0.95rem; color: #00e5ff; margin-bottom: 10px;">
-              Live Recalibration Preview (First 8 Samples)
-            </h3>
-            <table class="batch-preview-table">
-              <thead>
-                <tr>
-                  <th>Product Item</th>
-                  <th>Current Price</th>
-                  <th>Adjustment</th>
-                  <th>New Price</th>
-                </tr>
-              </thead>
-              <tbody id="batch-preview-tbody">
-                <!-- Rendered dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 8: WHATSAPP BROADCAST COMPOSER ── -->
-      <section class="admin-tab-view" id="view-broadcast">
-        <div class="admin-panel" style="padding: 24px;">
-          <h2 style="font-family: 'Russo One', sans-serif; color: #25d366; margin-top: 0;">
-            WhatsApp Status & Broadcast Message Composer
-          </h2>
-          <p style="color: #a3b1c6; font-size: 0.88rem; margin-bottom: 20px;">
-            Craft high-impact promotional announcements with bold typography and emoji lists, formatted for WhatsApp customer groups.
-          </p>
-
-          <div class="broadcast-grid">
-            <div>
-              <div class="form-group">
-                <label class="form-label">Broadcast Preset Template</label>
-                <select id="broadcast-preset-select" class="form-select" onchange="AdminApp.loadBroadcastTemplate(this.value)">
-                  <option value="weekend-flash">🔥 Weekend Flash Sale (Consoles & Top Discs)</option>
-                  <option value="fc-drop">⚽ EA SPORTS FC 26 Stock Arrival Drop</option>
-                  <option value="jailbreak-deal">⚡ Jailbreak / Modded PS4 Complete Setup</option>
-                  <option value="tradein-promo">🔄 Console Swap & Trade-In Cashout Alert</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">Message Content</label>
-                <textarea id="broadcast-content" class="form-textarea" style="height: 220px;" oninput="AdminApp.updateBroadcastPreview()"></textarea>
-              </div>
-
-              <div style="display: flex; gap: 10px;">
-                <button class="btn-admin btn-admin-whatsapp" onclick="AdminApp.copyBroadcastText()">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  Copy Formatted Message
-                </button>
-                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.openBroadcastInWhatsApp()">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-                  Open WhatsApp Web
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label class="form-label">WhatsApp Live Screen Preview</label>
-              <div class="broadcast-preview-box" id="broadcast-preview">
-                <!-- Live preview -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 9: LAGOS MEETUP HUBS MANAGER ── -->
-      <section class="admin-tab-view" id="view-hubs">
-        <div class="admin-panel" style="padding: 24px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <div>
-              <h2 style="font-family: 'Russo One', sans-serif; color: #fff; margin: 0 0 4px 0;">
-                Lagos Public Safe Handover Meetup Hubs
-              </h2>
-              <p style="color: #a3b1c6; font-size: 0.85rem; margin: 0;">
-                Manage public pickup centers for customer equipment inspection and cash/transfer settlement.
-              </p>
-            </div>
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddHubPrompt()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              Add New Hub
-            </button>
-          </div>
-
-          <div class="hubs-cards-grid" id="hubs-container">
-            <!-- Rendered Dynamically -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 10: LIVE ORDERS FEED ── -->
-      <section class="admin-tab-view" id="view-orders">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Live Customer Quotes & Order Pipeline</h2>
-              <span class="panel-count-badge" id="orders-total-badge">0 Received</span>
-            </div>
-            <div class="panel-actions">
-              <button class="btn-admin btn-admin-secondary" onclick="AdminApp.refreshOrdersFromSupabase()">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                Refresh Supabase
-              </button>
-            </div>
-          </div>
-
-          <div class="table-toolbar">
-            <div class="toolbar-search-wrap">
-              <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="orders-search-input" class="toolbar-search-input" placeholder="Search orders by customer name, phone, or Ref code..." oninput="AdminApp.filterOrders()">
-            </div>
-            <div class="toolbar-filters">
-              <select id="orders-status-filter" class="toolbar-select" onchange="AdminApp.filterOrders()">
-                <option value="all">All Statuses</option>
-                <option value="Pending">Pending WhatsApp Confirmation</option>
-                <option value="Scheduled">Meetup Scheduled</option>
-                <option value="Completed">Completed</option>
-                <option value="Cancelled">Cancelled</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="padding: 20px;">
-            <div class="orders-pipeline-grid" id="orders-pipeline-container">
-              <!-- Rendered Dynamically -->
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 11: TRADE-IN VALUATION QUEUE ── -->
-      <section class="admin-tab-view" id="view-tradeins">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Trade-In Device Swap & Cashout Queue</h2>
-              <span class="panel-count-badge" id="tradeins-total-badge">0 Pending</span>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Submission ID</th>
-                  <th>Device Model</th>
-                  <th>Condition Grade</th>
-                  <th>Included Gear</th>
-                  <th>Trade Discs</th>
-                  <th>Algorithmic Value</th>
-                  <th>Customer WhatsApp</th>
-                  <th style="text-align: right;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="tradeins-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 12: REPAIRS & SERVICE DESK ── -->
-      <section class="admin-tab-view" id="view-services">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Console Repairs & Modding Service Tickets</h2>
-              <span class="panel-count-badge" id="services-total-badge">0 Tickets</span>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Ticket Ref</th>
-                  <th>Service Type</th>
-                  <th>Console Hardware</th>
-                  <th>Problem / Request Description</th>
-                  <th>Location Preference</th>
-                  <th>Ticket Status</th>
-                  <th style="text-align: right;">Action</th>
-                </tr>
-              </thead>
-              <tbody id="services-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 13: CUSTOMER DIRECTORY ── -->
-      <section class="admin-tab-view" id="view-customers">
-        <div class="admin-panel">
-          <div class="panel-header">
-            <div class="panel-title-group">
-              <h2 class="panel-title">Customer Phone & Order History Directory</h2>
-            </div>
-          </div>
-
-          <div class="table-toolbar">
-            <div class="toolbar-search-wrap">
-              <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="customers-search-input" class="toolbar-search-input" placeholder="Type phone number (+234...) or customer name..." oninput="AdminApp.filterCustomers()">
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>Customer Name</th>
-                  <th>WhatsApp Phone</th>
-                  <th>Total Orders</th>
-                  <th>Lifetime Volume (₦)</th>
-                  <th>Preferred Meetup Hub</th>
-                  <th style="text-align: right;">Contact</th>
-                </tr>
-              </thead>
-              <tbody id="customers-tbody">
-                <!-- Rendered Dynamically -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 14: SUPABASE SYNC & BACKUP SUITE ── -->
-      <section class="admin-tab-view" id="view-database">
-        <div class="admin-panel" style="padding: 24px;">
-          <h2 style="font-family: 'Russo One', sans-serif; color: #00e5ff; margin-top: 0;">
-            Supabase Live Postgres Diagnostic & Backup Center
-          </h2>
-          <p style="color: #a3b1c6; font-size: 0.88rem; margin-bottom: 24px;">
-            Target URL: <code style="color: #ccff00;">https://xhhtosmggbtieicqozlm.supabase.co</code>
-          </p>
-
-          <div class="stats-grid" style="margin-bottom: 24px;">
-            <div class="stat-card" style="--stat-accent: #00ff66;">
-              <div class="stat-card-label">Database Connection</div>
-              <div class="stat-card-value" id="diag-conn-state" style="font-size: 1.3rem;">Testing...</div>
-              <div class="stat-card-sub" id="diag-conn-ping">Latency: -- ms</div>
-            </div>
-            <div class="stat-card" style="--stat-accent: #ffd600;">
-              <div class="stat-card-label">Live Supabase Games</div>
-              <div class="stat-card-value" id="diag-remote-games">--</div>
-              <div class="stat-card-sub">Synced from `games` table</div>
-            </div>
-            <div class="stat-card" style="--stat-accent: #ccff00;">
-              <div class="stat-card-label">Live Supabase Orders</div>
-              <div class="stat-card-value" id="diag-remote-orders">--</div>
-              <div class="stat-card-sub">Synced from `orders` table</div>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px;">
-            <button class="btn-admin btn-admin-primary" onclick="AdminApp.pushLocalCatalogToSupabase()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Push Local Catalog to Supabase
-            </button>
-            <button class="btn-admin btn-admin-cyan" onclick="AdminApp.pullSupabaseCatalogToLocal()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Pull Supabase to Local
-            </button>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.exportCatalogJSON()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              Export JSON Backup
-            </button>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.copySupabaseMigrationSQL()">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy Master SQL Migration
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- ── TAB 15: ACTIVITY AUDIT LOG ── -->
-      <section class="admin-tab-view" id="view-activity">
-        <div class="admin-panel" style="padding: 24px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-            <h2 style="font-family: 'Russo One', sans-serif; color: #fff; margin: 0;">
-              Real-Time Admin Operations Audit Trail
-            </h2>
-            <button class="btn-admin btn-admin-secondary" onclick="AdminApp.clearActivityLog()" style="min-height: 36px; padding: 6px 14px;">
-              Clear Log
-            </button>
-          </div>
-          <div class="activity-list" id="activity-log-container">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </section>
-
-      </div>
-    </div>
-  </main>
-
-  <!-- =========================================================
-       5. MASTER STOREFRONT FOOTER
-       ========================================================= -->
-  <footer class="legend-master-footer">
-    <div class="site-container">
-      <div class="footer-grid">
-        <div class="footer-brand-col">
-          <div class="footer-brand">
-            <div class="brand-badge-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-            </div>
-            <div class="brand-text-block">
-              <span class="brand-title">LEGEND<span class="brand-accent">GAMES</span></span>
-              <span class="brand-subtitle">STAFF COMMAND TERMINAL</span>
-            </div>
-          </div>
-          <p class="footer-tagline">
-            Internal Operations &amp; Inventory Suite · Legend Games Lagos. Real-time updates for games, pricing, hardware, and customer WhatsApp quote requests.
-          </p>
-          <div class="footer-social-strip">
-            <a href="../home/home.html" class="footer-social-link" title="Open Storefront">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            </a>
-            <a href="https://wa.me/2348000000000" target="_blank" rel="noopener noreferrer" class="footer-social-link" title="WhatsApp Business">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.948 2.896.948h.005c3.18 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.768-5.768-5.768zm3.385 8.167c-.145.407-.745.748-1.026.793-.27.043-.615.074-1.785-.41-.998-.414-1.636-1.425-1.685-1.49-.05-.066-.407-.541-.407-1.033 0-.491.258-.733.35-.833.092-.1.2-.125.267-.125.067 0 .133.001.192.004.062.003.146-.024.229.175.083.2.283.691.308.741.025.05.042.108.008.175-.033.067-.05.108-.1.167-.05.058-.105.13-.15.175-.05.05-.102.105-.044.205.058.1.258.426.554.69.382.341.704.446.804.496.1.05.158.042.217-.025.058-.067.25-.291.317-.391.067-.1.133-.083.225-.05.092.033.583.275.683.325.1.05.167.075.192.117.025.042.025.241-.12.648z"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-col-title">Inventory Controls</h4>
-          <ul class="footer-links-list">
-            <li><a href="#" onclick="AdminApp.switchTab('games'); return false;">PS5 &amp; PS4 Games Catalog</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('consoles'); return false;">Consoles &amp; Hardware</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('drives'); return false;">Pre-Loaded Hard Drives</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('accessories'); return false;">Accessories &amp; Controllers</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('wraps'); return false;">Vinyl Console Wraps</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-col-title">Command Suite</h4>
-          <ul class="footer-links-list">
-            <li><a href="#" onclick="AdminApp.switchTab('orders'); return false;">Live Customer Orders</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('tradeins'); return false;">Trade-In Valuations</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('batch-pricing'); return false;">Batch Pricing &amp; FX Recalibrator</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('broadcast'); return false;">WhatsApp Broadcast Composer</a></li>
-            <li><a href="#" onclick="AdminApp.switchTab('database'); return false;">Database Status &amp; Backup</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h4 class="footer-col-title">Staff Security</h4>
-          <p style="font-size: 0.8rem; color: #7c889b; line-height: 1.5; margin-bottom: 12px;">
-            PIN Authorized Session active for <strong style="color: #ccff00;" id="footer-admin-user">Shop Admin</strong>.
-          </p>
-          <button type="button" class="btn btn-secondary btn-full" onclick="AdminApp.logout()" style="height: 38px; font-size: 0.8rem; border-color: rgba(255,255,255,0.15);">
-            Lock Terminal
+          <div>LEGEND<span>GAMES</span></div>
+        </a>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <span class="admin-badge-pill">v2.5</span>
+          <button type="button" class="sidebar-close-mobile" onclick="AdminApp.toggleMobileSidebar()" aria-label="Close Sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
       </div>
 
-      <div class="footer-bottom-row">
-        <p class="footer-copyright">
-          © 2026 Legend Games Lagos. All rights reserved. Master Admin Cockpit v2.5.
-        </p>
-        <div class="footer-legal-links">
-          <a href="../home/home.html">Customer Storefront</a>
-          <span class="m-sep">·</span>
-          <a href="../discs-only/discs-only.html">Discs Vault</a>
-          <span class="m-sep">·</span>
-          <a href="../trade-in/trade-in.html">Trade-In Hub</a>
+      <!-- Operator Identity Card -->
+      <div class="sidebar-operator-card" title="Active Staff Session">
+        <div class="operator-avatar" id="admin-avatar">AD</div>
+        <div class="operator-info">
+          <span class="operator-name" id="admin-user-name">Shop Admin</span>
+          <span class="operator-meta">
+            <span class="operator-status-dot"></span>
+            <span id="admin-user-role">Operations Lead</span>
+          </span>
         </div>
       </div>
+
+      <!-- Quick Nav Filter Input -->
+      <div class="sidebar-search-wrap">
+        <div class="sidebar-search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="sidebar-nav-filter" placeholder="Quick find module..." oninput="AdminApp.filterSidebarNav(this.value)">
+        </div>
+      </div>
+
+      <!-- Scrollable Grouped Navigation -->
+      <div class="sidebar-scroll" id="sidebar-nav-list">
+
+        <!-- ── SECTION 1: CORE TELEMETRY ── -->
+        <div class="sidebar-section-title">Telemetry</div>
+        <button type="button" class="sidebar-nav-btn active" data-tab="overview" onclick="AdminApp.switchTab('overview')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Overview &amp; KPIs</span>
+        </button>
+
+        <!-- ── SECTION 2: CATALOG & INVENTORY ── -->
+        <div class="sidebar-section-title">Catalog &amp; Inventory</div>
+        <button type="button" class="sidebar-nav-btn" data-tab="games" onclick="AdminApp.switchTab('games')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+          <span>Games Catalog</span>
+          <span class="nav-counter" id="badge-games-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="consoles" onclick="AdminApp.switchTab('consoles')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8" cy="12" r="2"/></svg>
+          <span>Consoles &amp; Hardware</span>
+          <span class="nav-counter" id="badge-consoles-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="drives" onclick="AdminApp.switchTab('drives')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/></svg>
+          <span>Pre-Loaded Drives</span>
+          <span class="nav-tag-hot">HOT</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="accessories" onclick="AdminApp.switchTab('accessories')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          <span>Accessories &amp; Gear</span>
+          <span class="nav-counter" id="badge-accessories-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="wraps" onclick="AdminApp.switchTab('wraps')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          <span>Console Wraps</span>
+          <span class="nav-counter" id="badge-wraps-count">0</span>
+        </button>
+
+        <!-- ── SECTION 3: OPERATIONS & LEADS ── -->
+        <div class="sidebar-section-title">Operations &amp; Leads</div>
+        <button type="button" class="sidebar-nav-btn" data-tab="orders" onclick="AdminApp.switchTab('orders')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Live Customer Orders</span>
+          <span class="nav-counter" id="badge-orders-count" style="background: rgba(255,42,85,0.2); border-color: rgba(255,42,85,0.4); color: #ff5577;">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="tradeins" onclick="AdminApp.switchTab('tradeins')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"/></svg>
+          <span>Trade-In Valuations</span>
+          <span class="nav-counter" id="badge-tradeins-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="services" onclick="AdminApp.switchTab('services')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Repairs &amp; Services</span>
+          <span class="nav-counter" id="badge-services-count">0</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="customers" onclick="AdminApp.switchTab('customers')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Customer Directory</span>
+        </button>
+
+        <!-- ── SECTION 4: COMMAND & TOOLS ── -->
+        <div class="sidebar-section-title">Command &amp; Tools</div>
+        <button type="button" class="sidebar-nav-btn" data-tab="batch-pricing" onclick="AdminApp.switchTab('batch-pricing')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Adjust Prices</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="hubs" onclick="AdminApp.switchTab('hubs')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Meetup Hubs</span>
+        </button>
+
+        <button type="button" class="sidebar-nav-btn" data-tab="activity" onclick="AdminApp.switchTab('activity')">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Audit Log Trail</span>
+        </button>
+
+      </div>
+
+      <!-- Sidebar Bottom Controls -->
+      <div class="sidebar-footer">
+        <a href="../home/home.html" target="_blank" class="btn-sidebar-storefront" title="Open Customer Facing Website">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          <span>Customer Storefront ↗</span>
+        </a>
+        <button type="button" class="btn-sidebar-lock" onclick="AdminApp.logout()" title="Lock Session">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Lock Terminal</span>
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- =========================================================
+         2. MAIN COCKPIT WORKSPACE
+         ========================================================= -->
+    <div class="admin-main">
+
+      <!-- Sticky Top Command Bar -->
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-toggle" onclick="AdminApp.toggleMobileSidebar()" aria-label="Open Sidebar Menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-title-wrap">
+            <h1 class="topbar-page-title" id="page-current-title">Overview &amp; KPIs</h1>
+            <p class="topbar-page-desc" id="page-current-desc">Store telemetry, inventory counts, and pending customer requests</p>
+          </div>
+        </div>
+
+        <!-- Global Search Center -->
+        <div class="topbar-center">
+          <div class="topbar-search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="topbar-global-search" class="topbar-search-input" placeholder="Search catalog, orders, specs..." oninput="AdminApp.handleGlobalSearch(this.value)">
+            <kbd class="topbar-search-kbd">Ctrl K</kbd>
+          </div>
+        </div>
+
+        <!-- Topbar Right Quick Actions -->
+        <div class="topbar-right">
+          <!-- Database Sync Status Pill -->
+          <div class="db-status-pill" id="db-status-indicator" title="Live Auto-Sync to Database">
+            <span class="status-dot" id="db-status-dot"></span>
+            <span id="db-status-text">Cloud Live</span>
+          </div>
+
+          <!-- Add Game Action -->
+          <button type="button" class="btn-topbar-action btn-topbar-primary" onclick="AdminApp.openAddGameModal()" title="Add New Game Title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Game</span>
+          </button>
+
+          <!-- Add Console Action -->
+          <button type="button" class="btn-topbar-action btn-topbar-secondary" onclick="AdminApp.openAddConsoleModal()" title="Add Console Variant">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Console</span>
+          </button>
+
+          <!-- Lock Terminal Button -->
+          <button type="button" class="btn-topbar-icon" onclick="AdminApp.logout()" title="Lock Terminal" aria-label="Lock Terminal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Viewport Content Area -->
+      <main class="admin-content-viewport">
+        <div class="admin-content">
+
+          <!-- ── TAB 1: OVERVIEW & TELEMETRY ── -->
+          <section class="admin-tab-view active" id="view-overview">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <span class="stat-card-label">Games in Catalog</span>
+                  <svg class="stat-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="15" cy="11" r="1"/></svg>
+                </div>
+                <div class="stat-card-value" id="stat-total-games">0</div>
+                <div class="stat-card-sub">PS5, PS4, PC &amp; Xbox Verified Titles</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <span class="stat-card-label">Hardware Models</span>
+                  <svg class="stat-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+                </div>
+                <div class="stat-card-value" id="stat-total-consoles">0</div>
+                <div class="stat-card-sub">PS5 Slim, PS4 Pro, Xbox, PS3</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <span class="stat-card-label">Incoming Orders</span>
+                  <svg class="stat-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/></svg>
+                </div>
+                <div class="stat-card-value" id="stat-total-orders">0</div>
+                <div class="stat-card-sub" id="stat-pending-orders-sub">0 Pending Confirmation</div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-card-header">
+                  <span class="stat-card-label">Pipeline Value</span>
+                  <svg class="stat-card-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <div class="stat-card-value tabular-nums" id="stat-pipeline-value">₦0</div>
+                <div class="stat-card-sub">Active quotes &amp; orders</div>
+              </div>
+            </div>
+
+            <!-- Quick Launch Action Bar -->
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                    Operational Command Shortcuts
+                  </h2>
+                </div>
+              </div>
+              <div style="padding: 16px 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddGameModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add New Game to Catalog
+                </button>
+                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.openAddConsoleModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Console Variant
+                </button>
+                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('batch-pricing')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Adjust Game Prices
+                </button>
+                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('hubs')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Meetup Hubs &amp; Hours
+                </button>
+              </div>
+            </div>
+
+            <!-- Recent Orders Preview -->
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Latest Quote &amp; Order Requests</h2>
+                  <span class="panel-count-badge" id="overview-orders-badge">0 Live</span>
+                </div>
+                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.switchTab('orders')" style="min-height: 36px; padding: 6px 14px;">
+                  View All Orders Feed →
+                </button>
+              </div>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Order Ref</th>
+                      <th>Customer</th>
+                      <th>WhatsApp</th>
+                      <th>Meetup Hub</th>
+                      <th>Items</th>
+                      <th>Total (₦)</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overview-orders-tbody">
+                    <tr><td colspan="8" style="text-align: center; color: #7c889b; padding: 24px;">No incoming orders yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 2: GAMES CATALOG CRUD ── -->
+          <section class="admin-tab-view" id="view-games">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Games Master Catalog</h2>
+                  <span class="panel-count-badge" id="games-total-pill">0 Titles</span>
+                </div>
+                <div class="panel-actions">
+                  <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddGameModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    Add New Game
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-toolbar">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="games-search-input" class="toolbar-search-input" placeholder="Search by game title, genre or tag..." oninput="AdminApp.filterGames()">
+                </div>
+                <div class="toolbar-filters">
+                  <select id="games-platform-filter" class="toolbar-select" onchange="AdminApp.filterGames()">
+                    <option value="all">All Platforms</option>
+                    <option value="PS5">PlayStation 5</option>
+                    <option value="PS4">PlayStation 4</option>
+                    <option value="PC">PC Games</option>
+                    <option value="XBOX">Xbox Series / One</option>
+                    <option value="PS3">PlayStation 3</option>
+                  </select>
+                  <select id="games-stock-filter" class="toolbar-select" onchange="AdminApp.filterGames()">
+                    <option value="all">All Stock Statuses</option>
+                    <option value="in">In Stock</option>
+                    <option value="low">Low Stock</option>
+                    <option value="out">Out of Stock</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Game Title &amp; Cover</th>
+                      <th>Genre &amp; Year</th>
+                      <th>Platforms</th>
+                      <th>Storage Footprint</th>
+                      <th>Disc Price</th>
+                      <th>Modded Price</th>
+                      <th>Stock State</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="games-tbody">
+                    <!-- Dynamically Rendered -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 3: CONSOLES & HARDWARE CRUD ── -->
+          <section class="admin-tab-view" id="view-consoles">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Consoles &amp; Hardware Variants</h2>
+                  <span class="panel-count-badge" id="consoles-total-pill">0 Variants</span>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddConsoleModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Console Variant
+                </button>
+              </div>
+
+              <div class="table-toolbar">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="consoles-search-input" class="toolbar-search-input" placeholder="Search consoles (PS5, PS4 Slim, Xbox...)" oninput="AdminApp.filterConsoles()">
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Console Model</th>
+                      <th>Storage Spec</th>
+                      <th>Base Price (₦)</th>
+                      <th>FC Edition Bundle</th>
+                      <th>Modded / Jailbreak Option</th>
+                      <th>Stock Status</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="consoles-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 4: EXTERNAL HARD DRIVES CRUD ── -->
+          <section class="admin-tab-view" id="view-drives">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">External Hard Drives &amp; Storage Packages</h2>
+                  <span class="panel-count-badge">Pre-loaded Disks</span>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddDriveModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Drive Package
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Capacity / Package</th>
+                      <th>Estimated Game Load</th>
+                      <th>Price (₦)</th>
+                      <th>Description</th>
+                      <th>Stock State</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="drives-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 5: ACCESSORIES & GEAR CRUD ── -->
+          <section class="admin-tab-view" id="view-accessories">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Gaming Accessories &amp; Gear</h2>
+                  <span class="panel-count-badge" id="accessories-total-pill">0 Items</span>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddAccessoryModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Accessory
+                </button>
+              </div>
+
+              <div class="table-toolbar">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="accessories-search-input" class="toolbar-search-input" placeholder="Search controllers, headsets, docks..." oninput="AdminApp.filterAccessories()">
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Accessory</th>
+                      <th>Category</th>
+                      <th>Price (₦)</th>
+                      <th>Compatibility</th>
+                      <th>Stock State</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="accessories-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 6: CONSOLE WRAPS & SKINS CRUD ── -->
+          <section class="admin-tab-view" id="view-wraps">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Console Wraps &amp; Custom Vinyl Skins</h2>
+                  <span class="panel-count-badge" id="wraps-total-pill">0 Designs</span>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddWrapModal()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Wrap Design
+                </button>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Wrap Design</th>
+                      <th>Console Compatibility</th>
+                      <th>Price (₦)</th>
+                      <th>Stock Status</th>
+                      <th style="text-align: right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="wraps-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 7: GAME PRICE MATRIX & MANUAL ADJUSTER ── -->
+          <section class="admin-tab-view" id="view-batch-pricing">
+            <div class="admin-panel" style="padding: 24px;">
+              <div class="panel-header" style="margin-bottom: 16px;">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Game Price Matrix &amp; Manual Adjuster</h2>
+                  <span class="panel-count-badge" id="price-editor-count">0 Titles</span>
+                </div>
+                <div class="panel-actions">
+                  <button type="button" class="btn-admin btn-admin-primary" id="btn-save-all-prices" onclick="AdminApp.saveAllModifiedPrices()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Save All Changes</span>
+                  </button>
+                  <button type="button" class="btn-admin btn-admin-secondary" onclick="AdminApp.resetPriceEditor()">
+                    Reset Unsaved
+                  </button>
+                </div>
+              </div>
+
+              <!-- Informative Helper Banner -->
+              <div class="price-helper-banner">
+                <div class="helper-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <div class="helper-text">
+                  Directly customize prices for any game by platform (<strong>PS4</strong>, <strong>PC</strong>, <strong>PS5</strong>) and delivery format (<strong>Physical Disc</strong>, <strong>Online Install</strong>, <strong>Modded</strong>). Changes automatically save to your database.
+                </div>
+              </div>
+
+              <!-- Filter & Search Toolbar -->
+              <div class="table-toolbar" style="margin-bottom: 16px;">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="price-search-input" class="toolbar-search-input" placeholder="Search game (e.g. FC 26, Spider-Man, God of War)..." oninput="AdminApp.filterPriceMatrix()">
+                </div>
+                <div class="toolbar-filters">
+                  <select id="price-platform-filter" class="toolbar-select" onchange="AdminApp.filterPriceMatrix()">
+                    <option value="all">All Platforms</option>
+                    <option value="ps4">PS4 Games</option>
+                    <option value="ps5">PS5 Games</option>
+                    <option value="pc">PC Games</option>
+                    <option value="xbox">Xbox Games</option>
+                  </select>
+                  <select id="price-sort-filter" class="toolbar-select" onchange="AdminApp.filterPriceMatrix()">
+                    <option value="title-asc">Title: A to Z</option>
+                    <option value="price-desc">Highest Disc Price</option>
+                    <option value="price-asc">Lowest Disc Price</option>
+                    <option value="ps4-asc">Lowest PS4 Price</option>
+                    <option value="pc-asc">Lowest PC Price</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Price Matrix Table Container -->
+              <div class="table-responsive">
+                <table class="admin-table price-matrix-table">
+                  <thead>
+                    <tr>
+                      <th style="min-width: 230px;">Game &amp; Platform Tags</th>
+                      <th style="min-width: 130px;">PS4 Price (₦)</th>
+                      <th style="min-width: 130px;">PC Price (₦)</th>
+                      <th style="min-width: 130px;">PS5 Price (₦)</th>
+                      <th style="min-width: 130px;">Physical Disc (₦)</th>
+                      <th style="min-width: 150px;">Online / Modded (₦)</th>
+                      <th style="width: 90px; text-align: center;">Save</th>
+                    </tr>
+                  </thead>
+                  <tbody id="price-matrix-tbody">
+                    <!-- Populated dynamically by AdminApp.renderPriceMatrix() -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Bottom Pagination / Summary -->
+              <div class="table-pagination" style="margin-top: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <span class="pagination-info" id="price-matrix-info" style="font-size: 0.78rem; color: var(--text-muted);">Showing 0 games</span>
+                <span style="font-size: 0.72rem; color: var(--text-dim); font-family: var(--font-mono);">₦ (NGN) Tabular Mode • Instant Auto-Sync</span>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- ── TAB 9: PUBLIC HANDOVER AREAS MANAGER ── -->
+          <section class="admin-tab-view" id="view-hubs">
+            <div class="admin-panel" style="padding: 24px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h2 class="panel-section-title" style="margin-bottom: 4px;">
+                    Ogbate, Enugu Public Handover Areas
+                  </h2>
+                  <p class="panel-section-desc" style="margin: 0;">
+                    Manage confirmed public handover points. Agree on each exact venue and time with the customer before the meetup.
+                  </p>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="AdminApp.openAddHubPrompt()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add New Hub
+                </button>
+              </div>
+
+              <div class="hubs-cards-grid" id="hubs-container">
+                <!-- Rendered Dynamically -->
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 10: LIVE ORDERS FEED ── -->
+          <section class="admin-tab-view" id="view-orders">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Live Customer Quotes &amp; Order Pipeline</h2>
+                  <span class="panel-count-badge" id="orders-total-badge">0 Received</span>
+                </div>
+                <div class="panel-actions">
+                  <button class="btn-admin btn-admin-secondary" onclick="AdminApp.refreshOrdersFromSupabase()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                    Refresh Supabase
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-toolbar">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="orders-search-input" class="toolbar-search-input" placeholder="Search orders by customer name, phone, or Ref code..." oninput="AdminApp.filterOrders()">
+                </div>
+                <div class="toolbar-filters">
+                  <select id="orders-status-filter" class="toolbar-select" onchange="AdminApp.filterOrders()">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending WhatsApp Confirmation</option>
+                    <option value="Scheduled">Meetup Scheduled</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="padding: 20px;">
+                <div class="orders-pipeline-grid" id="orders-pipeline-container">
+                  <!-- Rendered Dynamically -->
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 11: TRADE-IN VALUATION QUEUE ── -->
+          <section class="admin-tab-view" id="view-tradeins">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Trade-In Device Swap &amp; Cashout Queue</h2>
+                  <span class="panel-count-badge" id="tradeins-total-badge">0 Pending</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Submission ID</th>
+                      <th>Device Model</th>
+                      <th>Condition Grade</th>
+                      <th>Included Gear</th>
+                      <th>Trade Discs</th>
+                      <th>Algorithmic Value</th>
+                      <th>Customer WhatsApp</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tradeins-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 12: REPAIRS & SERVICE DESK ── -->
+          <section class="admin-tab-view" id="view-services">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Console Repairs &amp; Modding Service Tickets</h2>
+                  <span class="panel-count-badge" id="services-total-badge">0 Tickets</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Ticket Ref</th>
+                      <th>Service Type</th>
+                      <th>Console Hardware</th>
+                      <th>Problem / Request Description</th>
+                      <th>Location Preference</th>
+                      <th>Ticket Status</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="services-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ── TAB 13: CUSTOMER DIRECTORY ── -->
+          <section class="admin-tab-view" id="view-customers">
+            <div class="admin-panel">
+              <div class="panel-header">
+                <div class="panel-title-group">
+                  <h2 class="panel-title">Customer Phone &amp; Order History Directory</h2>
+                </div>
+              </div>
+
+              <div class="table-toolbar">
+                <div class="toolbar-search-wrap">
+                  <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="customers-search-input" class="toolbar-search-input" placeholder="Type phone number (+234...) or customer name..." oninput="AdminApp.filterCustomers()">
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Customer Name</th>
+                      <th>WhatsApp Phone</th>
+                      <th>Total Orders</th>
+                      <th>Lifetime Volume (₦)</th>
+                      <th>Preferred Meetup Hub</th>
+                      <th style="text-align: right;">Contact</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-tbody">
+                    <!-- Rendered Dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+
+
+          <!-- ── TAB 15: ACTIVITY AUDIT LOG ── -->
+          <section class="admin-tab-view" id="view-activity">
+            <div class="admin-panel" style="padding: 24px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+                <h2 class="panel-section-title" style="margin: 0;">
+                  Real-Time Admin Operations Audit Trail
+                </h2>
+                <button class="btn-admin btn-admin-secondary" onclick="AdminApp.clearActivityLog()" style="min-height: 36px; padding: 6px 14px;">
+                  Clear Log
+                </button>
+              </div>
+              <div class="activity-list" id="activity-log-container">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Cockpit Terminal Live Status Footer -->
+        <footer class="cockpit-status-bar">
+          <div class="status-bar-item">
+            <span class="status-indicator-live"></span>
+            <span class="status-bar-lbl">STATUS:</span>
+            <span class="status-bar-val">ALL SYSTEMS OPERATIONAL</span>
+          </div>
+          <div class="status-bar-item">
+            <span class="status-bar-lbl">NODE:</span>
+            <span class="status-bar-val">ENUGU-HQ-01</span>
+          </div>
+          <div class="status-bar-item">
+            <span class="status-bar-lbl">FC BUNDLE:</span>
+            <span class="status-bar-val text-success">EA FC 26 INCLUDED</span>
+          </div>
+          <div class="status-bar-item">
+            <span class="status-bar-lbl">RATE LIMIT:</span>
+            <span class="status-bar-val">TOKEN BUCKET ARMED</span>
+          </div>
+          <div class="status-bar-item">
+            <span class="status-bar-lbl">CURRENCY:</span>
+            <span class="status-bar-val text-white tabular-nums">NGN (₦) FIXED</span>
+          </div>
+          <div class="status-bar-item">
+            <span class="status-bar-lbl">OPERATOR:</span>
+            <span class="status-bar-val" id="footer-admin-user">Shop Admin</span>
+          </div>
+        </footer>
+
+      </main>
     </div>
-  </footer>
+  </div>
+
+  <!-- =========================================================
+       3. MODAL DRAWERS & OVERLAYS
+       ========================================================= -->
 
   <!-- ── MODAL DRAWER: ADD / EDIT GAME ── -->
   <div class="modal-backdrop" id="modal-game-drawer">
     <div class="drawer-container">
       <div class="drawer-header">
         <h3 class="drawer-title" id="game-drawer-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/></svg>
           Add Game to Catalog
         </h3>
-        <button class="drawer-close-btn" onclick="AdminApp.closeModal('modal-game-drawer')">
+        <button type="button" class="drawer-close-btn" onclick="AdminApp.closeModal('modal-game-drawer')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1039,7 +915,7 @@
           </div>
         </div>
 
-        <!-- ⭐ COVER ART STUDIO & GALLERY PICKER -->
+        <!-- Cover Art Studio & Gallery Picker -->
         <div class="cover-studio-container">
           <div class="cover-studio-header">
             <span class="cover-studio-title">
@@ -1064,7 +940,7 @@
             <div class="cover-picker-actions">
               <!-- Upload from device gallery -->
               <label class="file-dropzone-btn" for="game-cover-file-input">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 <span class="dropzone-title">Pick from My Device Gallery / Photos</span>
                 <span class="dropzone-desc">Click or drag an image from your device</span>
                 <input type="file" id="game-cover-file-input" accept="image/*" style="display: none;" onchange="AdminApp.handleCoverFileUpload(this.files)">
@@ -1079,37 +955,41 @@
           </div>
         </div>
 
-        <!-- Pricing Matrix -->
-        <div class="form-grid-3">
-          <div class="form-group">
-            <label class="form-label" for="game-cd-price">Physical Disc Price (₦)</label>
-            <input type="number" id="game-cd-price" class="form-input" value="18000" step="500" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="game-online-price">Digital Account Price (₦)</label>
-            <input type="number" id="game-online-price" class="form-input" value="5000" step="500" required>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="game-modded-price">Modded / Offline Install (₦)</label>
-            <input type="number" id="game-modded-price" class="form-input" value="2000" step="500" required>
-          </div>
-        </div>
-
-        <!-- Storage Calibration -->
+        <!-- Storage & Size Footprint -->
         <div class="form-grid-2">
           <div class="form-group">
-            <label class="form-label" for="game-ps4-size">PS4 / PS5 Install Size (GB)</label>
-            <input type="number" id="game-ps4-size" class="form-input" value="45">
+            <label class="form-label" for="game-ps4-size">PS4 / Console Storage Size (GB)</label>
+            <input type="number" id="game-ps4-size" class="form-input" value="45" min="1" max="250">
           </div>
           <div class="form-group">
-            <label class="form-label" for="game-pc-size">PC Install Size (GB)</label>
-            <input type="number" id="game-pc-size" class="form-input" value="50">
+            <label class="form-label" for="game-pc-size">PC Storage Size (GB)</label>
+            <input type="number" id="game-pc-size" class="form-input" value="50" min="1" max="250">
           </div>
         </div>
 
+        <!-- Multi-Tier Pricing (Naira ₦) -->
+        <div class="form-grid-3">
+          <div class="form-group">
+            <label class="form-label" for="game-cd-price">Disc Vault Price (₦)</label>
+            <input type="number" id="game-cd-price" class="form-input" value="18000" step="500">
+            <p class="form-hint">Physical disc casing handover</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="game-online-price">PSN Online Price (₦)</label>
+            <input type="number" id="game-online-price" class="form-input" value="5000" step="500">
+            <p class="form-hint">Legit digital account license</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="game-modded-price">Modded / Jailbreak (₦)</label>
+            <input type="number" id="game-modded-price" class="form-input" value="2000" step="500">
+            <p class="form-hint">High-speed offline install</p>
+          </div>
+        </div>
+
+        <!-- Description -->
         <div class="form-group">
-          <label class="form-label" for="game-desc">Product Overview / Story Blurb</label>
-          <textarea id="game-desc" class="form-textarea" placeholder="Brief blurb for customer storefront..."></textarea>
+          <label class="form-label" for="game-desc">Game Description &amp; Highlights</label>
+          <textarea id="game-desc" class="form-textarea" placeholder="Enter brief game synopsis, features, and specs..."></textarea>
         </div>
 
         <div class="drawer-footer">
@@ -1117,51 +997,53 @@
             Cancel
           </button>
           <button type="submit" class="btn-admin btn-admin-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-            Save Game to Catalog
+            Save Game Title
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ── MODAL: STORE COVER GALLERY BROWSER (126+ COVERS) ── -->
+  <!-- ── MODAL: 126+ COVERS GALLERY BROWSER ── -->
   <div class="modal-backdrop" id="modal-cover-gallery">
-    <div class="drawer-container gallery-modal-dialog">
+    <div class="drawer-container modal-gallery-dialog">
       <div class="drawer-header">
         <h3 class="drawer-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          Select Artwork from Store Gallery (126+ Covers)
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Legend Store Covers Gallery
         </h3>
-        <button class="drawer-close-btn" onclick="AdminApp.closeModal('modal-cover-gallery')">
+        <button type="button" class="drawer-close-btn" onclick="AdminApp.closeModal('modal-cover-gallery')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div style="padding: 14px 24px; background: #090c14; border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <input type="text" id="gallery-search-input" class="toolbar-search-input" placeholder="Search covers (e.g. Spider-Man, GTA, FC, Naruto...)" oninput="AdminApp.filterGalleryCovers(this.value)">
-      </div>
-      <div class="drawer-body" style="padding: 16px;">
-        <div class="gallery-grid-scroll" id="gallery-grid-container">
-          <!-- 126+ Thumbnails dynamically populated -->
+      <div class="drawer-body">
+        <div class="table-toolbar" style="margin-bottom: 16px; border-radius: 8px;">
+          <div class="toolbar-search-wrap" style="max-width: 100%;">
+            <svg class="toolbar-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="toolbar-search-input" placeholder="Search covers library by title (e.g. fifa, god of war, spider-man)..." oninput="AdminApp.filterGalleryCovers(this.value)">
+          </div>
+        </div>
+        <div class="gallery-grid" id="gallery-grid-container">
+          <!-- Rendered dynamically -->
         </div>
       </div>
       <div class="drawer-footer">
         <button type="button" class="btn-admin btn-admin-secondary" onclick="AdminApp.closeModal('modal-cover-gallery')">
-          Close
+          Close Gallery
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ── MODAL DRAWER: ADD / EDIT CONSOLE ── -->
+  <!-- ── MODAL DRAWER: ADD / EDIT CONSOLE VARIANT ── -->
   <div class="modal-backdrop" id="modal-console-drawer">
     <div class="drawer-container">
       <div class="drawer-header">
         <h3 class="drawer-title" id="console-drawer-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="8" cy="12" r="2"/></svg>
           Add Console Variant
         </h3>
-        <button class="drawer-close-btn" onclick="AdminApp.closeModal('modal-console-drawer')">
+        <button type="button" class="drawer-close-btn" onclick="AdminApp.closeModal('modal-console-drawer')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
@@ -1173,28 +1055,27 @@
         <div class="form-grid-2">
           <div class="form-group">
             <label class="form-label" for="console-family">Console Family *</label>
-            <select id="console-family" class="form-select">
+            <select id="console-family" class="form-select" required>
               <option value="ps5">PlayStation 5</option>
               <option value="ps4">PlayStation 4</option>
               <option value="xbox">Xbox Series / One</option>
               <option value="ps3">PlayStation 3</option>
-              <option value="switch">Nintendo Switch</option>
             </select>
           </div>
           <div class="form-group">
             <label class="form-label" for="console-variant-name">Variant Name *</label>
-            <input type="text" id="console-variant-name" class="form-input" placeholder="e.g. PS5 Slim 1TB Disc Edition" required>
+            <input type="text" id="console-variant-name" class="form-input" placeholder="e.g. PlayStation 4 Pro 1TB Modded" required>
           </div>
         </div>
 
         <div class="form-grid-2">
           <div class="form-group">
-            <label class="form-label" for="console-storage">Storage Capacity</label>
-            <input type="text" id="console-storage" class="form-input" placeholder="e.g. 1TB Custom SSD / 500GB HDD">
+            <label class="form-label" for="console-storage">Internal Storage *</label>
+            <input type="text" id="console-storage" class="form-input" placeholder="e.g. 1TB SSD / 500GB HDD" required>
           </div>
           <div class="form-group">
-            <label class="form-label" for="console-base-price">Base Price (₦) *</label>
-            <input type="number" id="console-base-price" class="form-input" placeholder="e.g. 540000" step="1000" required>
+            <label class="form-label" for="console-base-price">Base Price in Naira (₦) *</label>
+            <input type="number" id="console-base-price" class="form-input" value="450000" step="1000" required>
           </div>
         </div>
 
@@ -1218,7 +1099,7 @@
           <button type="button" class="btn-admin btn-admin-secondary" onclick="AdminApp.closeModal('modal-console-drawer')">
             Cancel
           </button>
-          <button type="submit" class="btn-admin btn-admin-cyan">
+          <button type="submit" class="btn-admin btn-admin-primary">
             Save Console Variant
           </button>
         </div>
@@ -1230,8 +1111,8 @@
   <div class="modal-backdrop" id="modal-confirm">
     <div class="drawer-container" style="max-width: 440px;">
       <div class="drawer-header">
-        <h3 class="drawer-title" style="color: #ff2a55;">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <h3 class="drawer-title" style="color: var(--status-danger);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           Confirm Action
         </h3>
       </div>
@@ -1255,6 +1136,6 @@
   <div class="admin-toast-container" id="toast-container"></div>
 
   <!-- Main Administrative Script -->
-  <script src="admin.js"></script>
+  <script src="admin.js?v=20260601"></script>
 </body>
 </html>

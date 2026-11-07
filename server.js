@@ -5,6 +5,93 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 const BASE_DIR = __dirname;
 const DB_GAMES_PATH = path.join(BASE_DIR, 'db', 'games.json');
+let gamesSource = 'db/games.json';
+let supabaseHealthCache = null;
+let supabaseHealthCheckedAt = 0;
+let supabaseHealthRequest = null;
+
+function loadLocalEnvironment() {
+  if (process.env.VERCEL || process.env.NOW_REGION) return;
+
+  for (const fileName of ['.env.local', '.env']) {
+    const filePath = path.join(BASE_DIR, fileName);
+    if (!fs.existsSync(filePath)) continue;
+
+    const lines = fs.readFileSync(filePath, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/);
+    for (const line of lines) {
+      const match = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+      if (!match || process.env[match[1]] !== undefined) continue;
+
+      let value = match[2];
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      process.env[match[1]] = value;
+    }
+  }
+}
+
+loadLocalEnvironment();
+
+function getPublicSupabaseConfig() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+    || process.env.SUPABASE_ANON_KEY;
+
+  if (!url || !anonKey) return null;
+
+  try {
+    const parsedUrl = new URL(url);
+    if (parsedUrl.protocol !== 'https:' || parsedUrl.username || parsedUrl.password) return null;
+    return { url: parsedUrl.origin, anonKey };
+  } catch {
+    return null;
+  }
+}
+
+async function getSupabaseHealth() {
+  const config = getPublicSupabaseConfig();
+  if (!config) return { configured: false, status: 'not-configured' };
+  if (supabaseHealthCache && Date.now() - supabaseHealthCheckedAt < 30000) return supabaseHealthCache;
+  if (supabaseHealthRequest) return supabaseHealthRequest;
+
+  supabaseHealthRequest = (async () => {
+    let health;
+    try {
+      const response = await fetch(`${config.url}/rest/v1/games?select=id&limit=1`, {
+        headers: {
+          apikey: config.anonKey,
+          Authorization: `Bearer ${config.anonKey}`,
+          Prefer: 'count=exact',
+          Range: '0-0'
+        },
+        signal: AbortSignal.timeout(2500)
+      });
+      const range = response.headers.get('content-range') || '';
+      const count = Number(range.split('/')[1]);
+
+      health = {
+        configured: true,
+        status: response.ok ? (count === 0 ? 'empty' : 'connected') : 'unavailable',
+        items: Number.isFinite(count) ? count : undefined,
+        httpStatus: response.ok ? undefined : response.status
+      };
+    } catch {
+      health = { configured: true, status: 'unreachable' };
+    }
+
+    supabaseHealthCache = health;
+    supabaseHealthCheckedAt = Date.now();
+    return health;
+  })();
+
+  try {
+    return await supabaseHealthRequest;
+  } finally {
+    supabaseHealthRequest = null;
+  }
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -25,15 +112,134 @@ const MIME_TYPES = {
 function getGamesData() {
   try {
     if (fs.existsSync(DB_GAMES_PATH)) {
-      return JSON.parse(fs.readFileSync(DB_GAMES_PATH, 'utf8'));
+      const contents = fs.readFileSync(DB_GAMES_PATH, 'utf8').replace(/^\uFEFF/, '');
+      const games = JSON.parse(contents);
+      if (!Array.isArray(games) || games.length === 0) {
+        throw new Error('Games catalog must be a non-empty JSON array.');
+      }
+      gamesSource = 'db/games.json';
+      return games;
     }
-  } catch (e) {
-    console.error('Error reading games db:', e);
+  } catch (error) {
+    console.error('Unable to read db/games.json; using the bundled catalog.', error);
   }
-  return [];
+
+  const bundledCatalog = require('./shared/data/games.js').GAMES_CATALOG;
+  gamesSource = 'shared/data/games.js';
+  return bundledCatalog;
 }
 
-const handleRequest = (req, res) => {
+async function getSupabaseGamesData() {
+  const config = getPublicSupabaseConfig();
+  const health = await getSupabaseHealth();
+  if (!config || health.status !== 'connected') return null;
+
+  try {
+    const requestOptions = {
+      headers: {
+        apikey: config.anonKey,
+        Authorization: `Bearer ${config.anonKey}`
+      },
+      signal: AbortSignal.timeout(2500)
+    };
+    const [gamesResponse, platformsResponse] = await Promise.all([
+      fetch(`${config.url}/rest/v1/games?select=id,title,genre,rating,release_year,badge,ps4_size_gb,pc_size_gb,cd_price,online_price,modded_price,cover_path,description`, requestOptions),
+      fetch(`${config.url}/rest/v1/game_platforms?select=game_id,platform`, requestOptions)
+    ]);
+
+    if (!gamesResponse.ok) throw new Error(`games query returned HTTP ${gamesResponse.status}`);
+    if (!platformsResponse.ok) throw new Error(`game_platforms query returned HTTP ${platformsResponse.status}`);
+
+    const [rows, platformRows] = await Promise.all([
+      gamesResponse.json(),
+      platformsResponse.json()
+    ]);
+    if (!Array.isArray(rows) || !Array.isArray(platformRows)) {
+      throw new Error('Supabase returned an invalid catalog response.');
+    }
+    if (rows.length === 0) {
+      supabaseHealthCache = { ...health, status: 'empty', items: 0 };
+      supabaseHealthCheckedAt = Date.now();
+      return null;
+    }
+
+    const localCatalog = getGamesData();
+    const platformsByGame = new Map();
+    for (const row of platformRows) {
+      if (!row.game_id || !row.platform) continue;
+      const platforms = platformsByGame.get(row.game_id) || [];
+      platforms.push(String(row.platform).toLowerCase());
+      platformsByGame.set(row.game_id, platforms);
+    }
+    const localGamesById = new Map(localCatalog.map((game, index) => [game.id, { game, index }]));
+    const localPlatformsByGame = new Map(localCatalog.map(game => [
+      game.id,
+      Array.isArray(game.platforms) ? game.platforms : []
+    ]));
+    const orderedRows = rows.slice().sort((left, right) => {
+      const leftIndex = localGamesById.get(left.id)?.index;
+      const rightIndex = localGamesById.get(right.id)?.index;
+      if (leftIndex !== undefined && rightIndex !== undefined) return leftIndex - rightIndex;
+      if (leftIndex !== undefined) return -1;
+      if (rightIndex !== undefined) return 1;
+      return String(left.title || '').localeCompare(String(right.title || ''));
+    });
+
+    return orderedRows.map(row => ({
+      id: row.id,
+      title: row.title,
+      genre: row.genre || 'Action',
+      rating: Number(row.rating) || 0,
+      year: Number(row.release_year) || 0,
+      badge: row.badge || '',
+      platforms: platformsByGame.get(row.id) || localPlatformsByGame.get(row.id) || [],
+      ps4SizeGB: Number(row.ps4_size_gb) || 0,
+      pcSizeGB: Number(row.pc_size_gb) || 0,
+      cdPrice: Number(row.cd_price) || 0,
+      onlinePrice: Number(row.online_price) || 0,
+      moddedPrice: Number(row.modded_price) || 0,
+      cover: row.cover_path || '',
+      description: row.description || ''
+    }));
+  } catch (error) {
+    console.error('[Supabase] Catalog query failed; using the local catalog.', error);
+    supabaseHealthCache = { ...health, status: 'unavailable' };
+    supabaseHealthCheckedAt = Date.now();
+    return null;
+  }
+}
+
+const API_BUCKET_CAPACITY = 40;
+const API_BUCKET_REFILL_PER_SECOND = 1;
+const API_TOKEN_BUCKETS = new Map();
+let apiBucketsLastCleanup = 0;
+
+function consumeApiToken(req) {
+  const now = Date.now();
+  const key = req.socket.remoteAddress || 'unknown';
+  const previous = API_TOKEN_BUCKETS.get(key) || { tokens: API_BUCKET_CAPACITY, updatedAt: now };
+  const elapsedSeconds = Math.max(0, now - previous.updatedAt) / 1000;
+  const tokens = Math.min(API_BUCKET_CAPACITY, previous.tokens + elapsedSeconds * API_BUCKET_REFILL_PER_SECOND);
+
+  if (now - apiBucketsLastCleanup > 60000) {
+    for (const [address, bucket] of API_TOKEN_BUCKETS) {
+      if (now - bucket.updatedAt > 300000) {
+        API_TOKEN_BUCKETS.delete(address);
+      }
+    }
+    apiBucketsLastCleanup = now;
+  }
+
+  if (tokens < 1) {
+    API_TOKEN_BUCKETS.set(key, { tokens, updatedAt: now });
+    return { allowed: false, retryAfter: Math.ceil((1 - tokens) / API_BUCKET_REFILL_PER_SECOND) };
+  }
+
+  API_TOKEN_BUCKETS.set(key, { tokens: tokens - 1, updatedAt: now });
+  return { allowed: true };
+}
+
+const handleRequest = async (req, res) => {
   const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
   let urlPath = decodeURIComponent(parsedUrl.pathname);
 
@@ -48,36 +254,55 @@ const handleRequest = (req, res) => {
     return;
   }
 
+  if (req.method === 'GET' && urlPath.startsWith('/api/')) {
+    const rateLimit = consumeApiToken(req);
+    if (!rateLimit.allowed) {
+      res.writeHead(429, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'Retry-After': String(rateLimit.retryAfter)
+      });
+      res.end(JSON.stringify({ success: false, error: 'Too many requests. Please retry shortly.' }));
+      return;
+    }
+  }
+
   // --- API REST ENDPOINTS ---
   if (urlPath === '/api/games' || urlPath === '/api/games/') {
     const platform = parsedUrl.searchParams.get('platform');
     const genre = parsedUrl.searchParams.get('genre');
     const search = parsedUrl.searchParams.get('q');
     
-    let games = getGamesData();
+    const supabaseGames = await getSupabaseGamesData();
+    const games = supabaseGames || getGamesData();
+    const source = supabaseGames ? 'supabase' : gamesSource;
+    let filteredGames = games;
     if (platform) {
-      games = games.filter(g => g.platforms && g.platforms.includes(platform.toLowerCase()));
+      const requestedPlatform = platform.toLowerCase();
+      filteredGames = filteredGames.filter(g => Array.isArray(g.platforms)
+        && g.platforms.some(value => String(value).toLowerCase() === requestedPlatform));
     }
     if (genre) {
-      games = games.filter(g => g.genre && g.genre.toLowerCase().includes(genre.toLowerCase()));
+      filteredGames = filteredGames.filter(g => g.genre && g.genre.toLowerCase().includes(genre.toLowerCase()));
     }
     if (search) {
       const q = search.toLowerCase();
-      games = games.filter(g => g.title.toLowerCase().includes(q) || (g.description && g.description.toLowerCase().includes(q)));
+      filteredGames = filteredGames.filter(g => g.title.toLowerCase().includes(q) || (g.description && g.description.toLowerCase().includes(q)));
     }
 
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ success: true, count: games.length, data: games }, null, 2));
+    res.end(JSON.stringify({ success: true, count: filteredGames.length, source, data: filteredGames }, null, 2));
     return;
   }
 
   if (urlPath.startsWith('/api/games/')) {
     const gameId = urlPath.replace('/api/games/', '').trim();
-    const games = getGamesData();
+    const supabaseGames = await getSupabaseGamesData();
+    const games = supabaseGames || getGamesData();
     const found = games.find(g => g.id === gameId);
     if (found) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ success: true, data: found }, null, 2));
+      res.end(JSON.stringify({ success: true, source: supabaseGames ? 'supabase' : gamesSource, data: found }, null, 2));
     } else {
       res.writeHead(404, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ success: false, error: 'Game not found' }, null, 2));
@@ -86,8 +311,42 @@ const handleRequest = (req, res) => {
   }
 
   if (urlPath === '/api/health') {
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ status: 'healthy', timestamp: new Date().toISOString(), dbItems: getGamesData().length }));
+    const games = getGamesData();
+    const supabase = await getSupabaseHealth();
+    const catalogAvailable = games.length > 0;
+    const status = !catalogAvailable || (supabase.configured && supabase.status !== 'connected')
+      ? 'degraded'
+      : 'healthy';
+    const catalogItems = supabase.status === 'connected' && Number.isFinite(supabase.items)
+      ? supabase.items
+      : games.length;
+    res.writeHead(catalogAvailable ? 200 : 503, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store'
+    });
+    res.end(JSON.stringify({
+      status,
+      timestamp: new Date().toISOString(),
+      dbItems: catalogItems,
+      catalog: {
+        status: catalogAvailable ? 'connected' : 'unavailable',
+        source: supabase.status === 'connected' ? 'supabase' : gamesSource,
+        items: catalogItems
+      },
+      supabase
+    }));
+    return;
+  }
+
+  if (urlPath === '/api/config') {
+    const config = getPublicSupabaseConfig();
+    res.writeHead(200, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store'
+    });
+    res.end(JSON.stringify(config
+      ? { configured: true, url: config.url, anonKey: config.anonKey }
+      : { configured: false }));
     return;
   }
 
@@ -162,10 +421,11 @@ const handleRequest = (req, res) => {
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+    const immutableAsset = /\.(jpg|jpeg|png|webp|svg|ico|woff2?|ttf)$/.test(ext);
 
     res.writeHead(200, {
       'Content-Type': contentType,
-      'Cache-Control': ext.match(/\.(jpg|jpeg|png|webp|svg|woff2?)$/) ? 'public, max-age=31536000, immutable' : 'public, max-age=3600'
+      'Cache-Control': immutableAsset ? 'public, max-age=31536000, immutable' : 'no-cache'
     });
     fs.createReadStream(filePath).pipe(res);
   });

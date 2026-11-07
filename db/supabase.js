@@ -3,46 +3,53 @@
  * Provides connection interface to Supabase Postgres database.
  */
 
-const SUPABASE_CONFIG = {
-  url: 'https://xhhtosmggbtieicqozlm.supabase.co',
-  anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhoaHRvc21nZ2J0aWVpY3FvemxtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg5OTQwNDgsImV4cCI6MjEwNDU3MDA0OH0.6l-c2EqEdCs5_JQNn1X42KAWdLmfm_nQoGORBWAcMdI'
-};
-
-// Check if Supabase JS library is loaded
+const SUPABASE_CONFIG = { url: null, anonKey: null };
 let supabaseClient = null;
+let supabaseClientPromise = null;
 
-function getSupabaseClient() {
+async function getSupabaseClient() {
   if (supabaseClient) return supabaseClient;
-  
-  if (typeof window !== 'undefined' && window.supabase && SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey) {
-    supabaseClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
-    return supabaseClient;
+  if (supabaseClientPromise) return supabaseClientPromise;
+
+  if (typeof window === 'undefined' || !window.supabase) {
+    throw new Error('Supabase JS is not available on this page.');
   }
-  
-  return null;
+
+  supabaseClientPromise = fetch('/api/config')
+    .then(response => {
+      if (!response.ok) throw new Error(`Supabase configuration request failed (${response.status}).`);
+      return response.json();
+    })
+    .then(config => {
+      if (!config.configured || !config.url || !config.anonKey) return null;
+
+      SUPABASE_CONFIG.url = config.url;
+      SUPABASE_CONFIG.anonKey = config.anonKey;
+      supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+      return supabaseClient;
+    })
+    .catch(error => {
+      supabaseClientPromise = null;
+      console.error('[Supabase] Unable to initialize the client.', error);
+      throw error;
+    });
+
+  return supabaseClientPromise;
 }
 
-// Helper: Fetch all live games from Supabase
 async function fetchSupabaseGames() {
-  const client = getSupabaseClient();
+  const client = await getSupabaseClient();
   if (!client) return null;
   const { data, error } = await client.from('games').select('*');
-  if (error) {
-    console.warn('[Supabase] Error fetching games:', error);
-    return null;
-  }
+  if (error) throw error;
   return data;
 }
 
-// Helper: Record an order/quote in Supabase
 async function recordSupabaseOrder(orderData) {
-  const client = getSupabaseClient();
-  if (!client) return null;
+  const client = await getSupabaseClient();
+  if (!client) throw new Error('Supabase is not configured; the quote was not saved online.');
   const { data, error } = await client.from('orders').insert([orderData]).select();
-  if (error) {
-    console.warn('[Supabase] Error creating order:', error);
-    return null;
-  }
+  if (error) throw error;
   return data;
 }
 

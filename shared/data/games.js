@@ -1720,38 +1720,6 @@ const GAMES_CATALOG = [
     description: 'Uncover the origins of the Assassin Brotherhood with Bayek across the pyramids and deserts of Egypt.'
   },
   {
-    id: 'watch-dogs-2',
-    title: 'Watch Dogs 2',
-    genre: 'Open World / Hacker Action',
-    rating: 8.9,
-    year: 2016,
-    badge: 'San Francisco Hack',
-    platforms: ['ps4', 'xbox', 'pc'],
-    ps4SizeGB: 32,
-    pcSizeGB: 40,
-    cdPrice: 14000,
-    onlinePrice: 4000,
-    moddedPrice: 1500,
-    cover: '../shared/assets/covers/watch-dogs-2.jpg',
-    description: 'Play as Marcus Holloway with DedSec in the San Francisco Bay Area using drones, cars, and phone hacks.'
-  },
-  {
-    id: 'watch-dogs-legion',
-    title: 'Watch Dogs: Legion',
-    genre: 'Open World / Resistance',
-    rating: 8.4,
-    year: 2020,
-    badge: 'Play as Anyone',
-    platforms: ['ps4', 'ps5', 'xbox', 'pc'],
-    ps4SizeGB: 40,
-    pcSizeGB: 45,
-    cdPrice: 18000,
-    onlinePrice: 4500,
-    moddedPrice: 1500,
-    cover: '../shared/assets/covers/watch-dogs-legion.jpg',
-    description: 'Build a resistance force in dystopian near-future London where every citizen can be recruited and played.'
-  },
-  {
     id: 'far-cry-primal',
     title: 'Far Cry Primal (Apex Edition)',
     genre: 'Stone Age Survival Action',
@@ -2102,13 +2070,217 @@ const GAMES_CATALOG = [
     moddedPrice: 1500,
     cover: '../shared/assets/covers/spyro-reignited-trilogy.jpg',
     description: 'All 3 original Spyro games remastered in glorious HD: Spyro the Dragon, Ripto’s Rage!, and Year of the Dragon.'
+  },
+  {
+    id: 'far-cry-3',
+    title: 'Far Cry 3: Classic Edition',
+    genre: 'Action / Open World FPS',
+    rating: 9.3,
+    year: 2018,
+    badge: 'Rook Islands Classic',
+    platforms: ['ps4', 'pc'],
+    ps4SizeGB: 15,
+    pcSizeGB: 15,
+    cdPrice: 12000,
+    onlinePrice: 3500,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/far-cry-3.jpg',
+    description: 'Survive the insanity of Rook Islands against Vaas Montenegro in one of gaming’s greatest open-world shooters.'
+  },
+  {
+    id: 'far-cry-4',
+    title: 'Far Cry 4',
+    genre: 'Action / Himalayan Open World',
+    rating: 8.9,
+    year: 2014,
+    badge: 'Kyrat Rebellion',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 28,
+    pcSizeGB: 30,
+    cdPrice: 14000,
+    onlinePrice: 4000,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/far-cry-4.jpg',
+    description: 'Travel to Kyrat, a breathtaking yet perilous Himalayan region struggling under the despotic regime of Pagan Min.'
+  },
+  {
+    id: 'ac-unity',
+    title: "Assassin's Creed Unity",
+    genre: 'Action / Stealth / Parkour',
+    rating: 8.6,
+    year: 2014,
+    badge: 'French Revolution',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 45,
+    pcSizeGB: 50,
+    cdPrice: 14000,
+    onlinePrice: 4000,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/ac-unity.jpg',
+    description: 'Experience the French Revolution through master assassin Arno Dorian with peerless parkour across dense Paris streets.'
+  },
+  {
+    id: 'ac-syndicate',
+    title: "Assassin's Creed Syndicate",
+    genre: 'Action / Victorian Adventure',
+    rating: 8.7,
+    year: 2015,
+    badge: 'Industrial London',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 42,
+    pcSizeGB: 45,
+    cdPrice: 15000,
+    onlinePrice: 4500,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/ac-syndicate.jpg',
+    description: 'Lead an underworld gang as twin assassins Jacob and Evie Frye to liberate Industrial Revolution London.'
+  },
+  {
+    id: 'darksiders-warmastered',
+    title: 'Darksiders: Warmastered Edition',
+    genre: 'Action / Hack & Slash / Apocalyptic',
+    rating: 8.8,
+    year: 2016,
+    badge: 'Horseman of War',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 36,
+    pcSizeGB: 36,
+    cdPrice: 12000,
+    onlinePrice: 3500,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/darksiders-warmastered.jpg',
+    description: 'Deceived into bringing about the premature end of the world, War the first Horseman battles demons and angels alike.'
+  },
+  {
+    id: 'darksiders-2',
+    title: 'Darksiders II: Deathinitive Edition',
+    genre: 'Action RPG / Hack & Slash',
+    rating: 8.9,
+    year: 2015,
+    badge: 'Horseman of Death',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 15,
+    pcSizeGB: 15,
+    cdPrice: 13000,
+    onlinePrice: 3500,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/darksiders-2.jpg',
+    description: 'Awakened by the End of Days, Death embarks on a quest across light and dark realms to redeem his brother War.'
+  },
+  {
+    id: 'uncharted-lost-legacy',
+    title: 'Uncharted: The Lost Legacy',
+    genre: 'Action / Cinematic Adventure',
+    rating: 9.3,
+    year: 2017,
+    badge: 'PlayStation Classic',
+    platforms: ['ps4', 'ps5'],
+    ps4SizeGB: 45,
+    pcSizeGB: 0,
+    cdPrice: 16000,
+    onlinePrice: 5000,
+    moddedPrice: 2000,
+    cover: '../shared/assets/covers/uncharted-lost-legacy.jpg',
+    description: 'Chloe Frazer and Nadine Ross venture into India’s Western Ghats to locate the legendary Golden Tusk of Ganesh.'
+  },
+  {
+    id: 'dead-island-definitive',
+    title: 'Dead Island Definitive Edition',
+    genre: 'Action RPG / Zombie Survival',
+    rating: 8.5,
+    year: 2016,
+    badge: 'Banoi Apocalypse',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 20,
+    pcSizeGB: 20,
+    cdPrice: 13000,
+    onlinePrice: 4000,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/dead-island-definitive.jpg',
+    description: 'Smash, hack, and survive the gruesome tropical island zombie outbreak of Banoi in 4-player co-op combat.'
+  },
+  {
+    id: 'rocket-league',
+    title: 'Rocket League (Collector’s Edition)',
+    genre: 'Sports / Vehicular Soccer',
+    rating: 9.0,
+    year: 2016,
+    badge: 'Competitive Classic',
+    platforms: ['ps4', 'xbox', 'pc'],
+    ps4SizeGB: 18,
+    pcSizeGB: 20,
+    cdPrice: 12000,
+    onlinePrice: 3500,
+    moddedPrice: 1500,
+    cover: '../shared/assets/covers/rocket-league.jpg',
+    description: 'High-octane physics-driven multiplayer soccer with rocket-powered battle-cars and split-screen local fun.'
   }
 ];
 
 if (typeof window !== 'undefined') {
+  try {
+    const adminGamesJson = localStorage.getItem('legend_admin_games');
+    if (adminGamesJson) {
+      const adminList = JSON.parse(adminGamesJson);
+      if (Array.isArray(adminList) && adminList.length > 0) {
+        const adminMap = new Map(adminList.map(g => [g.id, g]));
+        
+        // Update existing catalog entries
+        GAMES_CATALOG.forEach(baseG => {
+          const custom = adminMap.get(baseG.id);
+          if (custom) {
+            if (custom.cdPrice !== undefined) {
+              baseG.cdPrice = Number(custom.cdPrice);
+              baseG.price = Number(custom.cdPrice);
+            }
+            if (custom.onlinePrice !== undefined) baseG.onlinePrice = Number(custom.onlinePrice);
+            if (custom.moddedPrice !== undefined) baseG.moddedPrice = Number(custom.moddedPrice);
+            if (custom.prices) baseG.prices = custom.prices;
+            if (custom.platforms) baseG.platforms = custom.platforms;
+            if (custom.coverPath) baseG.cover = custom.coverPath;
+            if (custom.title) baseG.title = custom.title;
+            if (custom.ps4Size !== undefined) baseG.ps4SizeGB = Number(custom.ps4Size);
+            if (custom.pcSize !== undefined) baseG.pcSizeGB = Number(custom.pcSize);
+          }
+        });
+
+        // Add any newly added games from admin that aren't in base catalog
+        adminList.forEach(ag => {
+          if (!GAMES_CATALOG.some(bg => bg.id === ag.id)) {
+            GAMES_CATALOG.unshift({
+              id: ag.id,
+              title: ag.title,
+              genre: ag.genre || 'Action',
+              rating: ag.rating || 9.0,
+              year: ag.releaseYear || 2024,
+              releaseYear: ag.releaseYear || 2024,
+              badge: ag.badge || '',
+              platforms: Array.isArray(ag.platforms) ? ag.platforms : ['ps4'],
+              ps4SizeGB: ag.ps4Size || 45,
+              pcSizeGB: ag.pcSize || 50,
+              cdPrice: ag.cdPrice || 18000,
+              price: ag.cdPrice || 18000,
+              onlinePrice: ag.onlinePrice || 5000,
+              moddedPrice: ag.moddedPrice || 2000,
+              prices: ag.prices || {
+                ps4: ag.moddedPrice || 1500,
+                pc: 1000,
+                ps5: ag.cdPrice || 25000
+              },
+              cover: ag.coverPath || '../shared/assets/covers/ea-sports-fc-26.jpg',
+              description: ag.description || ''
+            });
+          }
+        });
+      }
+    }
+  } catch (err) {
+    console.warn('[GAMES_CATALOG] Hydration notice:', err);
+  }
   window.GAMES_CATALOG = GAMES_CATALOG;
 }
 
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = { GAMES_CATALOG };
 }
+

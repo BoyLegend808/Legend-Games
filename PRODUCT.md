@@ -10,6 +10,7 @@ The platform provides a streamlined **Quote & Request Builder** where gamers can
 ## 2. Target Audience & Market
 - **Audience**: Console and PC gamers, esports enthusiasts, and game center operators in Nigeria.
 - **Currency**: Nigerian Naira (**₦**) exclusively.
+- **Shop Location**: Ogbate, Enugu.
 - **Operating Context**: High mobile traffic, varied network speeds, strong reliance on direct WhatsApp communication for order finalization.
 
 ---
@@ -19,7 +20,7 @@ The platform provides a streamlined **Quote & Request Builder** where gamers can
 ### A. Quote & Request System (Not Live Checkout)
 - Customers build an itemized multi-category order (consoles + games + wraps + accessories + repair notes) and submit it as one request.
 - The shop owner reviews the request and connects directly via WhatsApp to confirm real-time inventory, finalize pricing, and schedule a handover.
-- **Safety First**: Delivery/handover occurs exclusively at verified, neutral, and safe public meetup locations (no blind home deliveries).
+- **Safety First**: Confirm an exact, neutral public handover point and time with the customer on WhatsApp. Do not list unverified venues or promise unconfirmed delivery.
 
 ### B. Free Annual Football Game Bundle
 - Every PS4 and PS5 purchase automatically includes the current year's FC edition (e.g., FC26 in 2026) at no extra charge.
@@ -42,4 +43,12 @@ The platform provides a streamlined **Quote & Request Builder** where gamers can
 
 ## 4. Voice & Tone
 - **Tone**: Enthusiastic, trustworthy, transparent, street-smart, and gaming-native.
+- **Motto**: “GAME LIKE A REAL LEGEND”.
 - **Clarity**: Unambiguous itemization; upfront distinctions between modded vs unmodded options to avoid customer confusion.
+
+---
+
+## 5. Engineering Standards & System Architecture
+- **Traffic Protection & Rate Limiting**: API reads use a per-client token bucket with a 40-request burst capacity and one token refilled per second. Distributed instances must synchronize bucket state through Redis.
+- **Pre-Deployment Checklist**: Always verify local changes, inspect database deduplication (`db/games.json`), ensure clean builds, and confirm environment variables prior to deployment.
+- **Database Configuration**: `/api/games` reads `games` and `game_platforms` from Supabase when available; storefront pages hydrate from that endpoint while preserving the bundled catalog as a fallback. Configure `SUPABASE_URL` and the public `SUPABASE_ANON_KEY` in `.env.local`; never expose the service-role key. `/api/health` reports catalog and Supabase status separately.

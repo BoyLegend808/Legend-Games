@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js"
   },
-  "keywords": ["gaming", "playstation", "lagos", "consoles"],
+  "keywords": ["gaming", "playstation", "enugu", "consoles"],
   "author": "Legend Games Team",
   "license": "ISC"
 }

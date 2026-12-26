@@ -2017,7 +2017,7 @@ h1,
    Help shoppers find the game picker from the top of the page.
    ========================================================= */
 .hero-actions-row .hero-games-link {
-  display: inline-flex !important;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 48px;
@@ -2061,44 +2061,37 @@ h1,
   background: rgba(13, 187, 141, 0.14);
 }
 
+/* Jump links stop below the sticky header. */
 #catalog-section,
 #home-configurator-section {
   scroll-margin-top: 84px;
 }
 
+/* Phones: taller header, and the two hero buttons stack full width. */
 @media (max-width: 900px) {
   #catalog-section,
   #home-configurator-section {
     scroll-margin-top: 120px;
   }
-}
 
-/* Phones: stack the two hero buttons so both are fully visible. */
-@media (max-width: 900px) {
   .hero-actions-row {
+    display: flex;
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
-  }
-
-  .hero-actions-row .hero-games-link {
     width: 100%;
-    min-height: 44px;
-    font-size: 0.74rem;
-  }
-}
-
-/* Phones: keep the stacked hero buttons in one column, never a wrap column. */
-@media (max-width: 900px) {
-  .hero-actions-row {
-    flex-wrap: nowrap !important;
-    height: auto !important;
-    max-height: none !important;
+    height: auto;
+    max-height: none;
   }
 
-  .hero-actions-row .btn-primary-ember,
-  .hero-actions-row .hero-games-link {
-    flex: 0 0 auto !important;
+  .hero-actions-row > a {
+    flex: 0 0 auto;
     width: 100%;
     min-height: 48px;
+    justify-content: center;
+  }
+
+  .hero-actions-row .hero-games-link {
+    font-size: 0.74rem;
   }
 }

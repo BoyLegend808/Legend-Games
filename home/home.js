@@ -10,7 +10,7 @@
 const StoreState = {
   allGames: [],
   filteredGames: [],
-  displayedCount: 6,
+  displayedCount: 12,
   activeTab: 'featured',
   activeCategory: 'all',
   activeSort: 'default',
@@ -274,10 +274,13 @@ function updateHomeStoragePreview() {
   const fill = document.getElementById('home-storage-fill');
   const label = document.getElementById('home-storage-label');
   const note = document.getElementById('home-drive-platform-note');
+  const usedStat = document.getElementById('storage-used-stat');
+
+  if (usedStat) usedStat.textContent = `${usedGB.toLocaleString()} GB`;
 
   if (label) {
     label.textContent = capacity
-      ? `${usedGB.toLocaleString()} GB used / ${capacity.usableGB.toLocaleString()} GB usable`
+      ? `${Math.max(0, capacity.usableGB - usedGB).toLocaleString()} GB free of ${capacity.usableGB.toLocaleString()} GB`
       : 'Choose a drive to see available space';
   }
   if (fill) {
@@ -407,8 +410,8 @@ function updateHomeSetupSummary() {
     } else {
       miniCoversContainer.innerHTML = `
         <img src="../shared/assets/covers/gta-v.jpg" alt="GTA V" class="summary-mini-cover" onerror="this.style.display='none'">
-        <img src="../shared/assets/covers/god-of-war.jpg" alt="God of War" class="summary-mini-cover" onerror="this.style.display='none'">
-        <img src="../shared/assets/covers/rdr-2.jpg" alt="Red Dead 2" class="summary-mini-cover" onerror="this.style.display='none'">
+        <img src="../shared/assets/covers/god-of-war-2018.jpg" alt="God of War" class="summary-mini-cover" onerror="this.style.display='none'">
+        <img src="../shared/assets/covers/rdr2.jpg" alt="Red Dead 2" class="summary-mini-cover" onerror="this.style.display='none'">
         <img src="../shared/assets/covers/ea-sports-fc-26.jpg" alt="FC 26" class="summary-mini-cover" onerror="this.style.display='none'">
       `;
     }
@@ -418,7 +421,8 @@ function updateHomeSetupSummary() {
   const counterBadge = document.getElementById('games-selected-counter');
   if (counterBadge) {
     const count = gameItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
-    counterBadge.textContent = `${count > 0 ? count : 4} / 8 SELECTED`;
+    counterBadge.textContent = `${count} GAME${count === 1 ? '' : 'S'} SELECTED`;
+    counterBadge.setAttribute('aria-label', `${count} game${count === 1 ? '' : 's'} selected`);
   }
 
   const psnWarning = document.getElementById('home-summary-psn-warning');
@@ -790,7 +794,7 @@ function initDailyCountdown() {
 // =========================================================================
 function filterGamesByTab(tabKey, btnElement) {
   StoreState.activeTab = tabKey;
-  StoreState.displayedCount = 6; // Reset pagination slice
+  StoreState.displayedCount = 12; // Reset pagination slice
 
   // Update active tab button style
   if (btnElement) {
@@ -808,7 +812,7 @@ function filterGamesByTab(tabKey, btnElement) {
 
 function filterGamesByCategory(categoryKey) {
   StoreState.activeCategory = categoryKey;
-  StoreState.displayedCount = 6;
+  StoreState.displayedCount = 12;
   applyCatalogFilters();
 }
 
@@ -841,9 +845,7 @@ function applyCatalogFilters() {
 
   // 1. Tab Filtering
   if (StoreState.activeTab === 'featured') {
-    if (!StoreState.searchQuery) {
-      list = getDailyDropGames(StoreState.allGames);
-    }
+    list = [...StoreState.allGames];
   } else if (StoreState.activeTab === 'bestsellers') {
     list = list.filter(g => (g.rating || 0) >= 9.2);
   } else if (StoreState.activeTab === 'modded_budget') {
@@ -904,7 +906,7 @@ function applyCatalogFilters() {
 }
 
 function loadMoreGames() {
-  StoreState.displayedCount += 6;
+  StoreState.displayedCount += 12;
   renderCatalogGrid();
 }
 
@@ -921,9 +923,7 @@ function renderCatalogGrid() {
   if (!gridContainer) return;
 
   const total = StoreState.filteredGames.length;
-  const isDailyDrop = StoreState.activeTab === 'featured' && !StoreState.searchQuery;
-  const sliceLimit = isDailyDrop ? 6 : StoreState.displayedCount;
-  const displayed = StoreState.filteredGames.slice(0, sliceLimit);
+  const displayed = StoreState.filteredGames.slice(0, StoreState.displayedCount);
 
   // Update counts
   if (countBadge) {
@@ -941,13 +941,12 @@ function renderCatalogGrid() {
   if (emptyNotice) emptyNotice.style.display = 'none';
   if (footerActions) footerActions.style.display = 'flex';
 
-  // Toggle "Load More" button visibility
+  // Toggle "Load More" button visibility and keep its label honest
   if (loadMoreBtn) {
-    if (isDailyDrop || displayed.length >= total) {
-      loadMoreBtn.style.display = 'none';
-    } else {
-      loadMoreBtn.style.display = 'inline-flex';
-    }
+    const remaining = total - displayed.length;
+    loadMoreBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+    const label = loadMoreBtn.querySelector('span');
+    if (label) label.textContent = remaining > 0 ? `Load more games — ${remaining} left ↓` : '';
   }
 
   // Render cards
@@ -979,8 +978,8 @@ function createGameCardMarkup(game) {
           <button class="g2a-wishlist-toggle ${isSaved ? 'active' : ''}" 
                   data-wishlist-id="${game.id}" 
                   onclick="handleWishlistClick(event, '${game.id}', '${escapeQuotes(game.title)}')" 
-                  title="Save to Wishlist">
-            ♥
+                  title="Save to Wishlist" aria-label="Save ${escapeQuotes(game.title)} to your wishlist">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.4-9A5.4 5.4 0 0 1 12 6.3 5.4 5.4 0 0 1 21.4 12c-1.9 4.4-9.4 9-9.4 9z"></path></svg>
           </button>
         </div>
 
@@ -1153,7 +1152,7 @@ function updateStorageWidget() {
   }
 
   if (usedStat) {
-    usedStat.innerHTML = `Used: <strong>${totalUsedGB} GB</strong>`;
+    usedStat.textContent = `${totalUsedGB.toLocaleString()} GB`;
   }
 
   if (freeStat) {
@@ -1421,6 +1420,11 @@ function clearSearchInput() {
   const searchInput = document.getElementById('g2a-search-input');
   const searchInputMobile = document.getElementById('g2a-search-input-mobile');
   const clearBtn = document.getElementById('search-clear-btn');
+  // "View all games" must also drop the tab filter, not only the text
+  StoreState.activeTab = 'featured';
+  StoreState.activeCategory = null;
+  StoreState.displayedCount = 12;
+  document.querySelectorAll('.v-tab-btn').forEach((btn, index) => btn.classList.toggle('active', index === 0));
   if (searchInput) {
     searchInput.value = '';
     searchInput.focus();
@@ -1479,7 +1483,7 @@ function openGameModal(gameId) {
   StoreState.currentModalGame = game;
   StoreState.selectedModalFormat = 'disc';
 
-  const modal = document.getElementById('g2a-game-modal');
+  const modal = document.getElementById('modal-game-detail');
   const coverEl = document.getElementById('modal-game-cover');
   const platformsEl = document.getElementById('modal-game-platforms');
   const badgeEl = document.getElementById('modal-game-badge');
@@ -1509,11 +1513,14 @@ function openGameModal(gameId) {
   if (yearEl) yearEl.textContent = game.year || '2023';
   if (discPriceEl) discPriceEl.textContent = formatNaira(game.price || 18000);
   if (moddedPriceEl) moddedPriceEl.textContent = formatNaira(game.moddedPrice || 2000);
+  const modalSizeEl = document.getElementById('modal-game-size');
+  if (modalSizeEl) modalSizeEl.textContent = `${game.ps4Size || 45} GB`;
 
   selectModalOption('disc');
 
   if (modal) {
-    modal.style.display = 'flex';
+    modal.classList.add('is-open', 'active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 }
@@ -1567,12 +1574,13 @@ function addModalGameToCart() {
 }
 
 function closeGameModal(event) {
-  if (event && event.target && event.target.id !== 'g2a-game-modal' && !event.target.classList.contains('modal-close-trigger')) {
+  if (event && event.target && event.target.id !== 'modal-game-detail' && !event.target.classList.contains('modal-close-trigger')) {
     return;
   }
-  const modal = document.getElementById('g2a-game-modal');
+  const modal = document.getElementById('modal-game-detail');
   if (modal) {
-    modal.style.display = 'none';
+    modal.classList.remove('is-open', 'active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
   StoreState.currentModalGame = null;

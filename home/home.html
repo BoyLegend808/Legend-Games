@@ -10,18 +10,15 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080a0f'/><polygon points='30,20 80,50 30,80' fill='%230dbb8d'/></svg>">
 
   <!-- Self-hosted type keeps the reference typography stable across reloads. -->
-  <script src="../shared/theme-init.js?v=20260601"></script>
+  <script src="../shared/theme-init.js?v=20261232"></script>
   <link rel="preload" href="../shared/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../shared/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../shared/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../shared/fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../shared/fonts/chakra-petch-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../shared/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../shared/fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../shared/shared.css?v=20260601">
   <link rel="stylesheet" href="home.css?v=20260601">
   <link rel="stylesheet" href="../shared/fluffy-theme.css?v=20260601">
   <link rel="stylesheet" href="reference-home.css?v=20260601">
+  <link rel="stylesheet" href="../shared/responsive.css?v=20261259">
 </head>
 <body class="legend-storefront-body">
 
@@ -84,7 +81,7 @@
           <h1 class="hero-card-title">GOOD<br>GAMES.<br><span>NO STORIES.</span></h1>
 
           <p class="hero-brand-desc">
-            The console you want. The games you love. A straight up deal, right here in Lagos.
+            The console you want. The games you love. A straight up deal, right here in Enugu.
           </p>
 
           <div class="hero-actions-row">
@@ -105,7 +102,7 @@
     </section>
 
     <div class="home-proof-strip" aria-label="How Legend Games works">
-      <span>Fast delivery across Lagos</span>
+      <span>Fast delivery across Enugu</span>
       <span>Every console explained</span>
       <span>Real people on WhatsApp</span>
     </div>
@@ -210,12 +207,12 @@
           <div class="fc-strip-badge">FREE</div>
           <div class="fc-strip-text">
             <strong>Free FC26 bundle</strong>
-            <span>Free FC26 bundle with your PS4 or PS5. Selected automatically at checkout.</span>
+            <span>Included with every PS4 or PS5. Added automatically at checkout.</span>
           </div>
         </div>
 
-        <!-- Add-ons & Live Quote Estimate Bar (hidden on desktop matching reference, kept for state) -->
-        <div class="config-addons-row" style="display:none;">
+        <!-- Add to request bar -->
+        <div class="config-addons-row">
           <div class="config-estimate-box">
             <span class="estimate-label">Current Estimate</span>
             <span class="estimate-price-val" id="home-config-total-display">₦780,000</span>
@@ -285,6 +282,41 @@
     </section>
 
     <!-- =======================================================
+         4b. STORAGE DRIVE
+         ======================================================= -->
+    <section class="home-step-panel" id="drive-step" aria-labelledby="drive-step-title">
+      <div class="home-step-heading">
+        <span class="home-step-number">02</span>
+        <div>
+          <h2 id="drive-step-title">Make room for the good stuff.</h2>
+          <p>Choose a drive size for your extra games.</p>
+        </div>
+      </div>
+      <div class="home-drive-options" id="home-drive-options"></div>
+      <div class="home-storage-readout" aria-live="polite">
+        <div class="storage-readout-top">
+          <span class="storage-status-title">Games loaded: <strong id="storage-used-stat">0 GB</strong></span>
+        </div>
+        <div class="home-storage-track"><span id="home-storage-fill"></span></div>
+        <strong id="home-storage-label">245 GB available</strong>
+        <small>Plenty of room for more games, capture, and system updates.</small>
+        <small id="home-drive-platform-note"></small>
+      </div>
+    </section>
+
+    <section class="home-step-panel" id="wrap-step" aria-labelledby="wrap-step-title">
+      <div class="home-step-heading">
+        <span class="home-step-number">03</span>
+        <div>
+          <h2 id="wrap-step-title">Your console. Your finish.</h2>
+          <p>Keep it original or add a custom wrap.</p>
+        </div>
+      </div>
+      <div class="home-wrap-options" id="home-wrap-options"></div>
+      <p class="home-step-note">Custom wraps installed in house. Free finish on PS4/Xbox.</p>
+    </section>
+
+    <!-- =======================================================
          6. POPULAR PICKS & 24-HOUR DAILY DROP CATALOG
          ======================================================= -->
     <section class="catalog-section-arena" id="catalog-section" aria-label="Choose your games">
@@ -292,9 +324,9 @@
       <div class="catalog-header-bar">
         <div class="catalog-header-left">
           <div class="catalog-title-row">
-            <span class="home-step-number">02</span>
+            <span class="home-step-number">04</span>
             <h2>What are you playing?</h2>
-            <span class="step-counter-badge" id="games-selected-counter">4 / 8 SELECTED</span>
+            <span class="step-counter-badge" id="games-selected-counter">0 GAMES SELECTED</span>
           </div>
           <p style="font-size:0.8rem;color:var(--text-muted);margin:4px 0 0 0;" id="catalog-count-badge">Pick your favorite games. We'll load them all on the console.</p>
         </div>
@@ -376,7 +408,7 @@
       <!-- Load More Action & Sourcing Request -->
       <div class="catalog-footer-actions" id="catalog-footer-actions" style="display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:20px;">
         <button type="button" class="btn-ghost-dark" id="load-more-games-btn" onclick="loadMoreGames()">
-          <span>See all 148 Games ↓</span>
+          <span>Load more games ↓</span>
         </button>
         <p class="catalog-sourcing-prompt" style="font-size:0.75rem;color:var(--text-secondary);margin:0;">
           Can't find your game? We'll source it for you. 
@@ -386,37 +418,6 @@
 
     </section>
 
-    <section class="home-step-panel" id="drive-step" aria-labelledby="drive-step-title">
-      <div class="home-step-heading">
-        <span class="home-step-number">03</span>
-        <div>
-          <h2 id="drive-step-title">Make room for the good stuff.</h2>
-          <p>Choose a drive size for your extra games.</p>
-        </div>
-      </div>
-      <div class="home-drive-options" id="home-drive-options"></div>
-      <div class="home-storage-readout" aria-live="polite">
-        <div class="storage-readout-top">
-          <span class="storage-status-title">Space left (games): <strong id="storage-used-stat">580 GB / 825 GB used</strong></span>
-        </div>
-        <div class="home-storage-track"><span id="home-storage-fill"></span></div>
-        <strong id="home-storage-label">245 GB available</strong>
-        <small>Plenty of room for more games, capture, and system updates.</small>
-        <small id="home-drive-platform-note"></small>
-      </div>
-    </section>
-
-    <section class="home-step-panel" id="wrap-step" aria-labelledby="wrap-step-title">
-      <div class="home-step-heading">
-        <span class="home-step-number">04</span>
-        <div>
-          <h2 id="wrap-step-title">Your console. Your finish.</h2>
-          <p>Keep it original or add a custom wrap.</p>
-        </div>
-      </div>
-      <div class="home-wrap-options" id="home-wrap-options"></div>
-      <p class="home-step-note">Custom wraps installed in house. Free finish on PS4/Xbox.</p>
-    </section>
 
       </div>
 
@@ -437,8 +438,8 @@
 
           <div class="summary-mini-covers" id="summary-mini-covers">
             <img src="../shared/assets/covers/gta-v.jpg" alt="GTA V" class="summary-mini-cover" onerror="this.style.display='none'">
-            <img src="../shared/assets/covers/god-of-war.jpg" alt="God of War" class="summary-mini-cover" onerror="this.style.display='none'">
-            <img src="../shared/assets/covers/rdr-2.jpg" alt="Red Dead 2" class="summary-mini-cover" onerror="this.style.display='none'">
+            <img src="../shared/assets/covers/god-of-war-2018.jpg" alt="God of War" class="summary-mini-cover" onerror="this.style.display='none'">
+            <img src="../shared/assets/covers/rdr2.jpg" alt="Red Dead 2" class="summary-mini-cover" onerror="this.style.display='none'">
             <img src="../shared/assets/covers/ea-sports-fc-26.jpg" alt="FC 26" class="summary-mini-cover" onerror="this.style.display='none'">
           </div>
 
@@ -473,16 +474,16 @@
         <!-- Sidebar Companion 2: Safe Hands Meetups (Matching Reference Mockup) -->
         <div class="sidebar-companion-card sidebar-safe-hands-card">
           <div class="companion-card-header">
-            <h3>Lagos — Safe hands.</h3>
+            <h3>Ogbate, Enugu — Safe hands.</h3>
             <p>Meet in a public place. Test your setup. Leave with confidence.</p>
           </div>
           <ul class="safe-hands-hubs-list">
-            <li>• Ikeja City Mall</li>
-            <li>• Maryland Mall</li>
-            <li>• The Palms, Lekki</li>
+            <li>• Ogbate, Enugu public hub</li>
+            <li>• Exact spot agreed on WhatsApp</li>
+            <li>• Test before you pay</li>
           </ul>
           <p class="safe-hands-note">Inspected at safe meeting points. Test every model and game before you leave.</p>
-          <a href="javascript:void(0)" onclick="openWhatsApp('Hi Legend Games, I have a question about meeting points in Lagos.')" class="safe-hands-wa-link">Need help? Talk to us on WhatsApp →</a>
+          <a href="javascript:void(0)" onclick="openWhatsApp('Hi Legend Games, I have a question about meeting points in Ogbate, Enugu.')" class="safe-hands-wa-link">Need help? Talk to us on WhatsApp →</a>
         </div>
       </aside>
     </div>
@@ -499,11 +500,38 @@
       <div class="footer-giant-wordmark">LEGEND.</div>
 
       <div class="footer-bottom-disclaimer">
-        Independent reseller based in Lagos/Nigeria. Confirm availability before payment.
+        Independent reseller based in Enugu, Nigeria. Confirm availability before payment.
       </div>
     </footer>
 
   </main>
+
+  <!-- Mobile tab bar (same destinations as every other storefront page) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <div class="bottom-nav-inner">
+      <a href="../home/home.html" class="nav-tab active" aria-current="page">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span>Home</span>
+      </a>
+      <a href="../consoles/ps5/ps5.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"></rect><path d="M6 12h4m-2-2v4m8-2h.01m3.99 0h.01"></path></svg>
+        <span>Consoles</span>
+      </a>
+      <a href="../discs-only/discs-only.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>Games</span>
+      </a>
+      <a href="../accessories/accessories.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+        <span>Accessories</span>
+      </a>
+      <a href="../cart/cart.html" class="nav-tab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span>Cart</span>
+        <span class="nav-tab-badge" id="bottom-cart-badge">0</span>
+      </a>
+    </div>
+  </nav>
 
   <!-- =========================================================
        11. FLOATING LOADOUT DOCK (Shown when cart has items)
@@ -558,7 +586,7 @@
       </div>
 
       <div style="margin-bottom:14px;border-radius:12px;overflow:hidden;max-height:220px;">
-        <img id="modal-game-cover" src="" alt="Game Artwork" style="width:100%;height:100%;object-fit:cover;">
+                    <img id="modal-game-cover" src="../shared/assets/covers/placeholder.jpg" alt="Game Artwork" style="width:100%;height:100%;object-fit:cover;">
       </div>
 
       <p id="modal-game-desc" style="font-size:0.84rem;color:var(--text-secondary);line-height:1.45;margin-bottom:16px;">
@@ -596,10 +624,10 @@
   <script src="../shared/data/accessories.js?v=20260601"></script>
   <script src="../shared/data/disks.js?v=20260601"></script>
   <script src="../shared/data/bundles.js?v=20260601"></script>
-  <script src="../shared/data/wraps.js?v=20260601"></script>
+  <script src="../shared/data/wraps.js?v=20261259"></script>
   <script src="../shared/fuzzy-search.js?v=20260601"></script>
-  <script src="../shared/shared.js?v=20260601"></script>
-  <script src="home.js?v=20260601"></script>
+  <script src="../shared/shared.js?v=20261259"></script>
+  <script src="home.js?v=20261253"></script>
 
   <!-- Interactive Home Configurator Helper -->
   <script>

@@ -17,7 +17,7 @@ const WrapsCatalog = {
           <img src="${wrap.image}" alt="${wrap.name}" loading="lazy">
         </div>
         <h4 class="wrap-title">${wrap.name}</h4>
-        <span class="wrap-sub">${wrap.platforms.join(' · ')}</span>
+        <span class="wrap-sub">${(wrap.supportedPlatforms || wrap.platforms || []).join(' · ')}</span>
         <div class="wrap-price">${formatNaira(wrap.standalonePrice || 18000)}</div>
         <button class="btn-add-mini" onclick="WrapsCatalog.addWrap('${wrap.id}')">
           + Add wrap service
@@ -39,7 +39,7 @@ const WrapsCatalog = {
       totalPrice: price,
       quantity: 1,
       image: wrap.image,
-      notes: `Custom vinyl wrap for ${wrap.platforms.join('/')} (Includes application)`
+      notes: `Custom vinyl wrap for ${(wrap.supportedPlatforms || wrap.platforms || []).join('/')} (Includes application)`
     });
   }
 };

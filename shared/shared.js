@@ -1166,7 +1166,7 @@ function initReferenceFooter() {
     </div>
     <div class="footer-giant-wordmark">LEGEND.</div>
     <div class="footer-bottom-disclaimer">
-      Independent reseller based in Lagos/Nigeria. Confirm availability before payment.
+      Independent reseller based in Enugu, Nigeria. Confirm availability before payment.
     </div>
   `;
   document.body.appendChild(footer);

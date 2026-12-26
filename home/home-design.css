@@ -4,10 +4,10 @@ body.legend-storefront-body {
   --home-muted: #9da5ad;
   --home-green: #14c994;
   --home-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  padding-bottom: 0 !important;
-  background: var(--bg-app) !important;
-  color: var(--text-primary) !important;
-  font-family: "Outfit", sans-serif !important;
+  padding-bottom: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-family: "Outfit", sans-serif;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
@@ -72,7 +72,7 @@ body.legend-storefront-body {
   font-size: 0.95rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  font-family: "Outfit", sans-serif !important;
+  font-family: "Outfit", sans-serif;
 }
 
 .brand-sub-badge {
@@ -183,7 +183,7 @@ body.legend-storefront-body {
 }
 
 .catalog-search-hint {
-  display: none !important;
+  display: none;
 }
 
 .legend-storefront-body > main.site-container {
@@ -253,7 +253,7 @@ body.legend-storefront-body {
 .hero-safety-note,
 .hero-featured-pick,
 .hero-actions-row .btn-ghost-dark {
-  display: none !important;
+  display: none;
 }
 
 .hero-actions-row {
@@ -352,7 +352,7 @@ body.legend-storefront-body {
 .mobile-bottom-nav,
 .legend-storefront-body .bottom-nav,
 .legend-storefront-body #float-wa-btn {
-  display: none !important;
+  display: none;
 }
 
 .home-configurator-section,
@@ -415,8 +415,8 @@ body.legend-storefront-body {
 
 .widget-title-group p {
   grid-column: 2;
-  color: var(--text-secondary) !important;
-  font-size: 0.84rem !important;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
   line-height: 1.55;
 }
 
@@ -790,9 +790,9 @@ body.legend-storefront-body {
 
 .catalog-header-left > p {
   max-width: 540px;
-  margin-top: 8px !important;
-  color: var(--text-secondary) !important;
-  font-size: 0.8rem !important;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
   line-height: 1.55;
 }
 
@@ -802,7 +802,7 @@ body.legend-storefront-body {
 }
 
 .catalog-header-bar > div:last-child {
-  display: none !important;
+  display: none;
 }
 
 .firmware-mode-grid {
@@ -864,7 +864,7 @@ body.legend-storefront-body {
 
 .omni-search-input {
   color: var(--text-primary);
-  font-family: "Outfit", sans-serif !important;
+  font-family: "Outfit", sans-serif;
 }
 
 .catalog-nav-tabs-bar {
@@ -1293,30 +1293,30 @@ body.legend-storefront-body {
 
 /* Special EA SPORTS FC 26 Highlight Card */
 .legend-game-card.is-fc-bundle {
-  background: var(--home-green) !important;
-  border-color: var(--home-green) !important;
+  background: var(--home-green);
+  border-color: var(--home-green);
 }
 
 .legend-game-card.is-fc-bundle .g2a-card-title,
 .legend-game-card.is-fc-bundle h3 {
-  color: #06120d !important;
-  font-weight: 850 !important;
+  color: #06120d;
+  font-weight: 850;
 }
 
 .legend-game-card.is-fc-bundle .g2a-card-genre,
 .legend-game-card.is-fc-bundle .g2a-card-score {
-  color: #0b3223 !important;
+  color: #0b3223;
 }
 
 .legend-game-card.is-fc-bundle .g2a-active-price-val {
-  color: #06120d !important;
-  font-weight: 900 !important;
+  color: #06120d;
+  font-weight: 900;
 }
 
 .legend-game-card.is-fc-bundle .g2a-card-add-btn {
-  background: #06120d !important;
-  border-color: #06120d !important;
-  color: #ffffff !important;
+  background: #06120d;
+  border-color: #06120d;
+  color: #ffffff;
 }
 
 .summary-panel-heading {
@@ -1883,14 +1883,1747 @@ html[data-theme="light"] .legend-storefront-body {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    scroll-behavior: auto;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 
   .scroll-reveal {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ==========================================================================
+   FRESH HOME LOOK (merged from home-fresh.css)
+   These rules come last, so they win by source order.
+   ========================================================================== */
+body.legend-storefront-body {
+  --fresh-green: #14c994;
+  --fresh-green-dark: #0a8f6b;
+  --fresh-ink: #07090d;
+  --fresh-line: rgba(243, 245, 247, 0.12);
+  --fresh-line-soft: rgba(243, 245, 247, 0.07);
+  --fresh-muted: #9aa3ad;
+  --fresh-radius: 18px;
+  --fresh-radius-sm: 12px;
+  background:
+    radial-gradient(900px 520px at 82% -8%, rgba(20, 201, 148, 0.16), transparent 62%),
+    radial-gradient(700px 420px at 2% 12%, rgba(20, 201, 148, 0.07), transparent 65%),
+    var(--bg-app);
+}
+
+:root[data-theme="light"] body.legend-storefront-body {
+  --fresh-line: rgba(8, 30, 22, 0.14);
+  --fresh-line-soft: rgba(8, 30, 22, 0.08);
+  --fresh-muted: #5b6b63;
+}
+
+/* --------------------------------------------------------------------------
+   1. HEADER
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .legend-master-header {
+  border-bottom: 1px solid var(--fresh-line-soft);
+  background: color-mix(in srgb, var(--bg-app) 86%, transparent);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+
+body.legend-storefront-body .header-inner-row {
+  grid-template-columns: minmax(180px, auto) 1fr auto;
+  gap: 24px;
+  min-height: 68px;
+}
+
+/* responsive.css keeps the header text at its own size with !important. The
+   home header needs its own sizes, so these two keep !important as well. */
+body.legend-storefront-body .brand-title-text {
+  font-family: var(--font-heading);
+  font-size: 1rem !important;
+  letter-spacing: 0.02em;
+}
+
+body.legend-storefront-body .brand-sub-badge {
+  color: var(--fresh-green);
+  font-size: 0.56rem !important;
+  letter-spacing: 0.22em;
+}
+
+body.legend-storefront-body .site-primary-nav {
+  height: 68px;
+  justify-content: center;
+  gap: clamp(14px, 1.9vw, 30px);
+}
+
+body.legend-storefront-body .site-primary-nav a {
+  min-height: 32px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0 2px;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+body.legend-storefront-body .site-primary-nav a:hover,
+body.legend-storefront-body .site-primary-nav a.active {
+  border-color: transparent;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .site-primary-nav a.active {
+  box-shadow: inset 0 -2px 0 0 var(--fresh-green);
+}
+
+body.legend-storefront-body .header-location {
+  color: var(--fresh-muted);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.legend-storefront-body .header-cart-pill {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-card) 80%, transparent);
+  padding: 8px 14px;
+}
+
+body.legend-storefront-body .legend-trust-banner {
+  border-bottom: 1px solid var(--fresh-line-soft);
+  background: transparent;
+}
+
+body.legend-storefront-body .legend-trust-banner .trust-banner-text {
+  font-size: 0.6rem !important;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fresh-muted);
+}
+
+/* --------------------------------------------------------------------------
+   2. HERO
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body main.site-container {
+  max-width: 1320px;
+  padding-top: 22px;
+}
+
+body.legend-storefront-body .hero-spotlight-arena {
+  margin: 6px 0 20px;
+}
+
+body.legend-storefront-body .hero-spotlight-card {
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--fresh-line);
+  border-radius: 26px;
+  background:
+    radial-gradient(120% 120% at 8% 0%, rgba(20, 201, 148, 0.16), transparent 55%),
+    var(--bg-card);
+  box-shadow: 0 30px 70px -50px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+body.legend-storefront-body .hero-left-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 4vw, 56px);
+  order: 1;
+}
+
+body.legend-storefront-body .hero-live-stock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 22px;
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fresh-green) 10%, transparent);
+  padding: 6px 12px 6px 10px;
+  color: var(--fresh-green);
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+body.legend-storefront-body .hero-live-stock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fresh-green);
+  box-shadow: 0 0 0 3px rgba(20, 201, 148, 0.18);
+}
+
+/* The shared responsive.css marks the hero title !important, so this one
+   rule keeps !important to hold the home look. */
+body.legend-storefront-body .hero-card-title {
+  margin: 0;
+  font-family: "Outfit", sans-serif !important;
+  font-weight: 900;
+  font-size: clamp(2.9rem, 5.4vw, 5rem) !important;
+  line-height: 0.9 !important;
+  letter-spacing: -0.035em !important;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .hero-card-title span {
+  color: var(--fresh-green);
+}
+
+body.legend-storefront-body .hero-brand-desc {
+  max-width: 40ch;
+  margin: 20px 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+body.legend-storefront-body .hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+body.legend-storefront-body .hero-actions-row .btn-primary-ember {
+  padding: 14px 24px;
+  border-radius: 999px;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+body.legend-storefront-body .hero-games-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  padding: 12px 20px;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+body.legend-storefront-body .hero-games-link:hover {
+  border-color: var(--fresh-green);
+  background: color-mix(in srgb, var(--fresh-green) 8%, transparent);
+}
+
+body.legend-storefront-body .hero-right-visual {
+  position: relative;
+  order: 2;
+  min-height: 100%;
+  margin: 10px 10px 10px 0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+body.legend-storefront-body .hero-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.legend-storefront-body .hero-visual-overlay {
+  background: linear-gradient(180deg, rgba(7, 9, 13, 0) 45%, rgba(7, 9, 13, 0.78) 100%);
+}
+
+body.legend-storefront-body .hero-visual-caption {
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f3f5f7;
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+/* Proof strip */
+body.legend-storefront-body .home-proof-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0 0 40px;
+  border: 0;
+  padding: 0;
+}
+
+body.legend-storefront-body .home-proof-strip span,
+body.legend-storefront-body .home-proof-strip span + span {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-card) 70%, transparent);
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+body.legend-storefront-body .home-proof-strip span:first-child {
+  border-color: color-mix(in srgb, var(--fresh-green) 55%, transparent);
+  color: var(--fresh-green);
+}
+
+/* --------------------------------------------------------------------------
+   3. BUILDER LAYOUT
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .setup-builder-layout {
+  grid-template-columns: minmax(0, 1fr) 348px;
+  gap: 28px;
+  align-items: start;
+}
+
+body.legend-storefront-body .setup-builder-steps {
+  gap: 22px;
+}
+
+body.legend-storefront-body .setup-builder-steps > * {
+  order: 0;
+  grid-row: auto;
+  grid-column: auto;
+}
+
+body.legend-storefront-body .setup-builder-steps > .home-configurator-section {
+  order: 1;
+}
+
+body.legend-storefront-body .setup-builder-steps > .category-section-arena {
+  order: 2;
+}
+
+body.legend-storefront-body .setup-builder-steps > #drive-step {
+  order: 3;
+}
+
+body.legend-storefront-body .setup-builder-steps > #wrap-step {
+  order: 4;
+}
+
+body.legend-storefront-body .setup-builder-steps > .catalog-section-arena {
+  order: 5;
+}
+
+body.legend-storefront-body .home-configurator-section,
+body.legend-storefront-body .category-section-arena,
+body.legend-storefront-body .catalog-section-arena {
+  border: 1px solid var(--fresh-line);
+  border-radius: var(--fresh-radius);
+  background: var(--bg-card);
+  padding: clamp(18px, 2.2vw, 26px);
+  box-shadow: 0 20px 50px -46px rgba(0, 0, 0, 0.9);
+}
+
+body.legend-storefront-body .category-section-arena {
+  display: block;
+  padding: clamp(14px, 1.6vw, 18px);
+}
+
+body.legend-storefront-body .home-step-panel {
+  border: 1px solid var(--fresh-line);
+  border-radius: var(--fresh-radius);
+  background: var(--bg-card);
+  padding: clamp(18px, 2.2vw, 26px);
+}
+
+body.legend-storefront-body .widget-top-row,
+body.legend-storefront-body .catalog-header-bar {
+  align-items: flex-start;
+  gap: 16px;
+}
+
+body.legend-storefront-body .home-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--fresh-green) 45%, transparent);
+  border-radius: 10px;
+  color: var(--fresh-green);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+body.legend-storefront-body .widget-title-group h2,
+body.legend-storefront-body .catalog-title-row h2,
+body.legend-storefront-body .home-step-heading h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1.35rem, 2.1vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .widget-title-group p,
+body.legend-storefront-body .home-step-heading p,
+body.legend-storefront-body .catalog-header-left p {
+  color: var(--fresh-muted);
+  font-size: 0.84rem;
+}
+
+body.legend-storefront-body .widget-step-pill {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 7px 12px;
+  color: var(--fresh-muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+}
+
+/* Platform tabs */
+body.legend-storefront-body .platform-segmented-row {
+  display: flex;
+  gap: 6px;
+  margin: 18px 0 20px;
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-app) 60%, transparent);
+  padding: 5px;
+  width: fit-content;
+}
+
+body.legend-storefront-body .platform-seg-btn {
+  min-height: 38px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding: 0 20px;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+body.legend-storefront-body .platform-seg-btn.active {
+  background: var(--fresh-green);
+  color: #04130e;
+}
+
+/* Showcase */
+body.legend-storefront-body .console-showcase-box {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 18px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+body.legend-storefront-body .showcase-gallery {
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--bg-app) 70%, transparent);
+  padding: 10px;
+  overflow: hidden;
+}
+
+body.legend-storefront-body .showcase-main-img-wrap {
+  border-radius: 9px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+body.legend-storefront-body .showcase-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.legend-storefront-body .showcase-thumbs-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+
+body.legend-storefront-body .showcase-thumb-btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: transparent;
+  padding: 0;
+  opacity: 0.6;
+  transition: opacity 160ms ease, border-color 160ms ease;
+}
+
+body.legend-storefront-body .showcase-thumb-btn.active,
+body.legend-storefront-body .showcase-thumb-btn:hover {
+  border-color: var(--fresh-green);
+  opacity: 1;
+}
+
+body.legend-storefront-body .showcase-thumb-btn img {
+  width: 100%;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+body.legend-storefront-body .showcase-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 2px 0 0;
+}
+
+body.legend-storefront-body .showcase-field-label {
+  color: var(--fresh-muted);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+}
+
+body.legend-storefront-body .showcase-pill-group {
+  gap: 6px;
+}
+
+body.legend-storefront-body .showcase-pill-btn {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 8px 13px;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+body.legend-storefront-body .showcase-pill-btn.active {
+  border-color: var(--fresh-green);
+  background: color-mix(in srgb, var(--fresh-green) 12%, transparent);
+  color: var(--fresh-green);
+}
+
+body.legend-storefront-body .showcase-meta-row {
+  margin-top: auto;
+  border-top: 1px solid var(--fresh-line-soft);
+  padding-top: 14px;
+}
+
+body.legend-storefront-body .showcase-guarantee-badge {
+  border: 1px solid color-mix(in srgb, var(--fresh-green) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fresh-green) 8%, transparent);
+  padding: 6px 10px;
+  color: var(--fresh-green);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+body.legend-storefront-body .showcase-price-val {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .showcase-inclusions-note {
+  color: var(--fresh-muted);
+  font-size: 0.66rem;
+}
+
+/* FC strip */
+body.legend-storefront-body .config-fc-bundle-strip {
+  margin-top: 18px;
+  border: 1px dashed color-mix(in srgb, var(--fresh-green) 45%, transparent);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--fresh-green) 7%, transparent);
+  padding: 12px 14px;
+}
+
+body.legend-storefront-body .fc-strip-badge {
+  border-radius: 999px;
+  background: var(--fresh-green);
+  color: #04130e;
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+body.legend-storefront-body .fc-strip-text strong {
+  color: var(--text-primary);
+  font-size: 0.84rem;
+}
+
+body.legend-storefront-body .fc-strip-text span {
+  color: var(--fresh-muted);
+  font-size: 0.7rem;
+}
+
+/* Addons row */
+body.legend-storefront-body .config-addons-row {
+  margin-top: 18px;
+  border-top: 1px solid var(--fresh-line-soft);
+  padding-top: 16px;
+  align-items: center;
+  gap: 14px;
+}
+
+body.legend-storefront-body .estimate-label {
+  color: var(--fresh-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+body.legend-storefront-body .estimate-price-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .config-actions-group {
+  gap: 8px;
+}
+
+body.legend-storefront-body .btn-primary-ember {
+  border-radius: 999px;
+  background: var(--fresh-green);
+  padding: 13px 20px;
+  color: #04130e;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  box-shadow: none;
+}
+
+/* responsive.css squares the button off inside the setup actions row. Keep the
+   home button shape with a more specific selector, no !important needed. */
+body.legend-storefront-body .config-actions-group .btn-primary-ember {
+  padding: 13px 20px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+body.legend-storefront-body .config-actions-group .btn-ghost-dark {
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+}
+
+body.legend-storefront-body .btn-primary-ember:hover {
+  background: #19dda2;
+}
+
+body.legend-storefront-body .btn-ghost-dark {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 12px 18px;
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+body.legend-storefront-body .btn-ghost-dark:hover {
+  border-color: var(--fresh-green);
+  color: var(--fresh-green);
+}
+
+/* --------------------------------------------------------------------------
+   4. CATEGORY TILES
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .category-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.legend-storefront-body .cat-tile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-height: 140px;
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: var(--fresh-radius-sm);
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--fresh-green) 8%, transparent), transparent 60%),
+    color-mix(in srgb, var(--bg-app) 55%, transparent);
+  padding: 16px;
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+body.legend-storefront-body .cat-tile-card:hover {
+  border-color: var(--fresh-green);
+  transform: translateY(-3px);
+}
+
+body.legend-storefront-body .cat-tile-icon-box {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--fresh-line);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-card) 80%, transparent);
+  color: var(--fresh-green);
+}
+
+body.legend-storefront-body .cat-tile-info {
+  display: grid;
+  gap: 3px;
+  margin-top: auto;
+}
+
+body.legend-storefront-body .cat-tile-title {
+  font-size: 0.92rem;
+  font-weight: 750;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .cat-tile-sub {
+  color: var(--fresh-muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+body.legend-storefront-body .cat-tile-arrow {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  color: var(--fresh-muted);
+  font-size: 0.9rem;
+}
+
+body.legend-storefront-body .cat-tile-card {
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   5. STEPS 02 + 03
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .home-step-heading {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+body.legend-storefront-body .home-drive-options,
+body.legend-storefront-body .home-wrap-options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+body.legend-storefront-body .home-choice-card {
+  min-height: 100px;
+  border: 1px solid var(--fresh-line);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--bg-app) 45%, transparent);
+  padding: 14px;
+  text-align: left;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+body.legend-storefront-body .home-choice-card:hover {
+  border-color: color-mix(in srgb, var(--fresh-green) 60%, transparent);
+}
+
+body.legend-storefront-body .home-choice-card.active {
+  border-color: var(--fresh-green);
+  background: color-mix(in srgb, var(--fresh-green) 10%, transparent);
+}
+
+body.legend-storefront-body .home-choice-title {
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+body.legend-storefront-body .home-choice-detail {
+  color: var(--fresh-muted);
+  font-size: 0.7rem;
+}
+
+body.legend-storefront-body .home-choice-card strong {
+  color: var(--fresh-green);
+  font-size: 0.86rem;
+}
+
+body.legend-storefront-body .home-storage-readout {
+  margin-top: 14px;
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--bg-app) 45%, transparent);
+  padding: 14px;
+}
+
+body.legend-storefront-body .home-storage-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--fresh-line-soft);
+  overflow: hidden;
+}
+
+body.legend-storefront-body .home-storage-track span {
+  background: var(--fresh-green);
+  border-radius: 999px;
+}
+
+body.legend-storefront-body .home-step-note {
+  color: var(--fresh-muted);
+  font-size: 0.7rem;
+}
+
+body.legend-storefront-body .home-step-next {
+  color: var(--fresh-green);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. CATALOG
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .catalog-title-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+body.legend-storefront-body .step-counter-badge {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 5px 10px;
+  color: var(--fresh-muted);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+}
+
+body.legend-storefront-body .firmware-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+body.legend-storefront-body .firmware-mode-card {
+  border: 1px solid var(--fresh-line);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--bg-app) 45%, transparent);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+body.legend-storefront-body .firmware-mode-card.active {
+  border-color: var(--fresh-green);
+  background: color-mix(in srgb, var(--fresh-green) 10%, transparent);
+}
+
+body.legend-storefront-body .mode-card-title {
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 750;
+}
+
+body.legend-storefront-body .mode-card-sub {
+  color: var(--fresh-muted);
+  font-size: 0.7rem;
+}
+
+body.legend-storefront-body .catalog-search-row {
+  margin: 16px 0 12px;
+}
+
+body.legend-storefront-body .omni-search-input-box {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-app) 55%, transparent);
+  padding: 0 16px;
+  height: 48px;
+}
+
+body.legend-storefront-body .omni-search-input {
+  height: 46px;
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+
+body.legend-storefront-body .omni-search-input::placeholder {
+  color: var(--fresh-muted);
+}
+
+body.legend-storefront-body .catalog-nav-tabs-bar {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 16px;
+  border: 0;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body.legend-storefront-body .catalog-nav-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+body.legend-storefront-body .v-tab-btn {
+  flex: 0 0 auto;
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  padding: 8px 14px;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+body.legend-storefront-body .v-tab-btn.active {
+  border-color: var(--fresh-green);
+  background: color-mix(in srgb, var(--fresh-green) 12%, transparent);
+  color: var(--fresh-green);
+}
+
+/* responsive.css pins the catalog grid columns with !important. The home grid
+   counts its own columns, so it keeps !important too. */
+body.legend-storefront-body .catalog-games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+body.legend-storefront-body .legend-game-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-app) 45%, transparent);
+  overflow: hidden;
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+body.legend-storefront-body .legend-game-card:hover {
+  border-color: color-mix(in srgb, var(--fresh-green) 55%, transparent);
+  transform: translateY(-3px);
+}
+
+body.legend-storefront-body .g2a-card-media {
+  height: 168px;
+  border-radius: 0;
+  background: color-mix(in srgb, var(--bg-app) 80%, transparent);
+}
+
+body.legend-storefront-body .g2a-card-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.legend-storefront-body .g2a-card-badge {
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: rgba(7, 9, 13, 0.72);
+  color: #f3f5f7;
+  backdrop-filter: blur(6px);
+}
+
+body.legend-storefront-body .g2a-card-badge.hot {
+  background: var(--fresh-green);
+  color: #04130e;
+}
+
+body.legend-storefront-body .g2a-card-spec-bar {
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+}
+
+body.legend-storefront-body .g2a-card-platform-tag,
+body.legend-storefront-body .g2a-card-size-tag {
+  border-radius: 999px;
+  background: rgba(7, 9, 13, 0.66);
+  color: #f3f5f7;
+  font-size: 0.52rem;
+  padding: 3px 8px;
+  backdrop-filter: blur(6px);
+}
+
+body.legend-storefront-body .g2a-card-body {
+  padding: 12px;
+}
+
+body.legend-storefront-body .g2a-card-top-meta {
+  margin-bottom: 5px;
+}
+
+body.legend-storefront-body .g2a-card-genre {
+  color: var(--fresh-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+}
+
+body.legend-storefront-body .g2a-card-score {
+  color: var(--fresh-green);
+  font-size: 0.64rem;
+  font-weight: 700;
+}
+
+body.legend-storefront-body .g2a-card-title {
+  margin-bottom: 9px;
+  color: var(--text-primary);
+  font-family: "Outfit", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+body.legend-storefront-body .g2a-card-format-selector {
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-card) 60%, transparent);
+  padding: 3px;
+  gap: 2px;
+  margin-bottom: 10px;
+}
+
+body.legend-storefront-body .g2a-format-btn {
+  border-radius: 999px;
+  padding: 5px 8px;
+  color: var(--text-secondary);
+  font-size: 0.6rem;
+  font-weight: 650;
+}
+
+body.legend-storefront-body .g2a-format-btn.active {
+  background: var(--fresh-green);
+  color: #04130e;
+}
+
+body.legend-storefront-body .g2a-card-action-strip {
+  border-top: 1px solid var(--fresh-line-soft);
+  padding-top: 9px;
+}
+
+body.legend-storefront-body .g2a-active-price-val {
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+body.legend-storefront-body .g2a-card-add-btn {
+  border-radius: 8px;
+  background: var(--fresh-green);
+  min-width: 34px;
+  min-height: 32px;
+  color: #04130e;
+  font-weight: 900;
+}
+
+body.legend-storefront-body .catalog-footer-actions .btn-ghost-dark {
+  padding: 11px 18px;
+}
+
+/* --------------------------------------------------------------------------
+   7. SIDEBAR SUMMARY
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .setup-summary-sidebar {
+  position: sticky;
+  top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+}
+
+body.legend-storefront-body .summary-order-card,
+body.legend-storefront-body .sidebar-companion-card {
+  border: 1px solid var(--fresh-line);
+  border-radius: var(--fresh-radius);
+  background: var(--bg-card);
+  padding: 18px;
+}
+
+body.legend-storefront-body .summary-order-card {
+  background:
+    linear-gradient(170deg, color-mix(in srgb, var(--fresh-green) 9%, transparent), transparent 45%),
+    var(--bg-card);
+}
+
+body.legend-storefront-body .summary-panel-heading h2 {
+  font-family: "Outfit", sans-serif !important;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .summary-reset-btn {
+  color: var(--fresh-muted);
+  font-size: 0.64rem;
+}
+
+body.legend-storefront-body .summary-console-row {
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: var(--fresh-radius-sm);
+  background: color-mix(in srgb, var(--bg-app) 50%, transparent);
+  padding: 10px;
+  gap: 10px;
+}
+
+body.legend-storefront-body .summary-console-image {
+  width: 54px;
+  height: 54px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+body.legend-storefront-body .summary-console-row strong {
+  font-size: 0.82rem;
+  color: var(--text-primary);
+}
+
+body.legend-storefront-body .summary-console-row span {
+  color: var(--fresh-muted);
+  font-size: 0.66rem;
+}
+
+body.legend-storefront-body .summary-tested-badge {
+  color: var(--fresh-green);
+}
+
+body.legend-storefront-body .summary-mini-covers {
+  gap: 5px;
+  margin: 10px 0;
+}
+
+body.legend-storefront-body .summary-mini-cover {
+  border-radius: 6px;
+  border: 1px solid var(--fresh-line-soft);
+}
+
+body.legend-storefront-body .summary-breakdown {
+  border-top: 1px solid var(--fresh-line-soft);
+  padding-top: 10px;
+  font-size: 0.72rem;
+}
+
+body.legend-storefront-body .summary-breakdown > div {
+  color: var(--text-secondary);
+}
+
+body.legend-storefront-body .summary-estimate-row {
+  border-top: 1px solid var(--fresh-line);
+  margin-top: 10px;
+  padding-top: 10px;
+  color: var(--fresh-muted);
+  font-size: 0.7rem;
+}
+
+body.legend-storefront-body .summary-estimate-row strong {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+body.legend-storefront-body .summary-add-btn {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+  padding: 14px;
+}
+
+body.legend-storefront-body .summary-panel-intro,
+body.legend-storefront-body .summary-panel-footnote {
+  color: var(--fresh-muted);
+  font-size: 0.64rem;
+  line-height: 1.4;
+}
+
+body.legend-storefront-body .companion-card-header h3 {
+  font-family: "Outfit", sans-serif;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+body.legend-storefront-body .companion-card-header p,
+body.legend-storefront-body .safe-hands-note {
+  color: var(--fresh-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+body.legend-storefront-body .companion-action-link,
+body.legend-storefront-body .safe-hands-wa-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--fresh-green);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
+body.legend-storefront-body .companion-quick-item {
+  border: 1px solid var(--fresh-line-soft);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-app) 45%, transparent);
+  padding: 8px;
+  margin-top: 10px;
+}
+
+body.legend-storefront-body .quick-item-thumb {
+  border-radius: 6px;
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+}
+
+body.legend-storefront-body .quick-item-info strong {
+  color: var(--text-primary);
+  font-size: 0.7rem;
+}
+
+body.legend-storefront-body .quick-item-info span {
+  color: var(--fresh-muted);
+  font-size: 0.62rem;
+}
+
+body.legend-storefront-body .quick-item-add-btn {
+  border: 1px solid var(--fresh-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fresh-green);
+  font-size: 0.62rem;
+  padding: 4px 9px;
+}
+
+body.legend-storefront-body .safe-hands-hubs-list {
+  margin: 10px 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER — keep the giant LEGEND wordmark
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .site-footer {
+  margin-top: 44px;
+  border-top: 1px solid var(--fresh-line-soft);
+  background: transparent;
+  padding: 26px 0 8px;
+}
+
+body.legend-storefront-body .footer-top-row {
+  gap: 12px;
+  border: 0;
+  padding: 0;
+}
+
+body.legend-storefront-body .footer-brand-title {
+  color: var(--fresh-green);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+body.legend-storefront-body .footer-tagline {
+  color: var(--fresh-muted);
+  font-size: 0.72rem;
+}
+
+body.legend-storefront-body .footer-help-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 16px 0 6px;
+  border: 0;
+  padding: 0;
+}
+
+body.legend-storefront-body .footer-help-links a {
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  text-decoration: none;
+}
+
+body.legend-storefront-body .footer-help-links a:hover {
+  color: var(--fresh-green);
+}
+
+body.legend-storefront-body .footer-giant-wordmark {
+  margin: 20px 0 -6px;
+  font-family: "Outfit", sans-serif;
+  font-weight: 900;
+  font-size: clamp(4.2rem, 16.5vw, 15rem);
+  line-height: 0.74;
+  letter-spacing: -0.055em;
+  text-align: left;
+  color: color-mix(in srgb, var(--fresh-green) 34%, transparent);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--fresh-green) 55%, transparent);
+  user-select: none;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  body.legend-storefront-body .footer-giant-wordmark {
+    background: linear-gradient(178deg, var(--fresh-green) 8%, color-mix(in srgb, var(--fresh-green) 18%, transparent) 92%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0;
+  }
+}
+
+body.legend-storefront-body .footer-bottom-disclaimer {
+  border-top: 1px solid var(--fresh-line-soft);
+  padding-top: 14px;
+  color: var(--fresh-muted);
+  font-size: 0.64rem;
+}
+
+/* Bottom nav */
+body.legend-storefront-body .bottom-nav {
+  border-top: 1px solid var(--fresh-line);
+  background: color-mix(in srgb, var(--bg-app) 92%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+body.legend-storefront-body .bottom-nav .nav-tab.active {
+  color: var(--fresh-green);
+}
+
+/* --------------------------------------------------------------------------
+   9. PHONE + TABLET
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  body.legend-storefront-body .setup-builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body.legend-storefront-body .setup-summary-sidebar {
+    position: static;
+  }
+
+  body.legend-storefront-body .catalog-games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  body.legend-storefront-body .hero-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  body.legend-storefront-body .hero-right-visual {
+    order: 2;
+    margin: 0 10px 10px;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  body.legend-storefront-body .hero-card-title {
+    font-size: clamp(2.7rem, 9vw, 4rem) !important;
+  }
+
+  body.legend-storefront-body .console-showcase-box {
+    grid-template-columns: 1fr;
+  }
+
+  body.legend-storefront-body .category-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.legend-storefront-body .home-drive-options,
+  body.legend-storefront-body .home-wrap-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.legend-storefront-body .home-step-panel,
+  body.legend-storefront-body .home-configurator-section,
+  body.legend-storefront-body .catalog-section-arena {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  body.legend-storefront-body main.site-container {
+    padding-top: 12px;
+  }
+
+  body.legend-storefront-body .hero-spotlight-card {
+    border-radius: 20px;
+  }
+
+  body.legend-storefront-body .hero-left-content {
+    padding: 22px 20px 18px;
+  }
+
+  body.legend-storefront-body .hero-live-stock {
+    margin-bottom: 14px;
+    font-size: 0.54rem;
+  }
+
+  body.legend-storefront-body .hero-card-title {
+    font-size: clamp(2.5rem, 12.5vw, 3.4rem) !important;
+  }
+
+  body.legend-storefront-body .hero-brand-desc {
+    margin-top: 14px;
+    font-size: 0.88rem;
+  }
+
+  body.legend-storefront-body .hero-actions-row {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    height: auto;
+    max-height: none;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  body.legend-storefront-body .hero-actions-row > a {
+    flex: 0 0 auto;
+  }
+
+  body.legend-storefront-body .hero-actions-row .btn-primary-ember,
+  body.legend-storefront-body .hero-games-link {
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  body.legend-storefront-body .hero-right-visual {
+    aspect-ratio: 1.25;
+    margin: 0 8px 8px;
+    border-radius: 14px;
+  }
+
+  body.legend-storefront-body .home-proof-strip {
+    gap: 6px;
+    margin-bottom: 26px;
+  }
+
+  body.legend-storefront-body .home-proof-strip span,
+  body.legend-storefront-body .home-proof-strip span + span {
+    padding: 8px 12px;
+    font-size: 0.62rem;
+  }
+
+  body.legend-storefront-body .platform-segmented-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  body.legend-storefront-body .platform-seg-btn {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 0.72rem;
+  }
+
+  body.legend-storefront-body .category-visual-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.legend-storefront-body .cat-tile-card {
+    min-height: 116px;
+    padding: 12px;
+  }
+
+  body.legend-storefront-body .cat-tile-title {
+    font-size: 0.82rem;
+  }
+
+  body.legend-storefront-body .cat-tile-sub {
+    font-size: 0.62rem;
+  }
+
+  body.legend-storefront-body .config-addons-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.legend-storefront-body .config-actions-group {
+    flex-direction: column;
+  }
+
+  body.legend-storefront-body .config-actions-group .btn-primary-ember,
+  body.legend-storefront-body .config-actions-group .btn-ghost-dark {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  body.legend-storefront-body .catalog-games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+
+  body.legend-storefront-body .g2a-card-media {
+    height: clamp(108px, 34vw, 150px);
+  }
+
+  body.legend-storefront-body .g2a-card-title {
+    font-size: 0.82rem;
+  }
+
+  body.legend-storefront-body .g2a-card-body {
+    padding: 10px;
+  }
+
+  body.legend-storefront-body .catalog-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.legend-storefront-body .footer-giant-wordmark {
+    margin: 16px 0 0;
+    font-size: clamp(3rem, 17vw, 6rem);
+    letter-spacing: -0.05em;
+  }
+
+  body.legend-storefront-body .site-footer {
+    padding: 20px 17px 6px;
+  }
+}
+
+@media (max-width: 340px) {
+  body.legend-storefront-body .catalog-games-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.legend-storefront-body .home-drive-options,
+  body.legend-storefront-body .home-wrap-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   LAST WORD: text sizes that must beat the shared responsive.css
+   responsive.css marks its heading and small-text rules !important, so the
+   home page repeats its own text sizes here with !important.
+   -------------------------------------------------------------------------- */
+body.legend-storefront-body .config-actions-group .btn-ghost-dark {
+  line-height: 18.24px !important;
+}
+body.legend-storefront-body .omni-search-input {
+  font-size: 13.76px !important;
+}
+
+@media (max-width: 900px) {
+  body.legend-storefront-body .btn-ghost-dark {
+    line-height: 18.24px !important;
+  }
+  body.legend-storefront-body .estimate-label {
+    font-size: 9.6px !important;
+    letter-spacing: 1.344px !important;
+    line-height: 12.96px !important;
+  }
+  body.legend-storefront-body .fc-strip-badge {
+    font-size: 8.96px !important;
+    letter-spacing: 0.896px !important;
+    line-height: 12.096px !important;
+  }
+  body.legend-storefront-body .footer-bottom-disclaimer {
+    font-size: 10.24px !important;
+    letter-spacing: 0.2048px !important;
+    line-height: 13.824px !important;
+  }
+  body.legend-storefront-body .footer-brand-title {
+    font-size: 10.24px !important;
+    letter-spacing: 1.8432px !important;
+    line-height: 13.824px !important;
+  }
+  body.legend-storefront-body .footer-tagline {
+    font-size: 11.52px !important;
+    letter-spacing: 0.2304px !important;
+    line-height: 15.552px !important;
+  }
+  body.legend-storefront-body .g2a-card-badge {
+    font-size: 8.32px !important;
+    letter-spacing: 0.6656px !important;
+    line-height: 11.232px !important;
+  }
+  body.legend-storefront-body .g2a-card-genre {
+    font-size: 9.6px !important;
+    letter-spacing: 0.384px !important;
+    line-height: 12.96px !important;
+  }
+  body.legend-storefront-body .g2a-card-platform-tag {
+    font-size: 8.32px !important;
+    letter-spacing: 0.1664px !important;
+    line-height: 11.232px !important;
+  }
+  body.legend-storefront-body .g2a-card-score {
+    font-size: 10.24px !important;
+    letter-spacing: 0.2048px !important;
+    line-height: 13.824px !important;
+  }
+  body.legend-storefront-body .g2a-card-size-tag {
+    font-size: 8.32px !important;
+    letter-spacing: 0.1664px !important;
+    line-height: 11.232px !important;
+  }
+  body.legend-storefront-body .home-choice-detail {
+    font-size: 11.2px !important;
+    letter-spacing: 0.224px !important;
+    line-height: 15.12px !important;
+  }
+  body.legend-storefront-body .home-step-note {
+    font-size: 11.2px !important;
+    letter-spacing: 0.224px !important;
+    line-height: 15.12px !important;
+  }
+  body.legend-storefront-body .mode-card-sub {
+    font-size: 11.2px !important;
+    letter-spacing: 0.224px !important;
+    line-height: 15.12px !important;
+  }
+  body.legend-storefront-body .omni-search-input {
+    font-size: 13.76px !important;
+  }
+  body.legend-storefront-body .quick-item-add-btn {
+    font-size: 9.92px !important;
+    letter-spacing: 0.1984px !important;
+    line-height: 13.392px !important;
+  }
+  body.legend-storefront-body .safe-hands-note {
+    font-size: 10.88px !important;
+    line-height: 15.232px !important;
+  }
+  body.legend-storefront-body .showcase-field-label {
+    font-size: 9.28px !important;
+    letter-spacing: 1.856px !important;
+    line-height: 12.528px !important;
+  }
+  body.legend-storefront-body .showcase-inclusions-note {
+    font-size: 10.56px !important;
+    letter-spacing: 0.2112px !important;
+    line-height: 14.256px !important;
+  }
+  body.legend-storefront-body .step-counter-badge {
+    font-size: 8.96px !important;
+    letter-spacing: 1.0752px !important;
+    line-height: 12.096px !important;
+  }
+  body.legend-storefront-body .summary-reset-btn {
+    font-size: 10.24px !important;
+    letter-spacing: 0.2048px !important;
+    line-height: 13.824px !important;
+  }
+  body.legend-storefront-body .summary-tested-badge {
+    font-size: 10.56px !important;
+    letter-spacing: 0.2112px !important;
+    line-height: 14.784px !important;
+  }
+  body.legend-storefront-body .v-tab-btn {
+    font-size: 11.52px !important;
+    letter-spacing: 0.2304px !important;
+    line-height: 15.552px !important;
+  }
+  body.legend-storefront-body .v-tab-btn.active {
+    font-size: 11.52px !important;
+    letter-spacing: 0.2304px !important;
+    line-height: 15.552px !important;
+  }
+  body.legend-storefront-body .widget-step-pill {
+    font-size: 8.96px !important;
+    letter-spacing: 1.6128px !important;
+    line-height: 12.096px !important;
+  }
+}
+
+/* Headings and small copy that have no class of their own. */
+body.legend-storefront-body .companion-card-header h3 {
+  font-family: "Outfit", sans-serif !important;
+  font-size: 14.4px !important;
+  letter-spacing: 0.288px !important;
+  line-height: 17.28px !important;
+}
+
+body.legend-storefront-body .summary-panel-heading h2 {
+  font-size: 16.8px !important;
+}
+
+/* The old sort dropdown stays hidden, as it was before. */
+body.legend-storefront-body .catalog-header-bar > div:last-child {
+  display: none !important;
+}
+
+/* The setup ghost button keeps its pill shape through every breakpoint. */
+body.legend-storefront-body .config-actions-group .btn-ghost-dark {
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+}
+
+/* Proof strip copy keeps its small size on phones. */
+@media (max-width: 900px) {
+  body.legend-storefront-body .home-proof-strip span {
+    font-size: 9.92px !important;
+    letter-spacing: 0.3968px !important;
+    line-height: 13.392px !important;
+  }
+}
+
+/* The setup ghost button keeps its pill shape. */
+body.legend-storefront-body .config-actions-group .btn-ghost-dark {
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+  line-height: 18.24px !important;
+}
+
+@media (max-width: 700px) {
+  body.legend-storefront-body .site-footer {
+    padding-inline: 17px !important;
+  }
+}
+
+/* Desktop has no bottom bar, so the page ends at the footer. */
+@media (min-width: 1025px) {
+  body.legend-storefront-body {
+    padding-bottom: 0 !important;
+  }
+}
+
+/* The catalog "load more" button keeps the same size as the other ghost ones. */
+body.legend-storefront-body .catalog-footer-actions .btn-ghost-dark {
+  padding: 12px 18px !important;
+  border-radius: 999px !important;
+  font-size: 0.76rem !important;
+  line-height: 18.24px !important;
+}
+
+/* Summary thumbnail keeps the small square size of the home design. */
+body.legend-storefront-body .summary-console-row .summary-console-image {
+  width: 54px;
+  height: 54px;
 }

@@ -16,10 +16,50 @@
   <link rel="preload" href="../shared/fonts/russo-one-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../shared/fonts/chakra-petch-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../shared/shared.css?v=20260601">
-  <link rel="stylesheet" href="home.css?v=20260601">
+  <link rel="stylesheet" href="home.css?v=20261277">
   <link rel="stylesheet" href="../shared/fluffy-theme.css?v=20260601">
-  <link rel="stylesheet" href="reference-home.css?v=20260601">
+  <link rel="stylesheet" href="reference-home.css?v=20261277">
   <link rel="stylesheet" href="../shared/responsive.css?v=20261276">
+
+  <script>
+    // The new design rules live in reference-home.css. If that file fails to
+    // load, ask for it again, then reload the page one time.
+    (function () {
+      function designReady() {
+        var sheets = Array.prototype.slice.call(document.styleSheets);
+        for (var i = 0; i < sheets.length; i++) {
+          if ((sheets[i].href || '').indexOf('reference-home.css') === -1) continue;
+          try {
+            return sheets[i].cssRules.length > 150;
+          } catch (error) {
+            return false;
+          }
+        }
+        return false;
+      }
+      function clearRetryFlag() {
+        try { sessionStorage.removeItem('legendDesignRetry'); } catch (error) {}
+      }
+      function checkDesign() {
+        if (designReady()) { clearRetryFlag(); return; }
+
+        var again = document.createElement('link');
+        again.rel = 'stylesheet';
+        again.href = 'reference-home.css?v=20261277b';
+        document.head.appendChild(again);
+
+        setTimeout(function () {
+          if (designReady()) { clearRetryFlag(); return; }
+          var tried = false;
+          try { tried = sessionStorage.getItem('legendDesignRetry') === '1'; } catch (error) {}
+          if (tried) return;
+          try { sessionStorage.setItem('legendDesignRetry', '1'); } catch (error) {}
+          location.reload();
+        }, 1500);
+      }
+      window.addEventListener('load', function () { setTimeout(checkDesign, 150); });
+    })();
+  </script>
 </head>
 <body class="legend-storefront-body">
 

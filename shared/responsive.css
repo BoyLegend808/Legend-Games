@@ -1136,7 +1136,7 @@ textarea {
     font-size: 0.68rem;
   }
 
-  /* BUILD ORDER: console -> price summary -> games -> drive -> wrap */
+  /* BUILD ORDER: console -> drive -> wrap -> games -> setup summary last */
   .setup-builder-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1162,8 +1162,8 @@ textarea {
   .home-configurator-section { order: 1; }
   #drive-step               { order: 2; }
   #wrap-step                { order: 3; }
-  .setup-summary-sidebar    { order: 4; }
-  .catalog-section-arena    { order: 5; }
+  .catalog-section-arena    { order: 4; }
+  .setup-summary-sidebar    { order: 5; }
 
   .setup-summary-sidebar {
     position: static;

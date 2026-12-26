@@ -1,6 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const PORT = process.env.PORT || 3000;
 const BASE_DIR = __dirname;
@@ -422,11 +423,23 @@ const handleRequest = async (req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const immutableAsset = /\.(jpg|jpeg|png|webp|svg|ico|woff2?|ttf)$/.test(ext);
+    const canCompress = /\.(html|css|js|json|svg)$/.test(ext) && stats.size > 1024;
+    const acceptsGzip = /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
 
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': contentType,
       'Cache-Control': immutableAsset ? 'public, max-age=31536000, immutable' : 'no-cache'
-    });
+    };
+
+    if (canCompress && acceptsGzip) {
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      res.writeHead(200, headers);
+      fs.createReadStream(filePath).pipe(zlib.createGzip({ level: 6 })).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, headers);
     fs.createReadStream(filePath).pipe(res);
   });
 };

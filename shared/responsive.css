@@ -2011,3 +2011,94 @@ h1,
     padding-bottom: 24px;
   }
 }
+
+/* =========================================================
+   SECTION 21 — HOME GAME PICKER LINKS
+   Help shoppers find the game picker from the top of the page.
+   ========================================================= */
+.hero-actions-row .hero-games-link {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--home-green, #0dbb8d);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--text-primary, #fff);
+  font-family: var(--font-tech, inherit);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-actions-row .hero-games-link:hover,
+.hero-actions-row .hero-games-link:focus-visible {
+  background: rgba(13, 187, 141, 0.14);
+  color: var(--home-green, #0dbb8d);
+}
+
+.home-step-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border: 1px solid var(--home-green, #0dbb8d);
+  border-radius: 2px;
+  color: var(--home-green, #0dbb8d);
+  font-family: var(--font-tech, inherit);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.home-step-next:hover,
+.home-step-next:focus-visible {
+  background: rgba(13, 187, 141, 0.14);
+}
+
+#catalog-section,
+#home-configurator-section {
+  scroll-margin-top: 84px;
+}
+
+@media (max-width: 900px) {
+  #catalog-section,
+  #home-configurator-section {
+    scroll-margin-top: 120px;
+  }
+}
+
+/* Phones: stack the two hero buttons so both are fully visible. */
+@media (max-width: 900px) {
+  .hero-actions-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions-row .hero-games-link {
+    width: 100%;
+    min-height: 44px;
+    font-size: 0.74rem;
+  }
+}
+
+/* Phones: keep the stacked hero buttons in one column, never a wrap column. */
+@media (max-width: 900px) {
+  .hero-actions-row {
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .hero-actions-row .btn-primary-ember,
+  .hero-actions-row .hero-games-link {
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-height: 48px;
+  }
+}

@@ -131,6 +131,15 @@ const CartController = {
     const netTotal = Math.max(0, grossTotal - tradeInCredit);
 
     if (countText) countText.textContent = `${count} product${count === 1 ? '' : 's'}`;
+
+    /* An empty basket cannot be sent: dim the WhatsApp button and stop clicks. */
+    const submitBtn = document.querySelector('.cart-submit-bar .btn');
+    if (submitBtn) {
+      submitBtn.disabled = count === 0;
+      submitBtn.style.opacity = count === 0 ? '0.45' : '';
+      submitBtn.style.pointerEvents = count === 0 ? 'none' : '';
+      submitBtn.title = count === 0 ? 'Add an item first' : '';
+    }
     if (grandTotal) grandTotal.textContent = formatNaira(netTotal);
     if (baseTotal) baseTotal.textContent = formatNaira(grossTotal);
 

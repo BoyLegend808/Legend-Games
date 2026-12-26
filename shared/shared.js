@@ -479,6 +479,9 @@ function initAppNavigation(options = {}) {
           <a href="${root}consoles/ps5/ps5.html" class="${path.includes('/consoles/') ? 'active' : ''}">Consoles</a>
           <a href="${root}discs-only/discs-only.html" class="${path.includes('/discs-only/') || path.includes('/disk/') || path.includes('/pc-games/') ? 'active' : ''}">Games</a>
           <a href="${root}accessories/accessories.html" class="${path.includes('/accessories/') ? 'active' : ''}">Accessories</a>
+          <a href="${root}how-it-works/how-it-works.html" class="nav-extra ${path.includes('/how-it-works/') ? 'active' : ''}">How it works</a>
+          <a href="${root}faq/faq.html" class="${path.includes('/faq/') ? 'active' : ''}">FAQ</a>
+          <a href="${root}order-tracking/order-tracking.html" class="nav-extra ${path.includes('/order-tracking/') ? 'active' : ''}">Track order</a>
         </nav>
       `);
     }
@@ -499,6 +502,22 @@ function initAppNavigation(options = {}) {
         <strong class="fluffy-quote-total" id="fluffy-quote-total">₦0</strong>
         <span class="fluffy-quote-action">VIEW REQUEST <span aria-hidden="true">→</span></span>
       </a>
+    `);
+  }
+
+  /* Help links, so a customer can always reach the FAQ, prices and order tracking.
+     Pages that already have a footer skip this strip. */
+  if (!isAdmin && !document.querySelector('.site-footer') && !document.querySelector('.site-help-strip')) {
+    document.body.insertAdjacentHTML('beforeend', `
+      <nav class="site-help-strip" aria-label="Help and service links">
+        <span class="site-help-title">Need help?</span>
+        <a href="${root}how-it-works/how-it-works.html">How it works</a>
+        <a href="${root}price-list/price-list.html">Price list</a>
+        <a href="${root}faq/faq.html">FAQ</a>
+        <a href="${root}order-tracking/order-tracking.html">Track your order</a>
+        <a href="${root}trade-in/trade-in.html">Trade-in &amp; repair</a>
+        <a href="${root}request-form/request-form.html">Custom request</a>
+      </nav>
     `);
   }
 
@@ -556,6 +575,16 @@ function updateFluffyQuoteDock() {
 // -------------------------------------------------------------
 function initFloatingWhatsApp() {
   if (document.getElementById('float-wa-btn')) return;
+
+  /* Open the photo CDN connection early. Some product photos still live there. */
+  if (!document.querySelector('link[data-unsplash-preconnect]')) {
+    const preconnect = document.createElement('link');
+    preconnect.rel = 'preconnect';
+    preconnect.href = 'https://images.unsplash.com';
+    preconnect.crossOrigin = '';
+    preconnect.setAttribute('data-unsplash-preconnect', '');
+    document.head.appendChild(preconnect);
+  }
 
   const btn = document.createElement('button');
   btn.id = 'float-wa-btn';

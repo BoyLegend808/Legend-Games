@@ -44,12 +44,15 @@
     safetyTimer = setTimeout(hide, 10000);
   };
 
-  if (document.readyState === 'complete') {
-    hide();
+  /* Hide as soon as the page can be used.
+     Waiting for images made every click feel slow on a phone. */
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    setTimeout(hide, 120);
   } else {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(hide, 120), { once: true });
     window.addEventListener('load', hide, { once: true });
     /* A slow image must never leave the animation on screen. */
-    safetyTimer = setTimeout(hide, 8000);
+    safetyTimer = setTimeout(hide, 5000);
   }
 
   /* Show the animation only when a real page change starts. */
@@ -73,7 +76,7 @@
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
 
-    setTimeout(show, 90);
+    setTimeout(show, 140);
   }, true);
 
   window.addEventListener('pageshow', (event) => {
